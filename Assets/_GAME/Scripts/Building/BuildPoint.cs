@@ -17,6 +17,7 @@ public class BuildPoint : MonoBehaviour
     [SerializeField] private Color occupiedColor =
         new Color(0.7f, 0.9f, 1f, 1f);
 
+    public Transform rallyAnchor;
     public string PointId => pointId;
 
     // Vị trí dựng tháp.

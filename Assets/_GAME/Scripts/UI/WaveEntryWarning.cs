@@ -13,6 +13,8 @@ public sealed class WaveEntryWarning : MonoBehaviour
     [SerializeField] private WaveCountdownRing progressRing;
     [SerializeField] private Vector2 entryOffset = new Vector2(0, 70);
     [SerializeField, Min(60)] private float edgePadding = 90;
+    [Tooltip("Keep the position authored in this RectTransform instead of following the spline entry.")]
+    [SerializeField] private bool useScenePosition;
     private WaveManager manager;
     public bool IsVisible => display != null && display.alpha > 0;
 
@@ -26,7 +28,7 @@ public sealed class WaveEntryWarning : MonoBehaviour
     {
         if (manager != null && manager.TryCallNextWaveEarly()) Hide();
     }
-    public void Refresh(WaveManager waves, SplineContainer route, Canvas canvas, Camera camera)
+    public void Refresh(WaveManager waves, SplineContainer route, Canvas canvas, Camera camera, Vector2? offsetOverride = null)
     {
         if (waves == null || route == null || canvas == null || camera == null) { Hide(); return; }
         var screen = camera.WorldToScreenPoint((Vector3)route.EvaluatePosition(0));
@@ -34,12 +36,16 @@ public sealed class WaveEntryWarning : MonoBehaviour
         var uiCamera = canvas.rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.rootCanvas.worldCamera;
         if (screen.z <= 0 || !RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out var entry))
         { Hide(); return; }
-        var position = entry + entryOffset;
+        var position = entry + (offsetOverride ?? entryOffset);
+        if (useScenePosition) position = transform.localPosition;
         var bounds = parent.rect;
         float padX = Mathf.Min(edgePadding, bounds.width * .5f), padY = Mathf.Min(edgePadding, bounds.height * .5f);
-        position.x = Mathf.Clamp(position.x, bounds.xMin + padX, bounds.xMax - padX);
-        position.y = Mathf.Clamp(position.y, bounds.yMin + padY, bounds.yMax - padY);
-        transform.localPosition = new Vector3(position.x, position.y, 0);
+        if (!useScenePosition)
+        {
+            position.x = Mathf.Clamp(position.x, bounds.xMin + padX, bounds.xMax - padX);
+            position.y = Mathf.Clamp(position.y, bounds.yMin + padY, bounds.yMax - padY);
+        }
+        if (!useScenePosition) transform.localPosition = new Vector3(position.x, position.y, 0);
         manager = waves;
         bool interactable = waves.CanCallNextWaveEarly;
         display.alpha = 1; display.interactable = interactable; display.blocksRaycasts = interactable;

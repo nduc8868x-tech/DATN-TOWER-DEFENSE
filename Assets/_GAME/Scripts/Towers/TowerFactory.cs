@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [DisallowMultipleComponent]
 public sealed class TowerFactory : MonoBehaviour, ITowerFactory
@@ -12,8 +12,8 @@ public sealed class TowerFactory : MonoBehaviour, ITowerFactory
         if (!Application.isPlaying || catalog == null || resolver == null || !resolver.isActiveAndEnabled ||
             resolver.SessionId <= 0 || !Finite(position.x) || !Finite(position.y) || !Finite(position.z) ||
             !catalog.TryGet(towerId, out var data) || !data.TryValidate(out _) ||
-            !data.prefab.GetComponent<Tower>().TryValidateCombatLevel(data, level, out _, out _)) return false;
-        var tower = Instantiate(data.prefab, position, Quaternion.identity).GetComponent<Tower>();
+            !data.PrefabForLevel(level).GetComponent<Tower>().TryValidateCombatLevel(data, level, out _, out _)) return false;
+        var tower = Instantiate(data.PrefabForLevel(level), position, Quaternion.identity).GetComponent<Tower>();
         if (!tower.Initialize(data, level, resolver.Registry, resolver, out _) ||
             !tower.TryValidateForActivation(out _))
         {

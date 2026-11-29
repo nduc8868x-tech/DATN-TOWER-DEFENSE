@@ -76,7 +76,7 @@ public sealed class TdGuiScreen : MonoBehaviour
         else if(page==Kind.Help)
         {
             Picture(panel,"Guide Bubble",Art("empty_table/table_2"),new Vector2(850,430),new Vector2(0,0));
-            var text=Label(panel,"Instructions","1. Select a build point to buy a tower.\n2. Select a tower to upgrade, sell or view its range.\n3. Tap the skull to call the next wave early.\n4. Speed switches 1x / 2x; Pause stops the battle.\n5. Protect the base and finish every wave.\n6. Victory earns 1-3 stars for your level rating.",new Vector2(730,340),new Vector2(0,0),29);text.color=new Color(.22f,.12f,.04f);text.GetComponent<Outline>().enabled=false;
+            var text=Label(panel,"Instructions","1. Select a build point to buy a tower.\n2. Select a tower to upgrade, sell or view its range.\n3. Tap the skull to call the next wave early.\n4. Speed switches 1x / 2x; Pause stops the battle.\n5. Protect the base and finish every wave.\n6. Stars: 20 lives = 3; 16-19 = 2; 1-15 = 1.",new Vector2(730,340),new Vector2(0,0),29);text.color=new Color(.22f,.12f,.04f);text.GetComponent<Outline>().enabled=false;
         }
         else
         {

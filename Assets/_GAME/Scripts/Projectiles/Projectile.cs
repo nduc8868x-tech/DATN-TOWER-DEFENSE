@@ -33,6 +33,8 @@ public class Projectile : MonoBehaviour
             shot.Damage <= 0 || !Positive(shot.Speed) || !Positive(shot.Lifetime)) return false;
         context = shot; resolver = combatResolver;
         RemainingLifetime = shot.Lifetime;
+        // Orient before the first rendered frame, rather than waiting for Update.
+        FaceTarget(shot.Target.Position);
         initialized = true;
         resolver.RegisterProjectile(this);
         return true;
@@ -50,8 +52,7 @@ public class Projectile : MonoBehaviour
         Vector3 destination = context.Target.Position;
         destination.z = transform.position.z; // Sorting depth must not change flight or hit distance.
         Vector3 direction = destination - transform.position;
-        if (direction.sqrMagnitude > 0.000001f)
-            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        FaceTarget(destination);
         float step = context.Speed * Time.deltaTime;
         if (direction.sqrMagnitude <= Mathf.Max(step, hitRadius) * Mathf.Max(step, hitRadius))
         {
@@ -64,6 +65,13 @@ public class Projectile : MonoBehaviour
             return;
         }
         transform.position = Vector3.MoveTowards(transform.position, destination, step);
+    }
+
+    private void FaceTarget(Vector3 destination)
+    {
+        Vector2 direction = (Vector2)(destination - transform.position);
+        if (direction.sqrMagnitude > 0.000001f)
+            transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
     }
 
     protected virtual void OnHit(ShotContext shot, CombatResolver combatResolver) { }

@@ -25,12 +25,13 @@ private readonly struct SpawnInfo
     public int WaveId { get; }
     public int Bounty { get; }
     public int LeakDamage { get; }
+    public bool DefeatOnEscape { get; }
 
-    public SpawnInfo(int waveId, int bounty, int leakDamage)
+    public SpawnInfo(int waveId, int bounty, int leakDamage, bool defeatOnEscape)
     {
         WaveId = waveId;
         Bounty = bounty;
-        LeakDamage = leakDamage;
+        LeakDamage = leakDamage; DefeatOnEscape = defeatOnEscape;
     }
 }
 
@@ -151,8 +152,8 @@ private readonly struct SpawnInfo
     enemy.Identity,
     new SpawnInfo(
         waveId,
-        Mathf.Max(0, data.bounty),
-        Mathf.Max(1, data.leakDamage)
+        data.GetBountyForWave(waveId),
+        data.defeatOnEscape ? int.MaxValue : Mathf.Max(1, data.leakDamage), data.defeatOnEscape
     )
 );
 

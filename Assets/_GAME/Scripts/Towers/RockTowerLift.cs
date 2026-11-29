@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [DisallowMultipleComponent]
 public sealed class RockTowerLift : MonoBehaviour
@@ -32,6 +32,23 @@ public sealed class RockTowerLift : MonoBehaviour
         enabled && gameObject.activeSelf && platform != null && platform != tower && platform.IsChildOf(tower) &&
         body != null && !body.transform.IsChildOf(platform) && muzzle != null && muzzle.IsChildOf(platform) &&
         loadedStone != null && loadedStone.transform.IsChildOf(platform) && loadedStone.sprite != null;
+
+    internal void CopyMotionFrom(RockTowerLift previous)
+    {
+        if (previous.phase == Phase.Idle) return;
+        phase = previous.phase;
+        elapsed = previous.elapsed;
+        restPosition = platform.localPosition;
+        // Finish an already reserved launch using its original artwork and shot data.
+        nextRear = launchRear != null ? launchRear.sprite : null;
+        nextFront = launchFront != null ? launchFront.sprite : null;
+        nextStone = loadedStone != null ? loadedStone.sprite : null;
+        if (launchRear != null && previous.launchRear != null) launchRear.sprite = previous.launchRear.sprite;
+        if (launchFront != null && previous.launchFront != null) launchFront.sprite = previous.launchFront.sprite;
+        if (loadedStone != null && previous.loadedStone != null)
+        { loadedStone.sprite = previous.loadedStone.sprite; loadedStone.enabled = previous.loadedStone.enabled; }
+        Tick(0f);
+    }
 
     public void ApplyLevelVisuals(TowerLevelStats stats)
     {

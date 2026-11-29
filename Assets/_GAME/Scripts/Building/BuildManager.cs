@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -10,6 +10,10 @@ public class BuildManager : MonoBehaviour
     [SerializeField] private FlowBootstrapper bootstrapper;
     [SerializeField] private TowerCatalog catalog;
     private readonly List<BuildPoint> trackedPoints = new List<BuildPoint>();
+    public LevelRules rules;
+    public int AvailableWave => bootstrapper ? bootstrapper.GetComponent<WaveManager>().CompletedWaves + 1 : 1;
+    public bool PointUnlocked(BuildPoint point) => point != null && (rules == null || rules.PointAvailable(point.PointId, AvailableWave));
+    public bool UpgradeUnlocked => rules == null || !rules.useWaveUnlocks || AvailableWave >= rules.upgradeWave;
     private bool transaction;
     public event Action<BuildPoint> PointChanged;
     private void Awake()
@@ -28,20 +32,20 @@ public class BuildManager : MonoBehaviour
         cost = stats.cost;
         return true;
     }
-    public static string GetDisplayName(string id) => id == "arrow" ? "Arrow" : id == "rock" ? "Rock" : id;
+    public static string GetDisplayName(string id) => id == "arrow" ? "Arrow" : id == "rock" ? "Rock" : id == "magic" ? "Magic" : id == "barracks" ? "Barracks" : id;
     public static int CalculateSellRefund(int invested) => (int)(Math.Max(0, invested) * 7L / 10L);
-    public bool IsUnlocked(string id) => id == "arrow" || (id == "rock" &&
+    public bool IsUnlocked(string id) => rules != null ? rules.TowerAvailable(id, AvailableWave) : id == "arrow" || (id == "rock" &&
         bootstrapper && bootstrapper.GetComponent<WaveManager>().CompletedWaves >= 3);
     private bool Validate(BuildPoint point, bool occupied, out string error)
     {
         error = "Gameplay is locked, point unavailable or transaction in progress.";
         return gameSession && gameSession.BuildAllowed && economyManager && !transaction && point &&
-            point.isActiveAndEnabled && !point.TransactionInProgress && point.IsOccupied == occupied;
+            point.isActiveAndEnabled && PointUnlocked(point) && !point.TransactionInProgress && point.IsOccupied == occupied;
     }
     public bool TryBuild(BuildPoint point, string id, out string error)
     {
         if (!Validate(point, false, out error)) return false;
-        if (!IsUnlocked(id)) { error = "Tháp đá mở sau khi hoàn tất wave 3."; return false; }
+        if (!IsUnlocked(id)) { error = "Loại tháp này chưa mở ở wave hiện tại."; return false; }
         var factory = GetTowerFactory();
         if (factory == null || !TryGetBuildCost(id, out var cost) || !economyManager.CanAfford(cost))
         { error = "Missing factory/data or insufficient gold."; return false; }
@@ -52,6 +56,8 @@ public class BuildManager : MonoBehaviour
         {
             if (!factory.TryCreate(id, 1, point.AnchorPosition, out created) || created == null)
             { error = "Tower factory rejected creation; gold and point unchanged."; return false; }
+            var squad = created.Instance != null ? created.Instance.GetComponent<BarracksCombat>() : null;
+            if (squad != null && point.rallyAnchor != null) squad.SetRally(point.rallyAnchor.position);
             reserved = economyManager.ReserveSpend(cost);
             if (!reserved) { error = "Cannot reserve purchase cost."; return false; }
             point.SetOccupied(created, id, 1, cost);
@@ -71,6 +77,7 @@ public class BuildManager : MonoBehaviour
     public bool TryUpgrade(BuildPoint point, out string error)
     {
         if (!Validate(point, true, out error)) return false;
+        if (!UpgradeUnlocked) { error = "Nâng cấp mở từ wave 3."; return false; }
         var handle = point.CurrentTowerHandle;
         var before = handle.ReadSnapshot();
         if (before.IsDisposed || !before.CanUpgrade || !TryGetUpgradeCost(before.TowerId, before.Level + 1, out var cost))

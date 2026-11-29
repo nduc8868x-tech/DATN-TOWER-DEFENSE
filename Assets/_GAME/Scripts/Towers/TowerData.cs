@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [CreateAssetMenu(fileName = "TowerData_Arrow", menuName = "Tower Defense/Tower Data")]
 public class TowerData : ScriptableObject
@@ -6,6 +6,10 @@ public class TowerData : ScriptableObject
     public string towerId = "arrow";
     public GameObject prefab;
     public Sprite icon;
+    [Tooltip("Optional prefab per level. Empty entries use Prefab for legacy towers.")]
+    public GameObject[] levelPrefabs = new GameObject[0];
+    public bool HasLevelPrefab(int level) => levelPrefabs != null && level > 0 && level <= levelPrefabs.Length && levelPrefabs[level - 1] != null;
+    public GameObject PrefabForLevel(int level) => HasLevelPrefab(level) ? levelPrefabs[level - 1] : prefab;
     [SerializeField] private TowerLevelStats[] levels = new TowerLevelStats[2];
 
     public int LevelCount => levels == null ? 0 : levels.Length;

@@ -155,9 +155,11 @@ MonoBehaviour:
   pointId: BP_01
   buildAnchor: {fileID: 10000000012}
   visualRenderer: {fileID: 10000000020}
+  menuAnchor: {fileID: 0}
   normalColor: {r: 1, g: 1, b: 1, a: 1}
   selectedColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   occupiedColor: {r: 0.7, g: 0.9, b: 1, a: 1}
+  rallyAnchor: {fileID: 0}
 --- !u!1 &10000000002
 GameObject:
   m_ObjectHideFlags: 0
@@ -183,7 +185,7 @@ Transform:
   m_GameObject: {fileID: 10000000002}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalPosition: {x: 0, y: -0.717, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

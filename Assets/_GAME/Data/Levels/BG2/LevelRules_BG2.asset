@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50e372755d348d849a7c76f7885a4f43, type: 3}
+  m_Name: LevelRules_BG2
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRules
+  useWaveUnlocks: 0
+  upgradeWave: 1
+  pointIds:
+  - P1
+  - P2
+  - P3
+  - P4
+  pointUnlockWaves: 01000000010000000100000001000000
+  towerIds:
+  - arrow
+  - rock
+  - magic
+  - barracks
+  towerUnlockWaves: 01000000010000000100000001000000
+  preparationMessages:
+  - "W1: 120 v\xE0ng ban \u0111\u1EA7u. Qu\xE1i th\u01B0\u1EDFng 30 v\xE0ng; t\xEDch
+    100 \u0111\u1EC3 n\xE2ng Cung."
+  - "W2: Qu\xE1i th\u01B0\u1EDFng 12 v\xE0ng. X\xE2y th\xEAm \u0111\u1EC3 b\u1EA3o
+    v\u1EC7 c\u1EA3 hai tuy\u1EBFn."
+  - "W3: Qu\xE1i th\u01B0\u1EDFng 8 v\xE0ng. \u01AFu ti\xEAn v\u1ECB tr\xED h\u1ED7
+    tr\u1EE3 \u0111o\u1EA1n cu\u1ED1i."
+  - "W4: Qu\xE1i Gi\xE1p xu\u1EA5t hi\u1EC7n. K\u1EBFt h\u1EE3p s\xE1t th\u01B0\u01A1ng
+    v\xE0 l\xE0m ch\u1EADm."
+  - "W5: L\xEDnh gi\u1EEF \u0111o\u1EA1n cu\u1ED1i; m\u1ED7i l\xEDnh ch\u1EB7n m\u1ED9t
+    qu\xE1i th\u01B0\u1EDDng."
+  - "W6: C\xE2n nh\u1EAFc n\xE2ng \u0110\xE1 ho\u1EB7c t\u0103ng s\xE1t th\u01B0\u01A1ng
+    \u0111\u01A1n m\u1EE5c ti\xEAu."
+  - "W7: Ph\xE9p Lv2 l\xE0m ch\u1EADm 40%, kh\xF4ng c\u1ED9ng d\u1ED3n."
+  - "W8: L\xEDnh Lv2 c\xF3 3 ng\u01B0\u1EDDi, h\u1ED3i sinh 9 gi\xE2y."
+  - "W9: Gi\u1EEF \u0111\u1EE7 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao. Ho\xE0n
+    thi\u1EC7n \u0111\u1ED9i h\xECnh tr\u01B0\u1EDBc boss."
+  - "W10: Boss ra sau qu\xE1i cu\u1ED1i 4 gi\xE2y. Boss tho\xE1t l\xE0 thua!"

@@ -33,9 +33,11 @@ public static class PlayerProgress
     {
         get { int total=0;foreach(var r in Data.results)total+=Mathf.Clamp(r.stars,0,3);return Mathf.Max(0,total); }
     }
+    public static int StarsForLives(int lives) => lives <= 0 ? 0 : lives >= 20 ? 3 : lives > 15 ? 2 : 1;
     public static int Award(string scene,int lives,int startingLives)
     {
-        float ratio=lives/(float)Mathf.Max(1,startingLives);int stars=ratio>=.8f?3:ratio>=.4f?2:1;
+        int stars=StarsForLives(lives);
+        if(stars==0)return 0;
         Result found=null;foreach(var r in Data.results)if(r.scene==scene){found=r;break;}
         if(found==null){found=new Result{scene=scene};Data.results.Add(found);}
         if(stars>found.stars){found.stars=stars;Store();}return stars;

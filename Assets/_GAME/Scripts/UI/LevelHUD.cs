@@ -96,6 +96,8 @@ public sealed class LevelHUD : MonoBehaviour
         if (buyRock != null)
             buyRock.onClick.AddListener(BuyRock);
 
+        if (buyTower03 != null) buyTower03.onClick.AddListener(BuyMagic);
+        if (buyTower04 != null) buyTower04.onClick.AddListener(BuyBarracks);
         if (upgrade != null)
             upgrade.onClick.AddListener(Upgrade);
 
@@ -125,6 +127,8 @@ public sealed class LevelHUD : MonoBehaviour
         if (buyRock != null)
             buyRock.onClick.RemoveListener(BuyRock);
 
+        if (buyTower03 != null) buyTower03.onClick.RemoveListener(BuyMagic);
+        if (buyTower04 != null) buyTower04.onClick.RemoveListener(BuyBarracks);
         if (upgrade != null)
             upgrade.onClick.RemoveListener(Upgrade);
 
@@ -245,6 +249,8 @@ public sealed class LevelHUD : MonoBehaviour
         TryBuyTower("arrow", "Đã xây tháp cung");
     }
 
+    private void BuyMagic() => TryBuyTower("magic", "Đã xây tháp phép");
+    private void BuyBarracks() => TryBuyTower("barracks", "Đã xây nhà lính");
     private void BuyRock()
     {
         TryBuyTower("rock", "Đã xây tháp đá");
@@ -342,8 +348,9 @@ public sealed class LevelHUD : MonoBehaviour
         }
         else if (snapshot.State == GameState.Preparing)
         {
-            // Các thông báo riêng của Level01 hiện tại.
-            if (waves.CompletedWaves == 0)
+            if (builds.rules != null && builds.rules.preparationMessages != null && waves.CompletedWaves < builds.rules.preparationMessages.Length)
+                SetMessage(builds.rules.preparationMessages[waves.CompletedWaves]);
+            else if (waves.CompletedWaves == 0)
             {
                 SetMessage(
                     $"Bảo vệ cửa hầm — chống lại " +
@@ -423,8 +430,9 @@ public sealed class LevelHUD : MonoBehaviour
 
         if (waveText != null)
         {
-            waveText.text =
-                $"{snapshot.CurrentWave} / {snapshot.TotalWaves}";
+            int shownWave = builds != null && builds.rules != null && waves.CountdownActive
+                ? Mathf.Min(snapshot.TotalWaves, waves.CompletedWaves + 1) : snapshot.CurrentWave;
+            waveText.text = $"{shownWave} / {snapshot.TotalWaves}";
         }
     }
 
@@ -463,7 +471,7 @@ public sealed class LevelHUD : MonoBehaviour
         bool buildAllowed =
             flow.Session.BuildAllowed &&
             hasPoint &&
-            !point.TransactionInProgress;
+            !point.TransactionInProgress && builds.PointUnlocked(point);
 
         if (selection != null)
         {
@@ -491,9 +499,13 @@ public sealed class LevelHUD : MonoBehaviour
             snapshot.Gold
         );
 
-        // Hai loại tháp còn lại chưa được cấu hình.
-        RefreshLockedButton(buyTower03, emptyPoint);
-        RefreshLockedButton(buyTower04, emptyPoint);
+        if (builds.rules != null)
+        {
+            RefreshPurchaseButton(buyTower03, "magic", emptyPoint, buildAllowed, snapshot.Gold);
+            RefreshPurchaseButton(buyTower04, "barracks", emptyPoint, buildAllowed, snapshot.Gold);
+        }
+        else { RefreshLockedButton(buyTower03, emptyPoint); RefreshLockedButton(buyTower04, emptyPoint); }
+        if (hasPoint && !builds.PointUnlocked(point)) SetMessage("Ô xây này chưa mở ở wave hiện tại.");
 
         if (upgrade != null)
         {
@@ -529,6 +541,7 @@ public sealed class LevelHUD : MonoBehaviour
 
             upgrade.interactable =
                 towerSnapshot.CanUpgrade &&
+                builds.UpgradeUnlocked &&
                 hasUpgradePrice &&
                 buildAllowed &&
                 snapshot.Gold >= upgradePrice;

@@ -105,3 +105,8 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+
+# Local source art pack; Unity-imported runtime assets live under Assets/
+/craftpix-net-519305-tower-defense-2d-game-kit/
+# Microsoft Office temporary lock files
+~$*

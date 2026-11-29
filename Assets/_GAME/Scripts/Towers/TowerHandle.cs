@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 // A reference type deliberately shares disposal state between callers.
 public class TowerHandle : System.IDisposable
@@ -22,7 +22,14 @@ public class TowerHandle : System.IDisposable
         instance.Suspend();
         return true;
     }
-    public virtual bool TryApplyLevel(int nextLevel) => IsValid && instance.TryApplyLevel(nextLevel, out _);
+    public virtual bool TryApplyLevel(int nextLevel)
+    {
+        if (!IsValid) return false;
+        if (!instance.Data.HasLevelPrefab(nextLevel)) return instance.TryApplyLevel(nextLevel, out _);
+        if (!instance.TryCreateLevelReplacement(nextLevel, out var next)) return false;
+        instance = next;
+        return true;
+    }
     public virtual void Dispose()
     {
         if (instance != null)

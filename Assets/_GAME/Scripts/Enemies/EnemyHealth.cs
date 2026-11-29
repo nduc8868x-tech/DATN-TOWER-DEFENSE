@@ -14,6 +14,7 @@ public class EnemyHealth : MonoBehaviour
     [SerializeField] private int currentHP;
 
     private Enemy enemy;
+    private bool floorDamageAfterArmor;
 
     public int MaxHP => maxHP;
     public int CurrentHP => currentHP;
@@ -47,6 +48,7 @@ public class EnemyHealth : MonoBehaviour
         data = enemyData;
         maxHP = Mathf.Max(1, Mathf.RoundToInt(data.maxHP * healthMultiplier));
         armor = Mathf.Clamp01(data.armor);
+        floorDamageAfterArmor = data.floorDamageAfterArmor;
 
         ResetHealth();
     }
@@ -73,7 +75,7 @@ public class EnemyHealth : MonoBehaviour
         // Quy ước: đòn đánh hợp lệ gây tối thiểu 1 sát thương.
         int damage = Mathf.Max(
             1,
-            Mathf.FloorToInt(rawDamage * (1f - armor) + 0.5f)
+            Mathf.FloorToInt(rawDamage * (1f - armor) + (floorDamageAfterArmor ? 0f : 0.5f))
         );
 
         currentHP = Mathf.Max(0, currentHP - damage);

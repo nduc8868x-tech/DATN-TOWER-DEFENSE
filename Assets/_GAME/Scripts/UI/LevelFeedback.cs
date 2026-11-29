@@ -1,6 +1,7 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Splines;
 
 // Presentation only: combat, prices and wave counts stay in their existing systems.
 [DisallowMultipleComponent]
@@ -10,6 +11,18 @@ public sealed class LevelFeedback : MonoBehaviour
     [SerializeField] private WaveEntryWarning entryWarning;
     [SerializeField] private Canvas warningCanvas;
     [SerializeField] private Camera worldCamera;
+    [System.Serializable]
+    public sealed class RouteWarningOffset
+    {
+        public SplineContainer route;
+        [Tooltip("Scene warning assigned to this route. Drag its RectTransform to position it.")]
+        public WaveEntryWarning warning;
+        [Tooltip("Offset from this route's entry in Canvas units: +X right, +Y up.")]
+        public Vector2 entryOffset = new Vector2(0, 70);
+    }
+    [Header("Warning position per route")]
+    [Tooltip("Matched by spline reference, so wave route order cannot swap the offsets. Unlisted routes use the warning's default offset.")]
+    [SerializeField] private RouteWarningOffset[] routeWarningOffsets = new RouteWarningOffset[0];
     private readonly System.Collections.Generic.List<WaveEntryWarning> entryWarnings = new System.Collections.Generic.List<WaveEntryWarning>();
     [SerializeField] private Image damageFlash;
     [SerializeField] private TMP_Text livesLabel;
@@ -29,6 +42,10 @@ public sealed class LevelFeedback : MonoBehaviour
     private void Awake()
     {
         if (entryWarning != null) entryWarnings.Add(entryWarning);
+        if (routeWarningOffsets != null)
+            foreach (var placement in routeWarningOffsets)
+                if (placement != null && placement.warning != null && !entryWarnings.Contains(placement.warning))
+                    entryWarnings.Add(placement.warning);
         if (livesLabel != null) livesColor = livesLabel.color;
         var go = new GameObject("SelectedTowerRange");
         go.transform.SetParent(transform, false);
@@ -58,6 +75,8 @@ public sealed class LevelFeedback : MonoBehaviour
             var tower = point.CurrentTowerHandle.Instance;
             float radius = point.CurrentTowerHandle.ReadSnapshot().Range;
             var origin = tower != null ? tower.transform.position : point.AnchorPosition;
+            var squad = tower != null ? tower.GetComponent<BarracksCombat>() : null;
+            if (squad != null) origin = squad.RallyPosition;
             for (int i = 0; i < range.positionCount; i++)
             {
                 float a = i * Mathf.PI * 2 / range.positionCount;
@@ -67,14 +86,31 @@ public sealed class LevelFeedback : MonoBehaviour
         bool incoming = hud.waves != null && hud.waves.CountdownActive &&
             (session.State == GameState.Preparing || session.State == GameState.Paused);
         int count = incoming ? hud.waves.IncomingRoutes.Count : 0;
-        if (entryWarning != null && warningCanvas != null)
+        bool authoredWarnings = false;
+        if (routeWarningOffsets != null)
+            foreach (var placement in routeWarningOffsets)
+                if (placement != null && placement.warning != null) { authoredWarnings = true; break; }
+        if (authoredWarnings && warningCanvas != null)
+        {
+            if (worldCamera == null) worldCamera = Camera.main;
+            foreach (var placement in routeWarningOffsets)
+            {
+                if (placement == null || placement.warning == null) continue;
+                bool active = false;
+                for (int i = 0; i < count; i++)
+                    if (hud.waves.IncomingRoutes[i] == placement.route) { active = true; break; }
+                if (active) placement.warning.Refresh(hud.waves, placement.route, warningCanvas, worldCamera);
+                else placement.warning.Hide();
+            }
+        }
+        else if (entryWarning != null && warningCanvas != null)
         {
             while (entryWarnings.Count < count)
                 entryWarnings.Add(Instantiate(entryWarning, entryWarning.transform.parent));
             if (worldCamera == null) worldCamera = Camera.main;
             for (int i = 0; i < entryWarnings.Count; i++)
             {
-                if (i < count) entryWarnings[i].Refresh(hud.waves, hud.waves.IncomingRoutes[i], warningCanvas, worldCamera);
+                if (i < count) entryWarnings[i].Refresh(hud.waves, hud.waves.IncomingRoutes[i], warningCanvas, worldCamera, OffsetForRoute(hud.waves.IncomingRoutes[i]));
                 else entryWarnings[i].Hide();
             }
         }
@@ -83,6 +119,15 @@ public sealed class LevelFeedback : MonoBehaviour
         if (damageFlash != null) damageFlash.color = new Color(1, .05f, .02f, .28f * strength);
         if (livesLabel != null) livesLabel.color = Color.Lerp(livesColor, Color.red, strength);
     }
+    private Vector2? OffsetForRoute(SplineContainer route)
+    {
+        if (routeWarningOffsets != null)
+            foreach (var placement in routeWarningOffsets)
+                if (placement != null && placement.route != null && placement.route == route)
+                    return placement.entryOffset;
+        return null;
+    }
+
     private void Snapshot(SessionSnapshot snapshot)
     {
         if (session.SessionId != sessionId)

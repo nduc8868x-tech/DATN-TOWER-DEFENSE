@@ -3383,7 +3383,7 @@ MonoBehaviour:
   - sceneName: Level01
     unlocked: 1
     earnedStars: 0
-  - sceneName: 
+  - sceneName: Level02
     unlocked: 0
     earnedStars: 0
   - sceneName: 

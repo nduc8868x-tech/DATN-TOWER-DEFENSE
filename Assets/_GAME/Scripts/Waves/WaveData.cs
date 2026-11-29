@@ -7,6 +7,10 @@ public sealed class WaveData : ScriptableObject
     [Min(1)] public int count = 5;
     [Min(0.01f)] public float interval = 1.5f;
     public WaveGroup[] groups;
+    [Header("Optional level-specific clear reward")]
+    public bool overrideClearReward;
+    [Min(0)] public int clearReward = 20;
+    public int ClearReward => overrideClearReward ? Mathf.Max(0, clearReward) : 20;
     // Legacy assets remain readable until explicitly migrated by the editor.
     public WaveGroup[] GetGroups() => groups != null && groups.Length > 0 ? groups :
         new[] { new WaveGroup { enemyId = enemyId, routeId = "route_left", count = count, interval = interval } };

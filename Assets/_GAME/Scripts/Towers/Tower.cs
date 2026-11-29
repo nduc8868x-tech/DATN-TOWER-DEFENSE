@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 
 [DisallowMultipleComponent]
 public class Tower : MonoBehaviour
@@ -23,6 +23,8 @@ public class Tower : MonoBehaviour
     private bool automaticTargeting;
     private readonly TowerTargeting targeting = new TowerTargeting();
     private int shotId;
+    private BarracksCombat barracks;
+    private BarracksCombat Barracks => barracks != null ? barracks : (barracks = GetComponent<BarracksCombat>());
     private TowerLevelStats pendingRockStats;
     private EnemyHandle pendingRockTarget;
     public EnemyHandle CurrentTarget => targeting.Current;
@@ -88,6 +90,7 @@ public class Tower : MonoBehaviour
         if (!enabled || !gameObject.activeSelf || muzzle == null || !muzzle.IsChildOf(transform) ||
             body == null || !body.transform.IsChildOf(transform) || selected.bodySprite == null || selected.damage <= 0)
         { error = "Tower requires enabled prefab, child Muzzle/body, sprite and positive damage."; return false; }
+        if (Barracks != null) { error = Barracks.soldierPrefab == null ? "Missing allied soldier prefab." : ""; return error.Length == 0; }
         var projectile = selected.projectilePrefab == null ? null : selected.projectilePrefab.GetComponent<Projectile>();
         if (projectile == null) { error = "Missing Projectile prefab."; return false; }
         if (!projectile.TryValidate(out error)) return false;
@@ -112,9 +115,44 @@ public class Tower : MonoBehaviour
         remainingCooldown = nextRemaining;
         body.sprite = next.bodySprite;
         if (rockLift != null) rockLift.ApplyLevelVisuals(next);
+        if (Barracks != null) Barracks.ApplyLevel(nextLevel);
         targeting.Reset();
         TowerUpgradeEffect.Play(this);
         error = string.Empty;
+        return true;
+    }
+
+    // A stable TowerHandle survives replacement; launched projectiles keep their own shot context.
+    internal bool TryCreateLevelReplacement(int nextLevel, out Tower replacement)
+    {
+        replacement = null;
+        if (!HasCurrentSession || nextLevel != level + 1 || !data.HasLevelPrefab(nextLevel)) return false;
+        var prefab = data.PrefabForLevel(nextLevel);
+        var template = prefab.GetComponent<Tower>();
+        if (template == null || !template.TryValidateCombatLevel(data, nextLevel, out _, out _)) return false;
+        var go = Instantiate(prefab, transform.position, transform.rotation, transform.parent);
+        var next = go.GetComponent<Tower>();
+        if (!next.Initialize(data, nextLevel, registry, resolver, out _) || !next.TryValidateForActivation(out _))
+        { go.SetActive(false); Destroy(go); return false; }
+        next.remainingCooldown = Mathf.Clamp01(remainingCooldown / stats.cooldown) * next.stats.cooldown;
+        next.activeCombat = activeCombat;
+        next.automaticTargeting = automaticTargeting;
+        next.previewOnly = previewOnly;
+        next.previewShotCount = previewShotCount;
+        next.shotId = shotId;
+        next.ShotFired = ShotFired;
+        if (rockLift != null && next.rockLift != null)
+        {
+            next.pendingRockStats = pendingRockStats;
+            next.pendingRockTarget = pendingRockTarget;
+            next.rockLift.CopyMotionFrom(rockLift);
+        }
+        if (Barracks != null && next.Barracks != null) Barracks.TransferSquadTo(next.Barracks);
+        replacement = next;
+        Suspend();
+        gameObject.SetActive(false);
+        Destroy(gameObject);
+        TowerUpgradeEffect.Play(next);
         return true;
     }
 
@@ -155,10 +193,11 @@ public class Tower : MonoBehaviour
         previewOnly = false;
         automaticTargeting = false;
         targeting.Reset();
-        if (stats.bodySprite != null)
+        if (!data.HasLevelPrefab(level) && stats.bodySprite != null)
             body.sprite = stats.bodySprite;
-        if (rockLift != null) rockLift.ApplyLevelVisuals(stats);
+        if (rockLift != null && !data.HasLevelPrefab(level)) rockLift.ApplyLevelVisuals(stats);
         initialized = true;
+        if (Barracks != null) Barracks.Initialize(this, registry, level);
         error = string.Empty;
         return true;
     }
@@ -168,9 +207,9 @@ public class Tower : MonoBehaviour
         if (!initialized || !isActiveAndEnabled || resolver == null || registry == null ||
             resolver.SessionId != sessionId || muzzle == null)
             error = $"{name}: tower is not initialized in the current session, enabled, or has no Muzzle.";
-        else if (!preview && (stats.projectilePrefab == null || stats.projectilePrefab.GetComponent<Projectile>() == null))
+        else if (!preview && Barracks == null && (stats.projectilePrefab == null || stats.projectilePrefab.GetComponent<Projectile>() == null))
             error = $"{name}: projectilePrefab must have a Projectile component.";
-        else if (!preview && !stats.projectilePrefab.GetComponent<Projectile>().TryValidate(out error))
+        else if (!preview && Barracks == null && !stats.projectilePrefab.GetComponent<Projectile>().TryValidate(out error))
             return false;
         else
             error = string.Empty;
@@ -220,6 +259,7 @@ public class Tower : MonoBehaviour
         }
         float dt = Time.deltaTime;
         if (Time.timeScale <= 0f || dt <= 0f) return;
+        if (Barracks != null) return;
         float previousCooldown = remainingCooldown;
         remainingCooldown = Mathf.Max(0f, remainingCooldown - dt);
         if (!automaticTargeting) return;

@@ -33,6 +33,7 @@ public sealed class WaveManager : MonoBehaviour
     private int waveIndex = -1, sessionId, failures;
     private bool scheduled, rewarded;
     private float remaining;
+    private int currentClearReward;
     public int TotalWaves => waves == null ? 0 : waves.Length;
     public int Spawned { get; private set; }
     public bool SpawnFinished { get; private set; }
@@ -65,6 +66,7 @@ public sealed class WaveManager : MonoBehaviour
         var next = waves[waveIndex + 1];
         if (!next || !next.IsValid) { Fail("Invalid wave data."); return false; }
         groups = next.GetGroups();
+        currentClearReward = next.ClearReward;
         foreach (var group in groups) if (!Route(group.routeId)) { Fail("Missing single-spline route: " + group.routeId); return false; }
         CountdownActive = false; CountdownRemaining = CountdownDuration = 0; incomingRoutes.Clear();
         waveIndex++; Spawned = 0; failures = 0; SpawnFinished = false; rewarded = false;
@@ -112,7 +114,7 @@ public sealed class WaveManager : MonoBehaviour
     {
         if (!session || session.SessionId != sessionId || session.State != GameState.Running ||
             session.Lives <= 0 || !SpawnFinished || session.AliveEnemies != 0 || rewarded) return;
-        rewarded = true; CompletedWaves = waveIndex + 1; flow.Economy.AddGold(20);
+        rewarded = true; CompletedWaves = waveIndex + 1; flow.Economy.AddGold(currentClearReward);
         Debug.Log($"LEVEL01 WAVE {CompletedWaves}: gold={flow.Economy.CurrentGold}, lives={session.Lives}, spawned={Spawned}, killed={session.WaveKills}, leaked={session.WaveLeaks}", this);
         if (waveIndex == TotalWaves - 1) session.MarkVictory();
         else
