@@ -68,13 +68,14 @@ public sealed class LevelFeedback : MonoBehaviour
         }
         if (session == null) return;
         var point = hud.input != null ? hud.input.SelectedPoint : null;
-        bool show = session.BuildAllowed && point != null && point.IsOccupied;
+        bool pending=hud.TryGetPendingRange(out var pendingOrigin,out var pendingRange);
+        bool show = session.BuildAllowed && point != null && (point.IsOccupied||pending);
         range.enabled = show;
         if (show)
         {
-            var tower = point.CurrentTowerHandle.Instance;
-            float radius = point.CurrentTowerHandle.ReadSnapshot().Range;
-            var origin = tower != null ? tower.transform.position : point.AnchorPosition;
+            var tower = point.IsOccupied?point.CurrentTowerHandle.Instance:null;
+            float radius = point.IsOccupied?point.CurrentTowerHandle.ReadSnapshot().Range:pendingRange;
+            var origin = point.IsOccupied?(tower != null ? tower.transform.position : point.AnchorPosition):pendingOrigin;
             var squad = tower != null ? tower.GetComponent<BarracksCombat>() : null;
             if (squad != null) origin = squad.RallyPosition;
             for (int i = 0; i < range.positionCount; i++)

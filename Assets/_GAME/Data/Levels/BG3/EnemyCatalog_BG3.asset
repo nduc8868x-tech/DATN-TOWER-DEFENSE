@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d60d23f499a8612409286a030906d88a, type: 3}
+  m_Name: EnemyCatalog_BG3
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCatalog
+  entries:
+  - {fileID: 11400000, guid: 18c0f28b654e4f044baf7e5411fdeede, type: 2}
+  - {fileID: 11400000, guid: 4de403c4c1cd7a2458b5d208a2ccb7ed, type: 2}
+  - {fileID: 11400000, guid: a0daef566096eb44da14b25b0f41acbc, type: 2}
+  - {fileID: 11400000, guid: 000233cddd2f34e47a09ea282a8a3bb7, type: 2}

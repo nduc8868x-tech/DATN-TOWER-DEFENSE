@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14080d4166098442ae1f2c50b5626e3, type: 3}
+  m_Name: EnemyData_MonsterCharacter_04
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyId: monstercharacter_04
+  prefab: {fileID: 986407073291460970, guid: 6f2d1cf29b1d20d448f0b1aafc1f9555, type: 3}
+  maxHP: 60
+  speed: 1.2
+  armor: 0
+  floorDamageAfterArmor: 0
+  defeatOnEscape: 0
+  bounty: 8
+  openingWaveBounties: 
+  leakDamage: 1

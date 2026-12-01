@@ -15,6 +15,16 @@ public sealed class TdGuiScreen : MonoBehaviour
     private readonly List<Action> unsubscribe=new List<Action>();
     private Transform panel;
     private bool busy;
+    [Serializable] public struct Element { public string id; public Transform target; }
+    [SerializeField] private bool authoredLayout;
+    [SerializeField] private Element[] elements = new Element[0];
+    public void CaptureAuthoredLayout()
+    {
+        if(authoredLayout&&elements!=null&&elements.Length>0)return;
+        var root=transform.Find("GUI Page");if(root==null)throw new InvalidOperationException("Missing GUI Page");
+        var list=new List<Element>();foreach(Transform child in root)list.Add(new Element{id=child.name,target=child});
+        elements=list.ToArray();authoredLayout=true;
+    }
     public static RectTransform Rect(Transform parent,string name,Vector2 size,Vector2 position)
     {
         var go=new GameObject(name,typeof(RectTransform));var r=(RectTransform)go.transform;r.SetParent(parent,false);r.anchorMin=r.anchorMax=new Vector2(.5f,.5f);r.sizeDelta=size;r.anchoredPosition=position;return r;
@@ -37,13 +47,17 @@ public sealed class TdGuiScreen : MonoBehaviour
     }
     public static TdGuiScreen OpenOverlay(Kind kind,TdGuiTheme art,Transform parent,Action onClose=null)
     {
-        var go=new GameObject(kind+" Overlay",typeof(RectTransform));go.transform.SetParent(parent,false);
-        go.SetActive(false);var screen=go.AddComponent<TdGuiScreen>();screen.theme=art;screen.page=kind;screen.overlay=true;screen.closed=onClose;screen.Build();go.SetActive(true);return screen;
+        foreach(var existing in parent.GetComponentsInChildren<TdGuiScreen>(true))
+            if(existing.overlay&&existing.page==kind&&!existing.gameObject.activeSelf)
+            {existing.closed=onClose;existing.gameObject.SetActive(true);existing.transform.SetAsLastSibling();return existing;}
+        var library=UiPrefabLibrary.Load();var prefab=library==null?null:kind==Kind.Settings?library.settingsOverlay:kind==Kind.Help?library.helpOverlay:null;
+        if(prefab==null){Debug.LogError("Missing authored UI prefab for "+kind);return null;}
+        var screen=Instantiate(prefab,parent,false);screen.theme=art;screen.closed=onClose;screen.gameObject.SetActive(true);screen.transform.SetAsLastSibling();return screen;
     }
     private Sprite Art(string key)=>theme!=null?theme.Get(key):null;
     public void Build()
     {
-        if(transform.Find("GUI Page")!=null)return;
+        if(authoredLayout||transform.Find("GUI Page")!=null)return;
         if(theme==null)theme=Resources.Load<TdGuiTheme>("TdGuiTheme");
         panel=Rect(transform,"GUI Page",new Vector2(1920,1080),Vector2.zero);
         if(!overlay){var bg=Picture(panel,"Background",Art("menu/bg"),new Vector2(1920,1080),Vector2.zero);var fit=bg.gameObject.AddComponent<AspectRatioFitter>();fit.aspectMode=AspectRatioFitter.AspectMode.EnvelopeParent;fit.aspectRatio=16f/9;}
@@ -94,7 +108,11 @@ public sealed class TdGuiScreen : MonoBehaviour
         var slider=bg.gameObject.AddComponent<Slider>();slider.fillRect=fill.rectTransform;slider.minValue=0;slider.maxValue=1;slider.transition=Selectable.Transition.None;
         Button(panel,name+" Toggle",Art("settings/button_on"),new Vector2(95,45),new Vector2(390,y));
     }
-    private Transform Find(string name)=>transform.Find("GUI Page/"+name);
+    private Transform Find(string name)
+    {
+        foreach(var element in elements)if(element.id==name&&element.target!=null)return element.target;
+        return transform.Find("GUI Page/"+name);
+    }
     private void Hook(string name,UnityAction action)
     {
         var t=Find(name);if(t==null)return;var b=t.GetComponent<Button>();UnityAction call=()=>{GuiAudio.Click();action();};b.onClick.AddListener(call);unsubscribe.Add(()=>{if(b!=null)b.onClick.RemoveListener(call);});
@@ -132,5 +150,5 @@ public sealed class TdGuiScreen : MonoBehaviour
     }
     private void Quality(int delta){int value=Mathf.Clamp(QualitySettings.GetQualityLevel()+delta,0,QualitySettings.names.Length-1);QualitySettings.SetQualityLevel(value);PlayerProgress.Data.quality=value;PlayerProgress.Store();Find("Quality").GetComponent<Text>().text=QualitySettings.names[value];}
     private void StartLevel(int difficulty){if(busy)return;PlayerProgress.Data.difficulty=difficulty;PlayerProgress.Store();busy=GuiNavigation.Go(GuiNavigation.PendingLevel,theme);}
-    private void Close(){if(overlay){var action=closed;closed=null;Destroy(gameObject);action?.Invoke();}else GuiNavigation.Go(GuiNavigation.ReturnScene==gameObject.scene.name?"MainMenu":GuiNavigation.ReturnScene,theme);}
+    private void Close(){if(overlay){var action=closed;closed=null;gameObject.SetActive(false);action?.Invoke();}else GuiNavigation.Go(GuiNavigation.ReturnScene==gameObject.scene.name?"MainMenu":GuiNavigation.ReturnScene,theme);}
 }

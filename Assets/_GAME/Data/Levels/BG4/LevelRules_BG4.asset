@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50e372755d348d849a7c76f7885a4f43, type: 3}
+  m_Name: LevelRules_BG4
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRules
+  useWaveUnlocks: 0
+  upgradeWave: 1
+  pointIds:
+  - P1
+  - P2
+  - P3
+  - P4
+  pointUnlockWaves: 01000000010000000100000001000000
+  towerIds:
+  - arrow
+  - rock
+  - magic
+  - barracks
+  towerUnlockWaves: 01000000010000000100000001000000
+  preparationMessages:
+  - "W1: \u0110\u01B0a l\xF5i xu\u1ED1ng \u0111i\u1EC7n \u1EA5n. 120 v\xE0ng: Cung
+    gi\u1EEF v\xF2ng cua A."
+  - "W2: C\u1ED5ng ph\u1EA3i m\u1EDF. B\u1ED5 sung h\u1ECFa l\u1EF1c cho B khi \u0111\u1EE7
+    v\xE0ng."
+  - "W3: Ph\xE9p \u1EDF \u0111o\u1EA1n chung l\xE0m ch\u1EADm qu\xE1i t\u1EEB c\u1EA3
+    hai c\u1EEDa."
+  - "W4: H\u1ED9 v\u1EC7 gi\xE1p \u0111i c\u1EA3 A v\xE0 B. N\xE2ng h\u1ECFa l\u1EF1c
+    \u0111\xFAng tuy\u1EBFn."
+  - "W5: Gi\xE1p d\u1ED3n B, Runner \u1EDF A. Gi\u1EEF h\u1ECFa l\u1EF1c c\u1EA3
+    hai tuy\u1EBFn."
+  - "W6: L\xF5i v\xE0o \u1ED5 kh\xF3a. Gi\u1EEF \u0111o\u1EA1n chung; v\xF2ng \u0111\xE1
+    \u0111ang kh\xE9p."
+  - "W7: C\u1EA3 5 qu\xE1i gi\xE1p \u0111i A. \u0110\u1EEBng b\u1ECF tr\u1ED1ng v\xF2ng
+    cua tr\xE1i!"
+  - "W8: Hai \u0111\u01B0\u1EDDng \u0111\u1EC1u c\xF3 gi\xE1p. L\xEDnh v\xE0 Ph\xE9p
+    h\u1ED7 tr\u1EE3 \u0111o\u1EA1n chung."
+  - "W9: Gi\u1EEF 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao. H\u1ED9 V\u1EC7
+    N\u1EE9t \u1EA4n s\u1EAFp t\u1EDBi B!"
+  - "W10: H\u1ED9 V\u1EC7 N\u1EE9t \u1EA4n t\u1EEB B. Gi\u1EEF A tr\u01B0\u1EDBc
+    7 Runner!"

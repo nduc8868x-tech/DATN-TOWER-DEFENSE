@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -7,21 +7,29 @@ public sealed class GameGuiCoordinator : MonoBehaviour
 {
     public TdGuiTheme theme;
     public LevelHUD hud;
+    [TextArea] public string victoryEnding = "";
     private GameSession session;
-    private GameObject result;
-    private TdGuiScreen pauseScreen;
+    [SerializeField] private ResultOverlayView victoryOverlay,defeatOverlay;
+    [SerializeField] private GameplayLinksView gameplayLinks;
+    [SerializeField] private PauseOverlayView pauseOverlay;
     private int sessionId,startingLives=20,awardedSession;
     private bool suppressPause;
+    private void Awake()
+    {
+        // An author can enable the scene instance to preview it in Edit Mode.
+        if(pauseOverlay!=null)pauseOverlay.Hide();
+        if(victoryOverlay!=null)victoryOverlay.Hide();if(defeatOverlay!=null)defeatOverlay.Hide();
+    }
     private void Start()
     {
         if(theme==null)theme=Resources.Load<TdGuiTheme>("TdGuiTheme");GuiAudio.Ensure();
         if(hud==null)hud=GetComponent<LevelHUD>();
-        if(transform.Find("Gameplay GUI Links")==null)
-        {
-            var links=TdGuiScreen.Rect(transform,"Gameplay GUI Links",new Vector2(1920,1080),Vector2.zero);
-            var settings=TdGuiScreen.Button(links,"Settings",theme.Get("menu/button_settings"),new Vector2(70,70),new Vector2(-840,-470));settings.onClick.AddListener(()=>Utility(TdGuiScreen.Kind.Settings));
-            var help=TdGuiScreen.Button(links,"Help",theme.Get("levels/btton_empty"),new Vector2(70,70),new Vector2(-745,-470),"?");help.onClick.AddListener(()=>Utility(TdGuiScreen.Kind.Help));
-        }
+        var library=UiPrefabLibrary.Load();
+        if(gameplayLinks==null&&library!=null&&library.gameplayLinks!=null)gameplayLinks=Instantiate(library.gameplayLinks,transform,false);
+        if(gameplayLinks!=null)gameplayLinks.Configure(()=>Utility(TdGuiScreen.Kind.Settings),()=>Utility(TdGuiScreen.Kind.Help));
+        if(pauseOverlay!=null)
+            pauseOverlay.Configure(ResumeFromPause,OpenPauseSettings,RestartFromPause,ReturnToLevels);
+        else Debug.LogError(name+": Assign Pause Overlay in GameGuiCoordinator.",this);
         Bind();
     }
     private void LateUpdate(){Bind();}
@@ -38,10 +46,19 @@ public sealed class GameGuiCoordinator : MonoBehaviour
     private void StateChanged(GameState state)
     {
         if(state==GameState.Victory||state==GameState.Defeat){ClearOverlays();ShowResult(state==GameState.Victory);return;}
-        if(state==GameState.Paused&&!suppressPause&&pauseScreen==null)
-            pauseScreen=TdGuiScreen.OpenOverlay(TdGuiScreen.Kind.Pause,theme,transform,()=>{if(session!=null&&session.State==GameState.Paused)session.Resume();pauseScreen=null;});
+        if(state==GameState.Paused&&!suppressPause&&pauseOverlay!=null)
+            pauseOverlay.Show();
         if(state==GameState.Preparing||state==GameState.Running){ClearOverlays();ClearResult();}
     }
+    private void ResumeFromPause(){if(session!=null&&session.State==GameState.Paused)session.Resume();}
+    private void OpenPauseSettings()
+    {
+        if(session==null||session.State!=GameState.Paused)return;
+        pauseOverlay.Hide();
+        TdGuiScreen.OpenOverlay(TdGuiScreen.Kind.Settings,theme,transform,()=>{if(this!=null&&pauseOverlay!=null&&session!=null&&session.State==GameState.Paused)pauseOverlay.Show();});
+    }
+    private void RestartFromPause(){if(hud!=null&&hud.flow!=null)hud.flow.StartNewSession();}
+    private void ReturnToLevels(){GuiNavigation.Go("Levels",theme);}
     private void Utility(TdGuiScreen.Kind kind)
     {
         if(session==null||!session.BuildAllowed)return;suppressPause=true;bool resume=session.Pause();suppressPause=false;
@@ -49,32 +66,28 @@ public sealed class GameGuiCoordinator : MonoBehaviour
     }
     private void ShowResult(bool won)
     {
-        if(result!=null)return;var canvas=TdGuiScreen.Rect(transform,won?"Victory GUI":"Defeat GUI",new Vector2(1920,1080),Vector2.zero);result=canvas.gameObject;
-        var shade=TdGuiScreen.Picture(canvas,"Shade",theme.Get("win/dark"),new Vector2(4000,3000),Vector2.zero);shade.raycastTarget=true;
-        string group=won?"win":"failed";
-        TdGuiScreen.Picture(canvas,"Result Board",theme.Get(group+"/table"),new Vector2(510,640),Vector2.zero);
-        TdGuiScreen.Picture(canvas,"Result Header",theme.Get(group+"/header_"+(won?"win":"failed")),new Vector2(335,115),new Vector2(0,285));
-        TdGuiScreen.Picture(canvas,"Inner Window",theme.Get(won?"win/window":"failed/wondow"),new Vector2(365,430),new Vector2(0,-5));
+        var library=UiPrefabLibrary.Load();var view=won?victoryOverlay:defeatOverlay;
+        if(view==null&&library!=null)
+        {
+            var prefab=won?library.victoryOverlay:library.defeatOverlay;
+            if(prefab!=null){view=Instantiate(prefab,transform,false);view.Hide();if(won)victoryOverlay=view;else defeatOverlay=view;}
+        }
+        if(view==null){Debug.LogError("Missing authored result overlay",this);return;}
+        if(view.gameObject.activeSelf)return;
         int stars=0;
         if(won)
         {
             string scene=gameObject.scene.name;if(awardedSession!=session.SessionId){stars=PlayerProgress.Award(scene,session.Lives,startingLives);awardedSession=session.SessionId;}else stars=PlayerProgress.Stars(scene);
         }
-        TdGuiScreen.Picture(canvas,"Stars",theme.Get("win/star_"+(won?stars+1:1)),new Vector2(285,160),new Vector2(0,100));
-        TdGuiScreen.Label(canvas,"Message",won?"LEVEL COMPLETE\n"+session.Lives+" LIVES REMAIN\nBEST: "+PlayerProgress.Stars(gameObject.scene.name)+" STARS":"BASE LOST\nTry another tower placement\nor change difficulty.",new Vector2(365,200),new Vector2(0,-70),30);
-        var levels=TdGuiScreen.Button(canvas,"Level Select",theme.Get(won?"win/button_menu":"failed/button_left"),new Vector2(105,105),new Vector2(-110,-265));levels.onClick.AddListener(()=>{GuiAudio.Click();GuiNavigation.Go("Levels",theme);});
-        var retry=TdGuiScreen.Button(canvas,won?"Next":"Retry",theme.Get(won?"win/button_right":"failed/button_restart"),new Vector2(105,105),new Vector2(110,-265));
-        if(won)
-        {
-            int level=1;int.TryParse(gameObject.scene.name.Replace("Level",""),out level);string next="Level"+(level+1).ToString("00");retry.interactable=Application.CanStreamedLevelBeLoaded(next);
-            retry.onClick.AddListener(()=>{GuiNavigation.PendingLevel=next;GuiNavigation.ReturnScene="Levels";GuiNavigation.Go("Difficulty",theme);});
-            if(!retry.interactable)TdGuiScreen.Label(canvas,"More Levels","More levels coming soon",new Vector2(400,40),new Vector2(0,-355),23);
-        }
-        else retry.onClick.AddListener(()=>{GuiAudio.Click();hud.flow.StartNewSession();});
+        int level;int.TryParse(gameObject.scene.name.Replace("Level",""),out level);string next="Level"+(level+1).ToString("00");
+        bool canContinue=!won||Application.CanStreamedLevelBeLoaded(next);
+        string ending=string.IsNullOrEmpty(victoryEnding)?"BEST: "+PlayerProgress.Stars(gameObject.scene.name)+" STARS":victoryEnding;
+        view.Show(session.Lives,stars,ending,canContinue,
+            ()=>GuiNavigation.Go("Levels",theme),
+            ()=>{if(won){GuiNavigation.PendingLevel=next;GuiNavigation.ReturnScene="Levels";GuiNavigation.Go("Difficulty",theme);}else if(hud!=null&&hud.flow!=null)hud.flow.StartNewSession();});
     }
-    private void ClearResult(){if(result==null)return;result.SetActive(false);Destroy(result);result=null;}
-    private void ClearOverlays(){foreach(var gui in GetComponentsInChildren<TdGuiScreen>(true))if(gui.overlay){gui.gameObject.SetActive(false);Destroy(gui.gameObject);}pauseScreen=null;}
-    private void ClearPause(){if(pauseScreen==null)return;pauseScreen.gameObject.SetActive(false);Destroy(pauseScreen.gameObject);pauseScreen=null;}
+    private void ClearResult(){if(victoryOverlay!=null)victoryOverlay.Hide();if(defeatOverlay!=null)defeatOverlay.Hide();}
+    private void ClearOverlays(){foreach(var gui in GetComponentsInChildren<TdGuiScreen>(true))if(gui.overlay){gui.closed=null;gui.gameObject.SetActive(false);}if(pauseOverlay!=null)pauseOverlay.Hide();}
     private void Unbind(){if(session!=null){session.StateChanged-=StateChanged;session.SnapshotChanged-=Snapshot;}session=null;}
     private void OnDisable(){Unbind();ClearOverlays();ClearResult();}
 }

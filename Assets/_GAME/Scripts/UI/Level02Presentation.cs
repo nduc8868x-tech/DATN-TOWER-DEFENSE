@@ -1,10 +1,11 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.UI;
 
 // Scene-specific tutorial and boss HUD. No state changes or combat callbacks originate here.
 public sealed class Level02Presentation : MonoBehaviour
 {
     public LevelHUD hud;
+    public string bossDisplayName = "VỆ BINH PHA LÊ";
     private Text notice,bossLabel;
     private Image bossFill;
     private GameObject bossPanel;
@@ -50,7 +51,7 @@ public sealed class Level02Presentation : MonoBehaviour
         }
         if(bossHealth==null)foreach(var enemy in FindObjectsByType<EnemyMelee>(FindObjectsSortMode.None))if(enemy.boss && enemy.GetComponent<Enemy>().IsAlive){bossHealth=enemy.GetComponent<EnemyHealth>();break;}
         bool alive=bossHealth!=null && !bossHealth.IsDead;bossPanel.SetActive(alive);
-        if(alive){bossFill.fillAmount=bossHealth.CurrentHP/(float)bossHealth.MaxHP;bossLabel.text="VỆ BINH PHA LÊ  "+bossHealth.CurrentHP+" / "+bossHealth.MaxHP;}
+        if(alive){bossFill.fillAmount=bossHealth.CurrentHP/(float)bossHealth.MaxHP;bossLabel.text=bossDisplayName+"  "+bossHealth.CurrentHP+" / "+bossHealth.MaxHP;}
     }
     private void OnDestroy(){if(bossFill!=null && bossFill.sprite!=null)Destroy(bossFill.sprite);}
 }

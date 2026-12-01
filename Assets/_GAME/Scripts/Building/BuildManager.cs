@@ -23,6 +23,7 @@ public class BuildManager : MonoBehaviour
         if (!bootstrapper) bootstrapper = GetComponent<FlowBootstrapper>();
     }
     public ITowerFactory GetTowerFactory() => bootstrapper != null ? bootstrapper.TowerFactory : null;
+    public bool TryGetTowerData(string id,out TowerData data){data=null;return catalog!=null&&catalog.TryGet(id,out data);}
     public bool TryGetBuildCost(string id, out int cost) => TryGetTowerCost(id, 1, out cost);
     public bool TryGetUpgradeCost(string id, int level, out int cost) => TryGetTowerCost(id, level, out cost);
     public bool TryGetTowerCost(string id, int level, out int cost)

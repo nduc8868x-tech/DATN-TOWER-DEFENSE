@@ -50,6 +50,26 @@ public sealed class LevelHUD : MonoBehaviour
     public GameObject resultPanel;
     public Button resultRestart;
 
+    [Header("Build Confirmation")]
+    [SerializeField] private BuildMenuSelectionView buildSelection;
+    private string pendingTowerId;
+    private BuildPoint pendingPoint;
+    private int pendingSessionId;
+    public string PendingTowerId => pendingTowerId;
+    public bool HasPendingPurchase => !string.IsNullOrEmpty(pendingTowerId);
+    public void CancelPendingPurchase(){pendingTowerId=null;pendingPoint=null;pendingSessionId=0;if(buildSelection!=null)buildSelection.Hide();}
+    public bool TryGetPendingRange(out Vector3 origin,out float radius)
+    {
+        origin=default;radius=0;
+        if(!HasPendingPurchase||pendingPoint==null||builds==null||!builds.TryGetTowerData(pendingTowerId,out var data)||!data.TryGetLevel(1,out var stats,out _))return false;
+        var prefab=data.PrefabForLevel(1);if(prefab!=null&&prefab.GetComponent<BarracksCombat>()!=null)return false;
+        origin=pendingPoint.AnchorPosition;radius=stats.range;return true;
+    }
+    private void ValidatePendingPurchase()
+    {
+        if(!HasPendingPurchase)return;
+        if(flow==null||flow.Session==null||flow.Session.SessionId!=pendingSessionId||!flow.Session.BuildAllowed||input==null||input.SelectedPoint!=pendingPoint||pendingPoint==null||!pendingPoint.isActiveAndEnabled||pendingPoint.IsOccupied||builds==null||!builds.PointUnlocked(pendingPoint)||!builds.IsUnlocked(pendingTowerId))CancelPendingPurchase();
+    }
     private GameSession boundSession;
     private bool eventsBound;
 
@@ -112,6 +132,7 @@ public sealed class LevelHUD : MonoBehaviour
 
     private void OnDisable()
     {
+        CancelPendingPurchase();
         if (pause != null)
             pause.onClick.RemoveListener(TogglePause);
 
@@ -153,6 +174,7 @@ public sealed class LevelHUD : MonoBehaviour
         }
 
         TryBindEvents();
+        ValidatePendingPurchase();
         UpdateBuildMenuPosition();
     }
 
@@ -228,6 +250,7 @@ public sealed class LevelHUD : MonoBehaviour
 
     public void Restart()
     {
+        CancelPendingPurchase();
         if (flow == null)
             return;
 
@@ -264,8 +287,16 @@ public sealed class LevelHUD : MonoBehaviour
         if (input.SelectedPoint == null)
             return;
 
+        var point=input.SelectedPoint;
+        if(flow==null||flow.Session==null||!flow.Session.BuildAllowed||point.IsOccupied||!builds.PointUnlocked(point)||!builds.IsUnlocked(towerId)||!builds.TryGetBuildCost(towerId,out var price)||!flow.Economy.CanAfford(price)){RefreshCurrent();return;}
+        if(pendingTowerId!=towerId||pendingPoint!=point||pendingSessionId!=flow.Session.SessionId)
+        {
+            CancelPendingPurchase();pendingTowerId=towerId;pendingPoint=point;pendingSessionId=flow.Session.SessionId;
+            RefreshCurrent();return;
+        }
+        CancelPendingPurchase();
         if (!builds.TryBuild(
-                input.SelectedPoint,
+                point,
                 towerId,
                 out var error))
         {
@@ -324,6 +355,7 @@ public sealed class LevelHUD : MonoBehaviour
 
     private void SelectionChanged(BuildPoint _)
     {
+        CancelPendingPurchase();
         RefreshCurrent();
     }
 
@@ -413,6 +445,7 @@ public sealed class LevelHUD : MonoBehaviour
 
     private void Refresh(SessionSnapshot snapshot)
     {
+        ValidatePendingPurchase();
         RefreshResources(snapshot);
         RefreshControls(snapshot);
         RefreshBuildMenu(snapshot);
@@ -519,6 +552,11 @@ public sealed class LevelHUD : MonoBehaviour
             sell.interactable = false;
         }
 
+        if(buildSelection!=null)
+        {
+            if(emptyPoint&&HasPendingPurchase&&builds.TryGetTowerData(pendingTowerId,out var selectedData))buildSelection.Show(selectedData);
+            else buildSelection.Hide();
+        }
         if (!occupied)
             return;
 
@@ -545,6 +583,7 @@ public sealed class LevelHUD : MonoBehaviour
                 hasUpgradePrice &&
                 buildAllowed &&
                 snapshot.Gold >= upgradePrice;
+            var upgradeView=upgrade.GetComponent<BuildPurchaseButtonView>();if(upgradeView!=null)upgradeView.Refresh(upgrade,upgradeView.priceText!=null?upgradeView.priceText.text:"",false);
         }
 
         if (sell != null)
@@ -555,6 +594,7 @@ public sealed class LevelHUD : MonoBehaviour
             );
 
             sell.interactable = buildAllowed;
+            var sellView=sell.GetComponent<BuildPurchaseButtonView>();if(sellView!=null)sellView.Refresh(sell,"+"+BuildManager.CalculateSellRefund(point.TotalInvested),false);
         }
     }
 
@@ -590,6 +630,8 @@ public sealed class LevelHUD : MonoBehaviour
             hasPrice &&
             unlocked &&
             gold >= price;
+        var view=button.GetComponent<BuildPurchaseButtonView>();
+        if(view!=null)view.Refresh(button,hasPrice?price.ToString():"—",pendingTowerId==towerId&&pendingPoint==input.SelectedPoint);
     }
 
     private static void RefreshLockedButton(
@@ -603,6 +645,7 @@ public sealed class LevelHUD : MonoBehaviour
         button.interactable = false;
 
         Label(button, "Khóa");
+        var view=button.GetComponent<BuildPurchaseButtonView>();if(view!=null)view.Refresh(button,"—",false);
     }
 
     private void RefreshResult(SessionSnapshot snapshot)
