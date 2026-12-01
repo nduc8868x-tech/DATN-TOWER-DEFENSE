@@ -15,6 +15,14 @@ public class EnemyHealth : MonoBehaviour
 
     private Enemy enemy;
     private bool floorDamageAfterArmor;
+    private float damageTakenMultiplier=1f;
+    public float DamageTakenMultiplier => damageTakenMultiplier;
+    // Temporary modifier belongs to this instance, not EnemyData.
+    public void SetDamageTakenMultiplier(float multiplier)
+    {
+        if(float.IsNaN(multiplier)||float.IsInfinity(multiplier))return;
+        damageTakenMultiplier=Mathf.Clamp(multiplier,.05f,1f);
+    }
 
     public int MaxHP => maxHP;
     public int CurrentHP => currentHP;
@@ -46,6 +54,7 @@ public class EnemyHealth : MonoBehaviour
         }
 
         data = enemyData;
+        damageTakenMultiplier=1f;
         maxHP = Mathf.Max(1, Mathf.RoundToInt(data.maxHP * healthMultiplier));
         armor = Mathf.Clamp01(data.armor);
         floorDamageAfterArmor = data.floorDamageAfterArmor;
@@ -75,7 +84,7 @@ public class EnemyHealth : MonoBehaviour
         // Quy ước: đòn đánh hợp lệ gây tối thiểu 1 sát thương.
         int damage = Mathf.Max(
             1,
-            Mathf.FloorToInt(rawDamage * (1f - armor) + (floorDamageAfterArmor ? 0f : 0.5f))
+            Mathf.FloorToInt(rawDamage * (1f - armor) * damageTakenMultiplier + (floorDamageAfterArmor ? 0f : 0.5f))
         );
 
         currentHP = Mathf.Max(0, currentHP - damage);

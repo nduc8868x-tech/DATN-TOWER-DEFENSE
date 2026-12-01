@@ -46,7 +46,7 @@ public static class LevelCombatReferenceSmoke
         try
         {
             if(File.Exists("Library/LevelCombatReferenceSmoke.request")&&!EditorApplication.isPlaying&&!EditorApplication.isCompiling&&!EditorApplication.isUpdating)
-            {File.Delete("Library/LevelCombatReferenceSmoke.request");Begin();return;}
+            {try{File.Delete("Library/LevelCombatReferenceSmoke.request");}catch(IOException){return;}Begin();return;}
             if(phase==0||!EditorApplication.isPlaying||EditorApplication.isPaused)return;
             if(UnityEngine.Object.FindObjectsByType<MagicProjectile>(FindObjectsSortMode.None).Any(x=>x.isActiveAndEnabled))sawMagic=true;
             if(EditorApplication.timeSinceStartup-since<.6)return;

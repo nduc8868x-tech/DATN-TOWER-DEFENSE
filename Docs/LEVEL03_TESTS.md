@@ -146,3 +146,10 @@ Completed 8 successfulSpawns=18
 Completed 9 successfulSpawns=18
 Completed 10 successfulSpawns=21
 ```
+
+
+## Boss golem có gameplay — 02/12/2026
+
+Thay hình Monster04 bằng golem; kích hoạt một lần ởHP≤50%, windup0,75s, roll2s×1,4; đấm30/1,8s dùng timer với animation windup0,5s. Chi tiết file và Inspector: BOSS_LEVEL03_IMPLEMENTATION.md.
+
+Fixture PASS: một lần/slow/Pause2pha/Resume2×, chết2pha bounty40mộtlần+dọnxác, Restart2pha, timingđấm, bánBarracks, lọtđíchDefeat. Hai fullrun Normal2× cùng lineup tham chiếu không cấp tiền/HP: tắtroll203,42s/bậtroll201,98s, cảhai148quái/10wave/20mạng/3sao/386vàng. Bosslifetime35,64→34,97giây gameplay; active dùngroll1lần. Không tự đổi số liệu hoặc kinh tế. Profile/difficulty/scene được khôi phục. Không phải fulltestEasy/Hard/1× hay Windowsbuild; chưacommit/push.

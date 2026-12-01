@@ -827,7 +827,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
   m_Name: 
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   m_RenderShadows: 1
   m_RequiresDepthTextureOption: 2
   m_RequiresOpaqueTextureOption: 2
@@ -1135,7 +1135,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   m_ComponentVersion: 2
   m_LightType: 4
   m_BlendStyleIndex: 0
@@ -2012,7 +2012,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -231948628125939053, guid: e64ac026210ad8f41bada1d7b47d728f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2103,7 +2103,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -5172981082200280501, guid: 6d7ae680de677dd43967795d428db850, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -2694,7 +2694,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 1
+  m_SortingOrder: 7
   m_MaskInteraction: 0
   m_Sprite: {fileID: -231948628125939053, guid: e64ac026210ad8f41bada1d7b47d728f, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -3407,23 +3407,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4377773096149330745, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: flow
-      value:
+      value: 
       objectReference: {fileID: 1768148031}
     - target: {fileID: 4377773096149330745, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: input
-      value:
+      value: 
       objectReference: {fileID: 1768148039}
     - target: {fileID: 4377773096149330745, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: waves
-      value:
+      value: 
       objectReference: {fileID: 1768148032}
     - target: {fileID: 4377773096149330745, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: builds
-      value:
+      value: 
       objectReference: {fileID: 1768148040}
     - target: {fileID: 4377773096149330745, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: worldCamera
-      value:
+      value: 
       objectReference: {fileID: 519420031}
     - target: {fileID: 5622312316552364151, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: m_Name
@@ -3431,7 +3431,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7134348976698281920, guid: 113010f0dde96774bb5458dcff42c438, type: 3}
       propertyPath: worldCamera
-      value:
+      value: 
       objectReference: {fileID: 519420031}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

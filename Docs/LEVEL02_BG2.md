@@ -43,3 +43,8 @@ Menu `DATN/Integration/Configure Level02 BG2` chỉ chạy khi Level02 đang m�
 Các ô trong Hierarchy dùng tên BuildPoint_01–04, giữ ID gameplay P1–P4. Cấu trúc giống Level01: SpriteRenderer + CircleCollider2D + BuildPoint, chỉ một child BuildAnchor; ô 04 có thêm RallyAnchor. Giữ vị trí, scale và offset anchor đã căn cho map này; không sao chép offset vị trí của map Level01 sang map Level02. Các ô là đối tượng scene độc lập như Level01, không sửa prefab BuildPoint gốc.
 
 Menu `DATN/Integration/Align Level02 BuildPoints With Level01` đồng bộ tên, icon, collider và dọn child Anchor không dùng. Configure Level02 BG2 cũng gọi bước này và nhận diện ô bằng PointId để không tạo trùng sau khi đổi tên.
+
+
+## Boss pha lê đã triển khai — 02/12/2026
+
+Enemy_BG2_boss đã thay hình tạm bằng100frame Boss LV 2, giữ GUID và chỉ số950HP/0,7/20%/20vàng. BossCrystalCombat kích hoạt Hộ Giáp một lần khiHP≤50%: dừng kết tinh0,8s, giáp4s giảm thêm20%damage (100raw:80→64), rồi hếtgiáp. AnimationIdle+ring/glow được dùng cho cast vì asset chỉ có5độngtáccơbản. Melee30/1,8s đồngbộvớiAttack, khôngdamageevent. Hai fullrun đối chứng Normal2× đều150quái/10wave/20mạng/3sao/134vàng, không cấp tiền hay sửa dữliệu. Chi tiết Inspector và kiểm thử: BOSS_LEVEL02_IMPLEMENTATION.md. Các đoạn nói boss dùng hình tạm phía trên là lịch sử trước cập nhật này.

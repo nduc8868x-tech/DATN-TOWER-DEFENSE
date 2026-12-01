@@ -1,18 +1,32 @@
 # DATN Tower Defense — ngữ cảnh dự án và hướng dẫn làm level tiếp theo
 
-Cập nhật: 01/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
+Cập nhật: 02/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
-## Tổng quan hiện tại — bản lưu 01/12/2026
+## Tổng quan hiện tại — cập nhật 02/12/2026
 
 - Có bốn level gameplay, nối từ MainMenu → Levels → Difficulty. Lv2/Lv3/Lv4 dùng cấu hình và prefab BG2/BG3/BG4 riêng; không sửa prefab gốc rồi cho rằng mọi bản sao sẽ đổi theo.
-- Lv3: quái thường MonsterCharacter_10, nhanh MonsterCharacter_08, giáp MonsterCharacter_07. Lv4: thường MonsterEnemy_04, nhanh MonsterEnemy_01, giáp MonsterEnemy_03. Boss và lính vẫn dùng asset tạm; xem tài liệu từng level.
+- Lv3: quái thường MonsterCharacter_10, nhanh MonsterCharacter_08, giáp MonsterCharacter_07. Lv4: thường MonsterEnemy_04, nhanh MonsterEnemy_01, giáp MonsterEnemy_03. Boss Lv2 dùng golem pha lê với Hộ Giáp; Boss Lv3 dùng golem đá phủ rêu với cuộn đá; Boss Lv4 dùng chiến binh khiên với Phản Kích Cổ Ấn. Lính vẫn dùng asset tạm; xem tài liệu từng level.
 - Các scene giao diện chính và HUD_Level01–04 đã có prefab trong Prefabs/UI/Screens; overlay chỉnh được trực quan. SettingsOverlay đồng bộ bố cục SettingsScreen, giữ hành vi quay lại Pause/gameplay.
 - Menu xây bốn HUD dùng bố cục/icon người dùng chỉnh ở HUD_Level03. Giá màu vàng lấy từ catalog; thiếu vàng làm mờ cả icon con. Chọn loại tháp lần đầu hiện tick, mô tả, chỉ số và phạm vi; bấm tick lần nữa mới xây và trừ tiền một lần.
 - Xác nhận đang chờ bị hủy khi đổi điểm, bỏ chọn, Pause, Restart, kết thúc trận hoặc tắt HUD. Không thay giá, combat, wave hay vị trí bản đồ trong thay đổi menu này.
-- Đã compile và kiểm tra Play Mode UI bốn level; kiểm tra chuột thật ở Lv3 thấy tick, mô tả, giá và mua đúng một tháp. Đã sửa/lưu CanvasRenderer cho tick ở cả bốn prefab. Chưa có kiểm chứng toàn bộ wave hoặc Windows build sau thay đổi UI mới nhất.
-- Các mục ghi “chưa commit/push” bên dưới là nhật ký tại thời điểm kiểm thử. Tác vụ lưu bản này được người dùng yêu cầu commit/push toàn bộ thay đổi hiện tại lên nhánh integration/level01-basic-loop; kết quả Git được báo sau thao tác.
+- Đã compile và kiểm tra Play Mode UI bốn level; kiểm tra chuột thật ở Lv3 thấy tick, mô tả, giá và mua đúng một tháp. Đã sửa/lưu CanvasRenderer cho tick ở cả bốn prefab. Đã kiểm chứng full10wave Normal2× Lv2, Lv3 và Lv4 sau cập nhật boss/UI; chưa Windows build hoặc đầy đủ Easy/Hard/1×.
+- Commit f260ef3 đã push lên integration/level01-basic-loop ngày01/12/2026. Bản lưu ngày02/12/2026 bao gồm các thay đổi boss Lv2/Lv3/Lv4 và chỉnh sửa hiện có của người dùng theo yêu cầu commit/push. Các câu “chưa commit/push” ở nhật ký phía dưới mô tả thời điểm kiểm thử, không phải trạng thái Git hiện tại.
 
 Tài liệu mới cần đọc: Docs/BUILD_CONFIRMATION_UI.md, Docs/ALL_UI_PREFABS.md, Docs/LEVEL03_BG3.md, Docs/LEVEL04_BG4.md, Docs/LEVEL_PATH_MAGIC_BARRACKS_FIX.md.
+
+## Mốc lưu dự án — 02/12/2026
+
+| Boss | Prefab riêng | Cơ chế đang bật | Fullrun Normal 2× |
+|---|---|---|---|
+| Lv2 | BG2/Enemy_BG2_boss | HP≤50%: kết tinh0,8s, giáp4s giảm thêm20% damage, một lần |150quái,20mạng,3sao,134vàng|
+| Lv3 | BG3/Enemy_BG3_Golem | HP≤50%: lấy đà0,75s, lăn2s×1,4, một lần |148quái,20mạng,3sao,386vàng|
+| Lv4 | BG4/Enemy_BG4_SealGuardian | HP≤50%: tụ lực0,6s, phản kích15damage/cap3 lính/radius1,1, một lần |169quái,20mạng,3sao,401vàng|
+
+Đã kiểm tra tắt/bật kỹ năng bằng cùng đội hình tham chiếu ở mỗi level, không cấp thêm tiền/HP trong fullrun. Đã kiểm tra riêng damage, Pause/2×, chết/Restart, bounty một lần, cleanup và hồi quy Phép/Lính/path Lv2–4. Đây không phải chứng minh mọi đội hình đều thắng; chưa full Easy/Hard/Normal1× hoặc Windows build.
+
+Đọc Docs/BOSS_LEVEL02_IMPLEMENTATION.md, Docs/BOSS_LEVEL03_IMPLEMENTATION.md và Docs/BOSS_LEVEL04_IMPLEMENTATION.md trước khi sửa boss. Root SpriteRenderer bị tắt nhưng giữ cho API hướng/validation; sửa hình ở Crystal Visual/Golem Visual/Guardian Visual. Skill nằm ở BossCrystalCombat/BossGolemCombat/BossSealGuardianCombat trên prefab tương ứng. Không chạy lại công cụ thiết lập toàn level chỉ để chỉnh boss.
+
+Bản lưu này cũng giữ các chỉnh sửa đã có của người dùng trong Level01.unity, Enemy_Normal.prefab và Enemy_Runner.prefab. Không reset, đổi nhánh hoặc tự gộp thay đổi remote.
 
 ## Môi trường và nguyên tắc làm việc
 
@@ -215,3 +229,46 @@ XemDocs/ALL_UI_PREFABS.md:10CanvasproductionđãSaveAsPrefabAndConnect vàoPrefa
 ## Menu xây tháp xác nhận — 01/12/2026
 
 Xem Docs/BUILD_CONFIRMATION_UI.md. Đồng bộ riêng menu/icon HUD3 sang HUD1/2/4, thêm giá vàng từ catalog, CanvasGroup làm mờ toàn bộ nút khi thiếu vàng. Bấm chọn hiện tick/mô tả/thông số/phạm vi, bấm lần hai mới xây và trừ tiền một lần. Hủy pending khi đổi điểm/deselect/Pause/Restart/endgame/HUD disable. Không đổi giá/combat/wave/map. Play Mode UI bốn level PASS; chuột Game View Lv3 kiểm tra hình. Chưa Windows build/fullwave; không commit/push.
+
+
+## Phân tích asset Boss Lv3 — 02/12/2026
+
+Xem Docs/BOSS_LEVEL03_ASSET_ANALYSIS.md: nguồn Boss/Boss LV 3 có170PNG,9nhóm (Run10frame, còn lại20), canvas1100x1100. Golem đá phủ rêu, Specialty cuộn đá và Specialty_2 lăn. Tên đề xuất Thạch Vệ Tử Ảnh. Chỉ viết hồ sơ; chưa thay prefab/EnemyData hoặc lập trình kỹ năng. Boss hiện950HP/speed0,58/giáp20%/bounty40, cận chiến30 mỗi1,8s; giữ riêng thông số hiện tại với đề xuất. Chưa PlayMode/commit/push trong tác vụ này.
+
+
+## Boss Lv3 đã thay prefab — 02/12/2026
+
+Xem Docs/BOSS_LEVEL03_IMPLEMENTATION.md. Enemy_BG3_Golem giữ GUID/root/bar, thay sprite/controller bằng170PNG từ Boss/Boss LV 3,9clip riêng trong Animations/Enemies/BG3/Boss_Level03. EnemyData/wave/map không đổi. Idle/Walk/Run/Hurt/Die đã nối cơ chế cũ; Attack/Jump/Specialty/Roll mới chuẩn bị clip/state, chưa tự kích hoạt gameplay. Kế hoạch: nối đấm30/1,8s một nguồn damage; sau đó thử cuộn một lần khiHP≤50%, lấyđà0,75s/lăn2s×1,4, chưa áp dụng thông số này vào runtime. Không tuyên bố đã có kỹ năng lăn.
+
+Compile/PlayMode fixture spawn catalogBG3 đườngB PASS:8state sprite/no-root-motion,Walk,Pause/Resume,2× đo2,00,giáp100→80,bounty40mộtlần,dọnxác,lọtđíchDefeat,Restartdọnboss/về1×. Test dùng difficultyEasy đang chọn(760HP),base950 giữ nguyên. Hash data/scene và các prefab người dùng sửa giữ nguyên. Khôi phục sceneLevel04/profile. Chưafullwave/Windowsbuild/commit/push.
+
+
+## Gameplay Boss Lv3 đã bật — 02/12/2026
+
+Xem Docs/BOSS_LEVEL03_IMPLEMENTATION.md và Docs/LEVEL03_TESTS.md. BossGolemCombat trên BG3/Enemy_BG3_Golem: visual child Golem Visual, root SpriteRenderer disabled nhưng giữ để EnemyMovement flip; Animator riêng Boss_Level03_Gameplay, EnemyAnimationDriver disabled chỉ boss này. 50%HP kích hoạt1lần: dừng lấyđà0,75s → lăn2s×1,4 → Walk. Metadata40frameSpecialty/Roll căn pivot theoalpha, khôngrootmotion. EnemyMelee attackWindup0,5 boss/0quáikhác, AttackStarted chỉ hình; timer gây30mỗi1,8s. Khôngdamageevent/AOE/stun. EnemySlowEffect thêmSetSpeedMultiplier vàInitialize(baseSpeed); EnemyMovement.Initialize gọi đểkhôngnhầmtốcđộprefab, lănnhânvớislowmạnhnhất. Death/Restart/escapehủy,Pause/2×theotimeScale. HP950/speed0,58/armor20%/bounty40/data/wave/mapgiữnguyên.
+
+Fixture kỹnăngPASS;2fullrun Normal2× cùng2Cung+Phép+Đá khôngcấptiền/HP: tắtroll203,42s/bật201,98s, cảhai148quái/10wave/20mạng/3sao/386vàng; activelăn1lần. Bosslifetime35,64→34,97gameplaygiây. MốcProgress≥0,5khôngphảibằngchứngchínhxácđoạnchung; lineupkhôngLính, kiểmmeleeLínhriêng. Hồsơ/difficulty/sceneLevel04khôiphục. Chưa fullEasy/Hard/Normal1×/Windowsbuild;khôngcommit/push.
+
+Hồi quy Phép/Lính/path Level02–04 sau gameplayBoss: UI mua/nâng2loại, quái4vai×2tuyến, movement/magicdamage/sốlính2–3 đềuPASS. Hash tấtcảData/Scenes và2prefabquáingườidùngsửagiữnguyên. ToolLevelCombatReferenceSmoke.requestretryIOExceptiontránhracevớitiếntrìnhghi;khôngđổicombat.
+
+
+## Boss Lv2 — Hộ Giáp Pha Lê, 02/12/2026
+
+Đọc Docs/BOSS_LEVEL02_IMPLEMENTATION.md. Nguồn Boss/Boss LV 2 có100PNG1100×1100,5nhóm20frame (Idle/Walk/Attack/Hurt/Die); không có cast/roll/jump riêng. Đã import và thay hình trong Prefabs/BG2/Enemy_BG2_boss, giữ GUID588dde2646e7924499a9cbdc2f0f3236/root/bar. Crystal Visual hiển thị, rootrenderer disabled giữ API flip. Controller riêng trong Animations/Enemies/BG2/Boss_Level02. BossCrystalCombat:50%HP một lần, kết tinh0,8s dừng đi, giáp4s giảm thêm20%damage; Idle+glow/ring làm hiệuứng cast. Vẫn chịu slow, không hồiHP/AOE/stun/sinhquái. Melee30/1,8s, windup0,5s dùng AttackStarted chỉ vẽ.
+
+EnemyHealth thêm damageTakenMultiplier theoinstance, mặcđịnh1 và reset khi Initialize. raw×(1−armor)×multiplier rồi làmtròn theo luật cũ/tối thiểu1;100raw→80/64/80 trước/trong/saugiáp. Không sửa armor hoặcEnemyData. Death/Restart/escape/tắtcomponent xóa modifier vàVFX. Skill/Animator/VFX theo timeScale. Inspector Boss Crystal Combat chỉnh Enable Shield, Trigger Health Fraction, Channel Seconds, Shield Seconds, Damage Reduction. Giữ950HP/0,7speed/20%armor/20vàng, W10routeB+4s vàbosslọtDefeat.
+
+Fixture cơchếPASS, bao gồm Pause/Resume2× hai pha, modifier/slow/minDamage, chết+Restart hai pha, bounty20mộtlần+dọnxác, melee30/1,8s, bánBarracks trongchannel, escapeDefeat, defaultdamageLv3khôngđổi. Hai fullrun Normal2× cùngđội hìnhkinhtế120 (2CungP4/P1+PhépP3+LínhP2), không cấptiền/HP/damage: tắtgiáp189,27s/bật189,65s, đều10wave/150quái/20mạng/3sao/134vàng; bossdelay4,000/4,001s, shield0/1lần. Bosslifetime30,72→31,61gameplaygiây; tổnglínhchết9/9, chếttrongkhibossalive1/1 (khôngkếtluậntấtcảdoboss). Giữ0,8s/4s/20% sau thử. Hash tấtcảData/Scene/BG3prefabs và2prefabquáingườidùngsửa giữ nguyên. Profile/difficulty/background/Level04 khôi phục. Chưa fullEasy/Hard/Normal1×/Windowsbuild; khôngcommit/push.
+
+BossLv2 kiểmtra kết thúc: ringmirror theo flip ởchild, fixture-only chạy lạiPASS cảhaihướng; hồi quy Phép/Lính/pathLv2–4PASS. HashData/Scenes/BG3prefabs/Enemy_Normal/Enemy_Runner giống đầu tác vụ; PNGsourcebytegiống. Đãkhôiphụchồsơ/difficulty/background/Level04EditMode; khôngcommit/push.
+
+
+## Boss Lv4 — Phản Kích Cổ Ấn, 02/12/2026
+
+Đọc Docs/BOSS_LEVEL04_IMPLEMENTATION.md. Nguồn Boss/Boss LV 4:190PNG1100×1100,9clipnhânvật20frame và10frame0_path_pathglow. Chiến binh giáp/sừng/khiên. Đã thay ngay trong BG4/Enemy_BG4_SealGuardian, giữ GUID3a45100ff0855a54dbb1e3b9970d9ade/root/bar; Guardian Visual hiểnthị, rootrenderer disabled giữflipAPI. Controller riêng Animations/Enemies/BG4/Boss_Level04, Guard dùngSpecialty, Counter dùngSpecialty_2, Counter Pulse dùngpath; Guard căn pivot, khôngrootmotion.
+
+BossSealGuardianCombat:HP≤50% mộtlần, cảnhbáoradius1,1; dừngnângkhiên0,6s; cast1s, hit ở0,6s; hồi0,1s rồi đi. Mộtxung15damage lên tốiđa3lính gầnnhất trongvùng bằng AlliedSoldier.TakeDamage; khôngdamageAnimationEvent/VFX, khôngđánhtháp/căncứ/quái, khôngbuffgiáp/hồiHP/stun/miễnslow. Cậnchiến30/1,8s timerEnemyMelee riêng, windup0,5s; đòn cũ nếucóhẹn vẫn theo timer. Pause/2×scaledtime; chết/escape/Restart/disable hủypendingvàeffects. Giữ1100HP/0,56speed/20%armor/bounty40/W10B+4s/bossleakDefeat.
+
+Fixture PASS:unique15×3/cap/radius, pausewindup/cast/pulse+resume2×, slow40%, khônglặphit, hủykhichết+Restart3giaiđoạn, bounty40mộtlần+dọnxác, melee30/1,8s, bánBarracks0mục tiêu+khôngkẹt, escapeDefeat. Hai fullrunNormal2× cùng3CungP1/P2/P3+ĐáP4, khôngcấptiền/HP/damage: tắt173,52s/bật173,54s, đều169quái/10wave/20mạng/3sao/401vàng; counter0/1, đúngBdelay4,006/4,003s. Bosslifetime19,98→20,59giây gameplay. Đội hìnhkhôngLính nênburstTargets0, interactionsLínhchỉfixture; khôngkhẳngđịnhđộkhómọiđộihình. HashData/Scenes/BG2/BG3prefabs/userEnemy_Normal/Runner khôngđổi. Khôiphụchồsơ/difficulty/background/sceneLevel02 banđầu. Chưa fullEasy/Hard/1×/Windowsbuild;khôngcommit/push.
+
+BossLv4 hậu kiểm: hồi quy Phép/Lính/pathLevel02–04PASS; Data/Scenes/BG2/BG3/userprefabhash khôngđổi;190PNGgiống nguồn. Khôi phục profile/difficulty/background/Level02EditMode;khôngcommit/push.
