@@ -79,6 +79,7 @@ public class EnemyHealth : MonoBehaviour
         );
 
         currentHP = Mathf.Max(0, currentHP - damage);
+        enemy.PlayHitEffect();
 
         Debug.Log(
             $"{name}: Nhận {damage} sát thương, " +

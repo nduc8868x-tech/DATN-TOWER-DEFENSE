@@ -8,6 +8,9 @@ public sealed class MagicProjectile : Projectile
     [SerializeField, Min(0f)] private float chainRadius;
     [SerializeField, Range(0f, 1f)] private float chainMultiplier = 1f;
 
+    protected override bool UsesBallisticTrajectory => false;
+    protected override float SpriteForwardOffsetDegrees => 0f;
+
     protected override void OnHit(ShotContext shot, CombatResolver resolver)
     {
         if (slowFraction > 0f && slowDuration > 0f && shot.Target.IsAlive)

@@ -33,6 +33,19 @@ public class EnemyMovement : MonoBehaviour
         ? Mathf.Clamp01(splineAnimate.NormalizedTime)
         : 0f;
 
+    public Vector3 PredictPosition(float seconds)
+    {
+        if (!initialized || !moving || splineAnimate == null ||
+            splineAnimate.Container == null || routeLength <= 0f || seconds <= 0f)
+            return transform.position;
+
+        float distanceAhead = splineAnimate.MaxSpeed * seconds;
+        float futureProgress = Mathf.Clamp01(Progress + distanceAhead / routeLength);
+        Vector3 predicted = splineAnimate.Container.EvaluatePosition(futureProgress);
+        predicted.z = transform.position.z;
+        return predicted;
+    }
+
     public event Action<EnemyMovement> ReachedEnd;
 
     private void Awake()

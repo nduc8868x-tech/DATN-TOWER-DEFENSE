@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.Splines;
+using System.Collections.Generic;
 
 [DisallowMultipleComponent]
 public sealed class WaveManager : MonoBehaviour
@@ -11,6 +12,10 @@ public sealed class WaveManager : MonoBehaviour
     [Header("Automatic wave preparation (scaled seconds)")]
     [SerializeField, Min(.1f)] private float initialPreparation = 12f;
     [SerializeField, Min(.1f)] private float interWavePreparation = 8f;
+    [Header("Enemy packs")]
+    [SerializeField, Range(3, 5)] private int maximumPackSize = 5;
+    [SerializeField, Min(.01f)] private float packMemberInterval = .12f;
+    [SerializeField, Min(0f)] private float delayBetweenPacks = 1.2f;
     public bool CountdownActive { get; private set; }
     public float CountdownRemaining { get; private set; }
     public float CountdownDuration { get; private set; }
@@ -19,6 +24,14 @@ public sealed class WaveManager : MonoBehaviour
     public System.Collections.Generic.IReadOnlyList<SplineContainer> IncomingRoutes => incomingRoutes;
     public bool CanCallNextWaveEarly => CountdownActive && session && session.SessionId == sessionId && session.CanStartWave;
     public bool TryCallNextWaveEarly() => CanCallNextWaveEarly && StartNextWave();
+    private sealed class PackBucket
+    {
+        public string EnemyId, RouteId;
+        public int Total;
+        public int NextPack;
+        public readonly List<WaveGroup> Packs = new List<WaveGroup>();
+    }
+
     private WaveGroup[] groups;
     private int groupIndex, groupSpawned;
     public int CompletedWaves { get; private set; }
@@ -65,7 +78,7 @@ public sealed class WaveManager : MonoBehaviour
         if (!session || !session.CanStartWave || scheduled || waveIndex + 1 >= TotalWaves) return false;
         var next = waves[waveIndex + 1];
         if (!next || !next.IsValid) { Fail("Invalid wave data."); return false; }
-        groups = next.GetGroups();
+        groups = BuildPacks(next.GetGroups());
         currentClearReward = next.ClearReward;
         foreach (var group in groups) if (!Route(group.routeId)) { Fail("Missing single-spline route: " + group.routeId); return false; }
         CountdownActive = false; CountdownRemaining = CountdownDuration = 0; incomingRoutes.Clear();
@@ -76,6 +89,63 @@ public sealed class WaveManager : MonoBehaviour
         session.TrySetState(GameState.Running);
         Changed?.Invoke();
         return true;
+    }
+
+    private WaveGroup[] BuildPacks(WaveGroup[] source)
+    {
+        var buckets = new List<PackBucket>();
+        foreach (WaveGroup group in source)
+        {
+            PackBucket bucket = null;
+            for (int i = 0; i < buckets.Count; i++)
+                if (buckets[i].EnemyId == group.enemyId && buckets[i].RouteId == group.routeId)
+                { bucket = buckets[i]; break; }
+
+            if (bucket == null)
+            {
+                bucket = new PackBucket { EnemyId = group.enemyId, RouteId = group.routeId };
+                buckets.Add(bucket);
+            }
+            bucket.Total += group.count;
+        }
+
+        int packLimit = Mathf.Clamp(maximumPackSize, 3, 5);
+        foreach (PackBucket bucket in buckets)
+        {
+            int packCount = Mathf.CeilToInt(bucket.Total / (float)packLimit);
+            int baseSize = bucket.Total / packCount;
+            int largerPacks = bucket.Total % packCount;
+            for (int i = 0; i < packCount; i++)
+            {
+                bucket.Packs.Add(new WaveGroup
+                {
+                    enemyId = bucket.EnemyId,
+                    routeId = bucket.RouteId,
+                    count = baseSize + (i < largerPacks ? 1 : 0),
+                    interval = packMemberInterval
+                });
+            }
+        }
+
+        var packed = new List<WaveGroup>();
+        bool first = true;
+        bool addedPack;
+        do
+        {
+            addedPack = false;
+            foreach (PackBucket bucket in buckets)
+            {
+                if (bucket.NextPack >= bucket.Packs.Count) continue;
+                WaveGroup pack = bucket.Packs[bucket.NextPack++];
+                pack.delayBeforeGroup = first ? source[0].delayBeforeGroup : delayBetweenPacks;
+                first = false;
+                packed.Add(pack);
+                addedPack = true;
+            }
+        }
+        while (addedPack);
+
+        return packed.ToArray();
     }
     private void Update()
     {

@@ -20,6 +20,7 @@ public class Enemy : MonoBehaviour
     [SerializeField, Min(0f)] private float corpseHoldTime = .35f;
     [SerializeField, Min(.1f)] private float corpseFadeTime = .4f;
     private EnemyHealth health;
+    private EnemyVisualEffects visualEffects;
 
     private static readonly int DieTrigger =
         Animator.StringToHash("Die");
@@ -61,6 +62,12 @@ internal void ApplyResolvedHit(int rawDamage)
         health.TakeDamage(rawDamage);
 }
 
+    public void PlayHitEffect()
+    {
+        if (visualEffects == null) visualEffects = GetComponent<EnemyVisualEffects>();
+        if (visualEffects != null) visualEffects.PlayHit();
+    }
+
 internal void ApplyResolvedEscape()
 {
     if (!IsAlive)
@@ -94,6 +101,9 @@ internal void ApplyResolvedEscape()
 
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
+
+        visualEffects = GetComponent<EnemyVisualEffects>();
+        if (visualEffects == null) visualEffects = gameObject.AddComponent<EnemyVisualEffects>();
     }
 
     private void OnEnable()

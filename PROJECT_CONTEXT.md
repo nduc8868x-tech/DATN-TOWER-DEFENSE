@@ -84,6 +84,10 @@ Nâng cấp dùng TowerHandle ổn định, thay instance theo prefab cấp mớ
 
 Đổi chỗ phát sét: chỉnh Muzzle trong prefab tháp tương ứng. Đổi đuôi/tâm hình sét: chỉnh `LightningVisual` trong prefab `Projectile_BG2_Magic_Lv1/Lv2`. Projectile.Initialize hiện quay về mục tiêu trước Update đầu tiên để tránh chớp nằm ngang. Giữ rotation/offset do người dùng đã căn.
 
+Đạn Cung dùng quỹ đạo đạn đạo trong mặt phẳng XY: vận tốc ban đầu được giải từ thời gian bay, gia tốc trọng trường `9.81` và vồng cung tối thiểu `0.8` Unity unit; hướng sprite bám vector vận tốc tức thời. Pivot sprite đặt tại đầu nhọn bên phải. Điểm rơi dự đoán trên spline của quái, để tên đón đầu lúc nó đang chạy. Prefab đạn Cung dùng scale `0.5`. Đạn Phép vẫn tự hướng tới mục tiêu; đạn Đá giữ quỹ đạo riêng và điểm rơi cố định. Thay đổi này chưa được xác nhận bằng Play Mode.
+
+Quái được `Enemy` thêm `EnemyVisualEffects` lúc runtime: bóng ellipse mờ nằm dưới chân và tồn tại tới hết animation/xóa xác; mỗi lần nhận damage có cụm giọt máu bắn ra. `WaveManager.BuildPacks` gom cùng loại quái trên cùng route thành pack tối đa5, các thành viên cách nhau0,12 giây và pack tiếp theo cách1,2 giây. Việc gom pack giữ nguyên tổng số, loại quái và phân tuyến trong WaveData. Chưa xác nhận bằng Play Mode.
+
 ## Cảnh báo wave: trạng thái mới nhất và lỗi từng gặp
 
 - Level02 có **hai cụm UI thật dưới LevelHUD**: `IncomingWaveWarning_Left` → Spline A; `IncomingWaveWarning_Right` → Spline B. Mỗi cụm gồm SkullPulse/Background/Skull, Arrow, CountdownRing.
