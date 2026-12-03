@@ -59,3 +59,8 @@ Kết quả kiểm thử ghi tại LEVEL04_TESTS.md. Không commit/push trong t�
 ## Hình quái mới theo lựa chọn cuối
 
 Thường: MonsterEnemy_04; nhanh: MonsterEnemy_01; giáp: MonsterEnemy_03. Boss giữ nguyên. Đã thay sprite/animation trong prefab riêng của BG, giữ EnemyData và thông số cân bằng. Đã kiểm tra tham chiếu trong Editor, chưa chạy lại toàn wave sau lần thay.
+
+
+## Boss chiến binh khiên — 02/12/2026
+
+Đã thay hình tạm Monster04 bằng asset Boss LV 4 trong Enemy_BG4_SealGuardian, giữ nguyênGUID/data/geometry. Phản Kích Cổ Ấn một lần khiHP≤50%: Guard0,6s → Counter1s với một hit ở0,6s → recovery0,1s. Hit15damage lên tốiđa3lính trongradius1,1; VFXkhôngdamage; khôngbuffgiáp hoặc đánhtháp/căncứ. Melee30/1,8sgiữnguyên, animationwindup0,5s. Hai fullrunNormal2× tắt/bật đều169quái/10wave/20mạng/3sao/401vàng bằnglineup3Cung+Đá; damagevớiLínhkiểm riêng fixture. Xem BOSS_LEVEL04_IMPLEMENTATION.md. Các dòng boss dùng hình tạm phía trên là lịch sử.

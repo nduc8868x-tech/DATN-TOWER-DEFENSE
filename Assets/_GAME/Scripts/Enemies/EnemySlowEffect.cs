@@ -13,7 +13,13 @@ public sealed class EnemySlowEffect : MonoBehaviour
     private SplineAnimate movement;
     private Enemy enemy;
     private float baseSpeed;
-    private float appliedFraction;
+    private float speedMultiplier=1f;
+    public float SpeedMultiplier => speedMultiplier;
+    public float BaseSpeed => baseSpeed;
+    public void Initialize(float speed)
+    {baseSpeed=speed;speedMultiplier=1f;active.Clear();RefreshSpeed();}
+    public void SetSpeedMultiplier(float multiplier)
+    {speedMultiplier=Mathf.Max(.01f,multiplier);RefreshSpeed();}
 
     private void Awake()
     {
@@ -53,16 +59,18 @@ public sealed class EnemySlowEffect : MonoBehaviour
         if (movement == null) return;
         float strongest = 0f;
         foreach (var slow in active) strongest = Mathf.Max(strongest, slow.Fraction);
-        if (Mathf.Approximately(strongest, appliedFraction)) return;
+        float desired=baseSpeed*speedMultiplier*(1f-strongest);
+        if (Mathf.Approximately(desired, movement.MaxSpeed)) return;
         float progress = movement.NormalizedTime;
-        movement.MaxSpeed = baseSpeed * (1f - strongest);
+        movement.MaxSpeed = desired;
         movement.NormalizedTime = progress;
-        appliedFraction = strongest;
+
     }
 
     private void OnDisable()
     {
         active.Clear();
+        speedMultiplier=1f;
         RefreshSpeed();
     }
 }

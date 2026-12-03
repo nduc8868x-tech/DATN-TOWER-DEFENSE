@@ -111,6 +111,7 @@ public class EnemyMovement : MonoBehaviour
 
         splineAnimate.enabled = true;
         splineAnimate.Restart(false);
+        GetComponent<EnemySlowEffect>()?.Initialize(speed);
 
         previousPosition = transform.position;
         initialized = true;

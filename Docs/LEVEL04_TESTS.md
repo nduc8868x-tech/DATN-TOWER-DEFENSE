@@ -97,3 +97,10 @@ profileRestored=True
 - Bản build Windows mới.
 - Boss/lính vẫn dùng asset tạm; lời thoại dùng thông báo và Victory UI, chưa có cutscene hay voiceover riêng.
 - Các kiểm tra tháp đá pending-shot, lính HP-ratio/rally/respawn và bán trại dùng cơ chế đã thử ở Lv2/Lv3; chưa lặp lại toàn bộ tổ hợp của chúng riêng tại Lv4.
+
+
+## Kiểm chứng Boss Lv4 mới — 02/12/2026
+
+BossSealGuardianCombat/prefab190frame đãcompile vàfixturePASS: phảnkích1lần,15×3/radius1,1/ngoàivùngkhônghit/khôngVFXdamage; pause+resume2×/slow; chết/Restarttrướcsauimpact hủyvàcleanup;40vàng1lần; đấm30/1,8s; bánLính/escape.
+
+Hai fullrunNormal2× cùnglineup3Cung+Đá khôngcấptiền/HP: baseline173,52s, active173,54s; đều169quái/10wave/20mạng/3sao/401vàng. BossdelayB4,006/4,003s; counter0/1lần,burstTargets0vìlineupkhôngBarracks. Bosslifetime19,98/20,59giây gameplay; fixturekiểmLínhriêng. Khôngthaykinhtế/quotaquái/HPstats. Hồsơ,difficulty,background vàsceneLevel02banđầu khôiphục. Chi tiết BOSS_LEVEL04_IMPLEMENTATION.md; chưafullEasy/Hard/1×/Windowsbuild,khôngcommit/push.

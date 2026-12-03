@@ -56,3 +56,13 @@ Với Armored10/Golem40: tổng bounty1126 + vốn120 =1246. Một Cung/Đá/Ph�
 ## Hình quái mới theo lựa chọn cuối
 
 Thường: MonsterCharacter_10; nhanh: MonsterCharacter_08; giáp: MonsterCharacter_07. Boss giữ nguyên. Đã thay sprite/animation trong prefab riêng của BG, giữ EnemyData và thông số cân bằng. Đã kiểm tra tham chiếu trong Editor, chưa chạy lại toàn wave sau lần thay.
+
+
+## Cập nhật hình boss — 02/12/2026
+
+Prefab Enemy_BG3_Golem đã dùng bộ golem đá phủ rêu do người dùng cung cấp tại Boss/Boss LV 3, thay hình Monster04 tạm. Giữ nguyên tham chiếu và chỉ số950HP/0,58/20%/40vàng. Chỉ thay hình/animation; kỹ năng lăn đang ở kế hoạch, chưa bật. Chi tiết triển khai và kiểm thử: BOSS_LEVEL03_IMPLEMENTATION.md. Các đoạn nói boss dùng hình tạm phía trên là nhật ký trước cập nhật này.
+
+
+## Gameplay boss đã bật — 02/12/2026
+
+BossGolemCombat đã gắn trong prefab BG3: lấyđà0,75s khiHP≤50%, lăn2s×1,4mộtlần rồi đi lại; vẫn nhận slow/damage, khôngtănggiáp/AOE. Đấm30/1,8s đồngbộ bằngwindup0,5s; chỉtimercombatgâydamage. Hai trậnNormal2× đối chứngtắt/bậtlăn đều20mạng/3sao/386vàng/148quái. Xem BOSS_LEVEL03_IMPLEMENTATION.md. Những dòng “kỹnăng chưa bật” ở nhật ký trước đã hết hiệu lực.
