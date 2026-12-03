@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f14080d4166098442ae1f2c50b5626e3, type: 3}
+  m_Name: EnemyData_B01
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyData
+  enemyId: b01
+  prefab: {fileID: 2983842285711676938, guid: 65e816d9bd95d2e46b278d6031f86273, type: 3}
+  maxHP: 1290
+  speed: 0.55
+  armor: 0.22
+  floorDamageAfterArmor: 1
+  defeatOnEscape: 1
+  bounty: 40
+  openingWaveBounties: 
+  leakDamage: 20

@@ -4,15 +4,23 @@ Cập nhật: 02/12/2026. Đọc file này trước khi tiếp tục dự án; �
 
 ## Tổng quan hiện tại — cập nhật 02/12/2026
 
-- Có bốn level gameplay, nối từ MainMenu → Levels → Difficulty. Lv2/Lv3/Lv4 dùng cấu hình và prefab BG2/BG3/BG4 riêng; không sửa prefab gốc rồi cho rằng mọi bản sao sẽ đổi theo.
+- Có chín level gameplay, nối từ MainMenu → Levels → Difficulty. Lv2–9 dùng cấu hình và prefab BG2–BG9 riêng; không sửa prefab gốc rồi cho rằng mọi bản sao sẽ đổi theo. Lv5–9 dựng theo năm GDD ngày02/12/2026, xem Docs/LEVEL05_09_IMPLEMENTATION.md.
 - Lv3: quái thường MonsterCharacter_10, nhanh MonsterCharacter_08, giáp MonsterCharacter_07. Lv4: thường MonsterEnemy_04, nhanh MonsterEnemy_01, giáp MonsterEnemy_03. Boss Lv2 dùng golem pha lê với Hộ Giáp; Boss Lv3 dùng golem đá phủ rêu với cuộn đá; Boss Lv4 dùng chiến binh khiên với Phản Kích Cổ Ấn. Lính vẫn dùng asset tạm; xem tài liệu từng level.
-- Các scene giao diện chính và HUD_Level01–04 đã có prefab trong Prefabs/UI/Screens; overlay chỉnh được trực quan. SettingsOverlay đồng bộ bố cục SettingsScreen, giữ hành vi quay lại Pause/gameplay.
-- Menu xây bốn HUD dùng bố cục/icon người dùng chỉnh ở HUD_Level03. Giá màu vàng lấy từ catalog; thiếu vàng làm mờ cả icon con. Chọn loại tháp lần đầu hiện tick, mô tả, chỉ số và phạm vi; bấm tick lần nữa mới xây và trừ tiền một lần.
+- Các scene giao diện chính và HUD_Level01–09 đã có prefab trong Prefabs/UI/Screens; overlay chỉnh được trực quan. SettingsOverlay đồng bộ bố cục SettingsScreen, giữ hành vi quay lại Pause/gameplay.
+- Menu xây các HUD dùng bố cục/icon người dùng chỉnh ở HUD_Level03. Giá màu vàng lấy từ catalog; thiếu vàng làm mờ cả icon con. Chọn loại tháp lần đầu hiện tick, mô tả, chỉ số và phạm vi; bấm tick lần nữa mới xây và trừ tiền một lần.
 - Xác nhận đang chờ bị hủy khi đổi điểm, bỏ chọn, Pause, Restart, kết thúc trận hoặc tắt HUD. Không thay giá, combat, wave hay vị trí bản đồ trong thay đổi menu này.
 - Đã compile và kiểm tra Play Mode UI bốn level; kiểm tra chuột thật ở Lv3 thấy tick, mô tả, giá và mua đúng một tháp. Đã sửa/lưu CanvasRenderer cho tick ở cả bốn prefab. Đã kiểm chứng full10wave Normal2× Lv2, Lv3 và Lv4 sau cập nhật boss/UI; chưa Windows build hoặc đầy đủ Easy/Hard/1×.
 - Commit f260ef3 đã push lên integration/level01-basic-loop ngày01/12/2026. Bản lưu ngày02/12/2026 bao gồm các thay đổi boss Lv2/Lv3/Lv4 và chỉnh sửa hiện có của người dùng theo yêu cầu commit/push. Các câu “chưa commit/push” ở nhật ký phía dưới mô tả thời điểm kiểm thử, không phải trạng thái Git hiện tại.
 
-Tài liệu mới cần đọc: Docs/BUILD_CONFIRMATION_UI.md, Docs/ALL_UI_PREFABS.md, Docs/LEVEL03_BG3.md, Docs/LEVEL04_BG4.md, Docs/LEVEL_PATH_MAGIC_BARRACKS_FIX.md.
+Tài liệu mới cần đọc: Docs/LEVEL05_09_IMPLEMENTATION.md, Docs/BUILD_CONFIRMATION_UI.md, Docs/ALL_UI_PREFABS.md, Docs/LEVEL03_BG3.md, Docs/LEVEL04_BG4.md, Docs/LEVEL_PATH_MAGIC_BARRACKS_FIX.md.
+
+## Lv5–9 — tích hợp GDD ngày02/12/2026
+
+Đã tạo Level05–09, BG5–9 độc lập và HUD_Level05–09. Mỗi màn10wave,120vàng/20mạng, đủ7/9/7/8/8ô xây từ W1; tổngspawn164/158/183/158/195. Quái/boss dùng đúng TD/MC/ME/Boss source trong GDD; không tự thêm poison/freeze hay skill boss thiếu thông số. Menu có9màn bằng phân trang8ô có sẵn; Next04→05→…→09, chỉ09 đóng chiến dịch. Lv8 cảnh báo cửa chung có nhãn A/B. HUD6 dời bộ đếm Wave lên trên để không che P5.
+
+Đã audit native0lỗi tham chiếu, fixture39ô×4tháp (build/tick/upgrade/sell), collider/layer/UI raycast, PauseOverlay/Speed/Restart, boss chết/bounty/escape, lưu sao và Next/menu. Đã thử chuột thật tại P1 Lv5 và Speed. Đã kiểm chứng chiến thuật thắng Normal2× đủ10wave/20mạng/3sao ở cả5màn; sốspawn164/158/183/158/195, vàng cuối58/182/178/65/171. Xem Docs/LEVEL05_09_IMPLEMENTATION.md và Docs/Validation/LEVEL05_09_FinalNaturalRuns.txt. Không thêm vàng/HP trong fullrun; đã giữ nhật ký những lượt thử chưa đạt. MenuAnchor của39ô mới giữ nút xây nằm trong màn hình, không dịch BuildAnchor hoặc spline. Các fixture khôi phục hồ sơ người chơi và scene ban đầu. Không commit/push trong tác vụ tạo5màn.
+
+Không chạy lại builder khi chỉnh màn đã tồn tại. Công cụ tạo mới từ chối ghi đè scene; chỉnh dữ liệu BG và scene trực tiếp. Hai file JSON trong Editor là nguồn dựng/đội hình kiểm thử, không phải cấu hình runtime được tự đồng bộ.
 
 ## Mốc lưu dự án — 02/12/2026
 
@@ -272,3 +280,8 @@ BossSealGuardianCombat:HP≤50% mộtlần, cảnhbáoradius1,1; dừngnângkhi�
 Fixture PASS:unique15×3/cap/radius, pausewindup/cast/pulse+resume2×, slow40%, khônglặphit, hủykhichết+Restart3giaiđoạn, bounty40mộtlần+dọnxác, melee30/1,8s, bánBarracks0mục tiêu+khôngkẹt, escapeDefeat. Hai fullrunNormal2× cùng3CungP1/P2/P3+ĐáP4, khôngcấptiền/HP/damage: tắt173,52s/bật173,54s, đều169quái/10wave/20mạng/3sao/401vàng; counter0/1, đúngBdelay4,006/4,003s. Bosslifetime19,98→20,59giây gameplay. Đội hìnhkhôngLính nênburstTargets0, interactionsLínhchỉfixture; khôngkhẳngđịnhđộkhómọiđộihình. HashData/Scenes/BG2/BG3prefabs/userEnemy_Normal/Runner khôngđổi. Khôiphụchồsơ/difficulty/background/sceneLevel02 banđầu. Chưa fullEasy/Hard/1×/Windowsbuild;khôngcommit/push.
 
 BossLv4 hậu kiểm: hồi quy Phép/Lính/pathLevel02–04PASS; Data/Scenes/BG2/BG3/userprefabhash khôngđổi;190PNGgiống nguồn. Khôi phục profile/difficulty/background/Level02EditMode;khôngcommit/push.
+
+## Lưu Git ngày03/12/2026
+
+Người dùng đã yêu cầu commit và push bản tích hợp Lv5–9 cùng tài liệu, prefab, dữ liệu và kết quả kiểm thử. Các ghi chú chưa commit/push ở trên mô tả thời điểm triển khai trước yêu cầu này. Giữ nguyên nhánh integration/level01-basic-loop.
+

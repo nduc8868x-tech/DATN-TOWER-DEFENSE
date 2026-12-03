@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e588544716fbc74b8767b8ac5992772, type: 3}
+  m_Name: TowerData_magic
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  towerId: magic
+  prefab: {fileID: 3600745412246375349, guid: 3df03aee6b1e2ea4c9bd2864acb95442, type: 3}
+  icon: {fileID: 21300000, guid: 61cfbfdefb0f0bd4897238c34de0a00a, type: 3}
+  levelPrefabs:
+  - {fileID: 3600745412246375349, guid: 3df03aee6b1e2ea4c9bd2864acb95442, type: 3}
+  - {fileID: 8874367396196676744, guid: af9ac3a6efee6c64ba409e9b16e809bd, type: 3}
+  levels:
+  - damage: 6
+    cooldown: 1
+    range: 3.1
+    projectileSpeed: 8
+    projectilePrefab: {fileID: 2640156119149381618, guid: 44907d6ae06b86c41b32bdf51b37da46, type: 3}
+    radius: 0
+    cost: 90
+    bodySprite: {fileID: 21300000, guid: 61cfbfdefb0f0bd4897238c34de0a00a, type: 3}
+    launchRearSprite: {fileID: 0}
+    launchFrontSprite: {fileID: 0}
+  - damage: 10
+    cooldown: 0.9
+    range: 3.4
+    projectileSpeed: 8
+    projectilePrefab: {fileID: 7439279054770818125, guid: 0d0d406417e67fe4791fc47ec3e08b2a, type: 3}
+    radius: 0
+    cost: 90
+    bodySprite: {fileID: 21300000, guid: 37c27086507090f41b0ef7d894a70e2f, type: 3}
+    launchRearSprite: {fileID: 0}
+    launchFrontSprite: {fileID: 0}

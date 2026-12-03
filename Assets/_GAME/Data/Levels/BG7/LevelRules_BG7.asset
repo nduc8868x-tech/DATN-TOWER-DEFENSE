@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50e372755d348d849a7c76f7885a4f43, type: 3}
+  m_Name: LevelRules_BG7
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRules
+  useWaveUnlocks: 0
+  upgradeWave: 1
+  pointIds:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  pointUnlockWaves: 01000000010000000100000001000000010000000100000001000000
+  towerIds:
+  - arrow
+  - rock
+  - magic
+  - barracks
+  towerUnlockWaves: 01000000010000000100000001000000
+  preparationMessages:
+  - "Gi\u1EEF \u0111\u01B0\u1EDDng xu\u1ED1ng \u0111\xE8o. H\u1ED9 t\u1ED1ng ng\u01B0\u1EDDi
+    mang nh\u1EADt k\xFD v\u1EC1 ch\xE2n n\xFAi."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W2: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W3: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W4: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W5: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Qu\xE1i ch\u1EA1y nhanh \u0111ang d\u1ED3n sang c\u1EEDa tr\xEAn. Gi\u1EEF c\u1EA3
+    \u0111o\u1EA1n \u0111\u01B0\u1EDDng tuy\u1EBFt ph\xEDa d\u01B0\u1EDBi."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W7: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W8: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "\u0110\xE8o Tuy\u1EBFt \u2014 W9: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "H\u1ED9 V\u1EC7 B\u0103ng s\u1EBD t\u1EDBi t\u1EEB ph\u1EA3i d\u01B0\u1EDBi.
+    C\u1EEDa tr\xEAn v\u1EABn c\xF3 m\u1ED9t t\u1ED1p Runner."

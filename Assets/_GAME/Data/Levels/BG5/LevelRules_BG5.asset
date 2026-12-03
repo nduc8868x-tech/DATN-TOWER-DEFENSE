@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50e372755d348d849a7c76f7885a4f43, type: 3}
+  m_Name: LevelRules_BG5
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRules
+  useWaveUnlocks: 0
+  upgradeWave: 1
+  pointIds:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  pointUnlockWaves: 01000000010000000100000001000000010000000100000001000000
+  towerIds:
+  - arrow
+  - rock
+  - magic
+  - barracks
+  towerUnlockWaves: 01000000010000000100000001000000
+  preparationMessages:
+  - "Gi\u1EEF \u0111\u01B0\u1EDDng qua c\u1EA7u. Ng\u01B0\u1EDDi \u0111\u01B0a tin
+    c\u1EA7n r\u1EDDi l\xE0ng tr\u01B0\u1EDBc khi \u0111\u01B0\u1EDDng b\u1ECB c\u1EAFt."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W2: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W3: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W4: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W5: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Qu\xE1i t\u1EEB \u0111\u01B0\u1EDDng d\u01B0\u1EDBi ph\u1EA3i \u0111ang \xE9p
+    v\u1EC1 ng\xE3 ba. Gi\u1EEF tuy\u1EBFn chung."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W7: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W8: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "L\xE0ng Gi\u1EDBi Tuy\u1EBFn \u2014 W9: Gi\u1EEF c\u1EA3 tuy\u1EBFn \u0111\u01B0\u1EDDng.
+    20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "K\u1EBB Ph\xE1 C\u1EA7u s\u1EAFp t\u1EDBi t\u1EEB ph\xEDa c\u1EA7u. Ch\u1EB7n
+    n\xF3 tr\u01B0\u1EDBc l\u1ED1i ra d\u01B0\u1EDBi l\xE0ng."

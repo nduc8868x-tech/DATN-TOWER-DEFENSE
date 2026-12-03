@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e588544716fbc74b8767b8ac5992772, type: 3}
+  m_Name: TowerData_barracks
+  m_EditorClassIdentifier: Assembly-CSharp::TowerData
+  towerId: barracks
+  prefab: {fileID: 2482792687242763995, guid: 88f58433423661947a2e1d607b69a88a, type: 3}
+  icon: {fileID: 21300000, guid: 851cee980c9696e4aad33fc6fbb02a49, type: 3}
+  levelPrefabs:
+  - {fileID: 2482792687242763995, guid: 88f58433423661947a2e1d607b69a88a, type: 3}
+  - {fileID: 8392296560244166596, guid: b82ab2d5eeb7b7b44b7f9f3b7e275a37, type: 3}
+  levels:
+  - damage: 8
+    cooldown: 1.1
+    range: 1.2
+    projectileSpeed: 1
+    projectilePrefab: {fileID: 0}
+    radius: 0
+    cost: 160
+    bodySprite: {fileID: 21300000, guid: 851cee980c9696e4aad33fc6fbb02a49, type: 3}
+    launchRearSprite: {fileID: 0}
+    launchFrontSprite: {fileID: 0}
+  - damage: 12
+    cooldown: 1
+    range: 1.4
+    projectileSpeed: 1
+    projectilePrefab: {fileID: 0}
+    radius: 0
+    cost: 180
+    bodySprite: {fileID: 21300000, guid: 6eb4af54b66f3404281cdce68fd31e4a, type: 3}
+    launchRearSprite: {fileID: 0}
+    launchFrontSprite: {fileID: 0}

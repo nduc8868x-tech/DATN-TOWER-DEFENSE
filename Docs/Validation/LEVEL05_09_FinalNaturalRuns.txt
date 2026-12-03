@@ -1,0 +1,7 @@
+Normal2× natural runs;120starting gold; no fixture gold/HP/hits.
+Final accepted results, after documented purchase-strategy revisions:
+Level5: Victory,10,164,20,3,58,True,4.003,177.61
+Level6: Victory,10,158,20,3,182,True,4.005,188.46
+Level7: Victory,10,183,20,3,178,True,4.005,205.14
+Level8: Victory,10,158,20,3,65,True,4.004,207.78
+Level9: Victory,10,195,20,3,171,True,4.001,226.41

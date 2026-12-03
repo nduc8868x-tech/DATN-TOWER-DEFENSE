@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1600c35196e192a4c91ad0f551301ec5, type: 3}
+  m_Name: TowerCatalog_BG6
+  m_EditorClassIdentifier: Assembly-CSharp::TowerCatalog
+  entries:
+  - {fileID: 11400000, guid: b8c8850e6e3ad5e4a9bd0aeeb4e0913f, type: 2}
+  - {fileID: 11400000, guid: 4122397e6ca9c2d4d8bf18cd49c7acd2, type: 2}
+  - {fileID: 11400000, guid: 0c6eb80fe72655c4f86fc403f9c59ba6, type: 2}
+  - {fileID: 11400000, guid: d55c66d00b371db4d8b7c405fe889dbf, type: 2}

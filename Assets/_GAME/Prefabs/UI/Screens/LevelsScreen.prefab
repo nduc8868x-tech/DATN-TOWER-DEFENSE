@@ -803,16 +803,19 @@ MonoBehaviour:
   - sceneName: Level04
     unlocked: 0
     earnedStars: 0
-  - sceneName: 
+  - sceneName: Level05
     unlocked: 0
     earnedStars: 0
-  - sceneName: 
+  - sceneName: Level06
     unlocked: 0
     earnedStars: 0
-  - sceneName: 
+  - sceneName: Level07
     unlocked: 0
     earnedStars: 0
-  - sceneName: 
+  - sceneName: Level08
+    unlocked: 0
+    earnedStars: 0
+  - sceneName: Level09
     unlocked: 0
     earnedStars: 0
   slots:

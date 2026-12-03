@@ -1,0 +1,24 @@
+
+Lv7 buy W1 P1 arrow I gold=20
+Lv7 W1 gold=272 lives=20 killed=10 leaks=0 spawned=10
+Lv7 buy W2 P4 arrow I gold=172
+Lv7 buy W2 P1 arrow II gold=72
+Lv7 buy W2 P4 arrow II gold=0
+Lv7 W2 gold=68 lives=20 killed=13 leaks=0 spawned=13
+Lv7 buy W3 P6 magic I gold=3
+Lv7 W3 gold=41 lives=20 killed=14 leaks=0 spawned=14
+Lv7 buy W4 P3 arrow I gold=0
+Lv7 W4 gold=7 lives=20 killed=15 leaks=0 spawned=15
+Lv7 W5 gold=96 lives=20 killed=18 leaks=0 spawned=18
+Lv7 buy W6 P3 arrow II gold=0
+Lv7 W6 gold=88 lives=20 killed=19 leaks=0 spawned=19
+Lv7 buy W7 P6 magic II gold=2
+Lv7 W7 gold=99 lives=20 killed=20 leaks=0 spawned=20
+Lv7 buy W8 P7 arrow I gold=3
+Lv7 buy W8 P7 arrow II gold=0
+Lv7 W8 gold=13 lives=20 killed=22 leaks=0 spawned=22
+Lv7 W9 gold=134 lives=20 killed=24 leaks=0 spawned=24
+Lv7 buy W10 P5 rock I gold=1
+Lv7 W10 gold=178 lives=20 killed=28 leaks=0 spawned=28
+NATURAL Level7: state=Victory, waves=10, totalSpawn=183, lives=20, stars=3, gold=178, bossSeen=True, bossDelay=4.005, seconds=205.14
+COMPLETE: runtimeErrors=0; profile/original scene restored after test
