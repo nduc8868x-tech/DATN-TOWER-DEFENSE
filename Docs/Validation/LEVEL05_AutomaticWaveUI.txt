@@ -1,0 +1,10 @@
+
+MANUAL READY:Level05,120gold; select point and confirm through mouse
+MANUAL RESULT: occupied= gold=120 speed=1
+COMPLETE: runtimeErrors=0; profile/original scene restored after test
+Observed in Unity Game View (real mouse):
+- Restart clicked at 2026-12-02 15:01:30 UTC, Speed1x,120gold, no towers.
+- No incoming-warning button or StartWave API was invoked.
+- At15:02:50 UTC, Wave1 had spawned all10enemies, all10 leaked, lives20→10, gold remained120 (clear reward0), and Wave2 preparation showed both entrance warnings.
+- This was an automatic-scheduling fixture with no defenses, not a balance/3-star run.
+- Wrapper restored profile, difficulty, application background setting and original scene; runtimeErrors0.

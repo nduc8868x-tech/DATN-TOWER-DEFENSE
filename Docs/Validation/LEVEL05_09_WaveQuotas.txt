@@ -1,0 +1,5 @@
+Level05: 10 wave quotas/routes/boss delay4s/clear reward0 validated, total=164
+Level06: 10 wave quotas/routes/boss delay4s/clear reward0 validated, total=158
+Level07: 10 wave quotas/routes/boss delay4s/clear reward0 validated, total=183
+Level08: 10 wave quotas/routes/boss delay4s/clear reward0 validated, total=158
+Level09: 10 wave quotas/routes/boss delay4s/clear reward0 validated, total=195

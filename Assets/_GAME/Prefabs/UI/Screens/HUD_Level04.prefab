@@ -2848,6 +2848,7 @@ MonoBehaviour:
   entryOffset: {x: 0, y: 70}
   edgePadding: 90
   useScenePosition: 1
+  routeLabel: {fileID: 0}
 --- !u!1 &3785417122467231018
 GameObject:
   m_ObjectHideFlags: 0
@@ -5081,9 +5082,11 @@ MonoBehaviour:
   worldCamera: {fileID: 0}
   routeWarningOffsets:
   - route: {fileID: 0}
+    alternateRoute: {fileID: 0}
     warning: {fileID: 123742976696888896}
     entryOffset: {x: 0, y: 70}
   - route: {fileID: 0}
+    alternateRoute: {fileID: 0}
     warning: {fileID: 8777166901044391733}
     entryOffset: {x: 0, y: 70}
   damageFlash: {fileID: 7735228835667644351}
@@ -5104,7 +5107,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameGuiCoordinator
   theme: {fileID: 11400000, guid: e561d6d4747e2904ba157ce5554418b1, type: 2}
   hud: {fileID: 9056280195009434028}
-  victoryEnding: "Phong \u1EA5n \u0111\xE3 kh\xE9p.\n\xC1nh s\xE1ng tr\u1EDF l\u1EA1i."
+  victoryEnding: "Phong \u1EA5n \u0111\xE3 kh\xE9p. \u0110\u1ED9i h\u1ED9 t\u1ED1ng
+    ti\u1EBFp t\u1EE5c t\u1EDBi L\xE0ng Gi\u1EDBi Tuy\u1EBFn."
   victoryOverlay: {fileID: 3656768585593695585}
   defeatOverlay: {fileID: 2830644064147806414}
   gameplayLinks: {fileID: 4503336709934342374}
@@ -6198,6 +6202,7 @@ MonoBehaviour:
   entryOffset: {x: 0, y: 70}
   edgePadding: 90
   useScenePosition: 1
+  routeLabel: {fileID: 0}
 --- !u!1 &9075059113675093209
 GameObject:
   m_ObjectHideFlags: 0

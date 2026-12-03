@@ -15,6 +15,8 @@ public sealed class LevelFeedback : MonoBehaviour
     public sealed class RouteWarningOffset
     {
         public SplineContainer route;
+        [Tooltip("Optional branch sharing the same entry warning, e.g. the swamp entrance.")]
+        public SplineContainer alternateRoute;
         [Tooltip("Scene warning assigned to this route. Drag its RectTransform to position it.")]
         public WaveEntryWarning warning;
         [Tooltip("Offset from this route's entry in Canvas units: +X right, +Y up.")]
@@ -97,10 +99,14 @@ public sealed class LevelFeedback : MonoBehaviour
             foreach (var placement in routeWarningOffsets)
             {
                 if (placement == null || placement.warning == null) continue;
-                bool active = false;
+                bool primary = false, alternate = false;
                 for (int i = 0; i < count; i++)
-                    if (hud.waves.IncomingRoutes[i] == placement.route) { active = true; break; }
-                if (active) placement.warning.Refresh(hud.waves, placement.route, warningCanvas, worldCamera);
+                {
+                    primary |= hud.waves.IncomingRoutes[i] == placement.route;
+                    alternate |= placement.alternateRoute != null && hud.waves.IncomingRoutes[i] == placement.alternateRoute;
+                }
+                if (primary || alternate) placement.warning.Refresh(hud.waves, primary ? placement.route : placement.alternateRoute, warningCanvas, worldCamera, null,
+                    placement.alternateRoute != null ? (primary && alternate ? "A + B" : primary ? "A" : "B") : null);
                 else placement.warning.Hide();
             }
         }

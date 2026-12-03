@@ -40,10 +40,11 @@ public static class LevelReferenceAudit
         }
     }
     [MenuItem("DATN/Diagnostics/Audit Level02 Level03 Level04 References")]
-    public static void Audit()
+    public static void Audit() => AuditLevels(2,4);
+    public static void AuditLevels(int first,int last)
     {
         lines.Clear();scanned.Clear();missing=checkedObjects=0;
-        for(int n=2;n<=4;n++)
+        for(int n=first;n<=last;n++)
         {
             string bg="BG"+n,scenePath="Assets/_GAME/Scenes/Level0"+n+".unity";
             lines.Add("=== Level0"+n+" ===");int before=missing;

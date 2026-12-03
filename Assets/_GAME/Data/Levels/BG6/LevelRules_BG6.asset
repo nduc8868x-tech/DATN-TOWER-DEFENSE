@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 50e372755d348d849a7c76f7885a4f43, type: 3}
+  m_Name: LevelRules_BG6
+  m_EditorClassIdentifier: Assembly-CSharp::LevelRules
+  useWaveUnlocks: 0
+  upgradeWave: 1
+  pointIds:
+  - P1
+  - P2
+  - P3
+  - P4
+  - P5
+  - P6
+  - P7
+  - P8
+  - P9
+  pointUnlockWaves: 010000000100000001000000010000000100000001000000010000000100000001000000
+  towerIds:
+  - arrow
+  - rock
+  - magic
+  - barracks
+  towerUnlockWaves: 01000000010000000100000001000000
+  preparationMessages:
+  - "Gi\u1EEF \u0111\u01B0\u1EDDng v\xF2ng qua \u1ED1c \u0111\u1EA3o. Trinh s\xE1t
+    \u0111ang k\xE9o \u1ED1ng \u0111\u1ED3ng l\xEAn kh\u1ECFi gi\u1EBFng."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W2: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W3: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W4: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W5: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Qu\xE1i gi\xE1p \u0111\xE3 qua b\xE3i x\u01B0\u01A1ng. D\u1ED3n h\u1ECFa l\u1EF1c
+    v\xE0o kh\xFAc cua ph\xEDa ph\u1EA3i."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W7: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W8: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "Sa M\u1EA1c X\u01B0\u01A1ng Tr\u1EAFng \u2014 W9: Gi\u1EEF c\u1EA3 tuy\u1EBFn
+    \u0111\u01B0\u1EDDng. 20 m\u1EA1ng \u0111\u1EC3 \u0111\u1EA1t 3 sao."
+  - "C\u1EF1 Th\xFA X\u01B0\u01A1ng Tr\u1EAFng s\u1EAFp tr\u1ED3i l\xEAn. \u0110\u1EEBng
+    \u0111\u1EC3 n\xF3 ch\u1EA1m \u0111\u01B0\u1EDDng r\xFAt."

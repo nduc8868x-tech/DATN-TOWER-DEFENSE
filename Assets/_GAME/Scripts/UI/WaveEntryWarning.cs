@@ -15,6 +15,7 @@ public sealed class WaveEntryWarning : MonoBehaviour
     [SerializeField, Min(60)] private float edgePadding = 90;
     [Tooltip("Keep the position authored in this RectTransform instead of following the spline entry.")]
     [SerializeField] private bool useScenePosition;
+    [SerializeField] private Text routeLabel;
     private WaveManager manager;
     public bool IsVisible => display != null && display.alpha > 0;
 
@@ -28,7 +29,7 @@ public sealed class WaveEntryWarning : MonoBehaviour
     {
         if (manager != null && manager.TryCallNextWaveEarly()) Hide();
     }
-    public void Refresh(WaveManager waves, SplineContainer route, Canvas canvas, Camera camera, Vector2? offsetOverride = null)
+    public void Refresh(WaveManager waves, SplineContainer route, Canvas canvas, Camera camera, Vector2? offsetOverride = null, string routeName = null)
     {
         if (waves == null || route == null || canvas == null || camera == null) { Hide(); return; }
         var screen = camera.WorldToScreenPoint((Vector3)route.EvaluatePosition(0));
@@ -47,6 +48,7 @@ public sealed class WaveEntryWarning : MonoBehaviour
         }
         if (!useScenePosition) transform.localPosition = new Vector3(position.x, position.y, 0);
         manager = waves;
+        if (routeLabel != null) routeLabel.text = routeName ?? (route.name == "Spline A" ? "A" : route.name == "Spline B" ? "B" : "");
         bool interactable = waves.CanCallNextWaveEarly;
         display.alpha = 1; display.interactable = interactable; display.blocksRaycasts = interactable;
         callEarly.interactable = interactable;

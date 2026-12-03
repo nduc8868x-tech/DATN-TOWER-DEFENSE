@@ -1,0 +1,4 @@
+
+MANUAL READY:Level05,120gold; select point and confirm through mouse
+MANUAL RESULT: occupied=P1:arrow gold=20 speed=2
+COMPLETE: runtimeErrors=0; profile/original scene restored after test

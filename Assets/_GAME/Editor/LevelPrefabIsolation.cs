@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Linq;
 using System.Collections.Generic;
 using UnityEngine;
@@ -37,7 +37,7 @@ public static class LevelPrefabIsolation
     public static void Ensure(string bg)
     {
         if(EditorApplication.isPlaying)throw new InvalidOperationException("Exit Play Mode first.");
-        if(bg!="BG3"&&bg!="BG4")throw new ArgumentException("Expected BG3 or BG4.");
+        if(!System.Text.RegularExpressions.Regex.IsMatch(bg,@"^BG[3-9]$"))throw new ArgumentException("Expected BG3 through BG9.");
         string folder="Assets/_GAME/Prefabs/"+bg+"/",dataFolder="Assets/_GAME/Data/Levels/"+bg+"/";
         if(!AssetDatabase.IsValidFolder(folder.TrimEnd('/')))throw new InvalidOperationException("Missing folder: "+folder);
         var replacements=new Dictionary<string,GameObject>();var paths=new List<string>();

@@ -1,0 +1,11 @@
+
+Lv7 buy W1 P6 arrow I gold=20
+Lv7 W1 gold=258 lives=19 killed=9 leaks=1 spawned=10
+Lv7 buy W2 P4 arrow I gold=158
+Lv7 buy W2 P6 arrow II gold=58
+Lv7 buy W2 P4 arrow II gold=0
+Lv7 W2 gold=54 lives=19 killed=13 leaks=0 spawned=13
+Lv7 buy W3 P3 arrow I gold=6
+Lv7 W3 gold=17 lives=19 killed=14 leaks=0 spawned=14
+Lv7 W4 gold=83 lives=19 killed=15 leaks=0 spawned=15
+Lv7 buy W5 P3 arrow II gold=7
