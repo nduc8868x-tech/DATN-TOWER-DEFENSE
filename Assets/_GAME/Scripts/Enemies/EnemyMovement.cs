@@ -35,12 +35,16 @@ public class EnemyMovement : MonoBehaviour
 
     public Vector3 PredictPosition(float seconds)
     {
-        if (!initialized || !moving || splineAnimate == null ||
-            splineAnimate.Container == null || routeLength <= 0f || seconds <= 0f)
+        if (!initialized || !moving || reachedEnd || splineAnimate == null ||
+            splineAnimate.Container == null || seconds <= 0f ||
+            float.IsNaN(seconds) || float.IsInfinity(seconds))
             return transform.position;
 
-        float distanceAhead = splineAnimate.MaxSpeed * seconds;
-        float futureProgress = Mathf.Clamp01(Progress + distanceAhead / routeLength);
+        float duration = splineAnimate.Duration;
+        if (duration <= 0f || float.IsNaN(duration) || float.IsInfinity(duration))
+            return transform.position;
+
+        float futureProgress = Mathf.Clamp01(Progress + seconds / duration);
         Vector3 predicted = splineAnimate.Container.EvaluatePosition(futureProgress);
         predicted.z = transform.position.z;
         return predicted;

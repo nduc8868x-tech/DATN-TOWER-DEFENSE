@@ -1,0 +1,6285 @@
+{
+  "levels": [
+    {
+      "level": 5,
+      "waves": [
+        {
+          "wave": 1,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            }
+          ]
+        },
+        {
+          "wave": 7,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            }
+          ]
+        },
+        {
+          "wave": 8,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            }
+          ]
+        },
+        {
+          "wave": 9,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            }
+          ]
+        },
+        {
+          "wave": 10,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_c",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "boss",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 6,
+      "waves": [
+        {
+          "wave": 1,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            }
+          ]
+        },
+        {
+          "wave": 7,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            }
+          ]
+        },
+        {
+          "wave": 8,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            }
+          ]
+        },
+        {
+          "wave": 9,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            }
+          ]
+        },
+        {
+          "wave": 10,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "boss",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 7,
+      "waves": [
+        {
+          "wave": 1,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            }
+          ]
+        },
+        {
+          "wave": 7,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            }
+          ]
+        },
+        {
+          "wave": 8,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            }
+          ]
+        },
+        {
+          "wave": 9,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            }
+          ]
+        },
+        {
+          "wave": 10,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "boss",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 8,
+      "waves": [
+        {
+          "wave": 1,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            }
+          ]
+        },
+        {
+          "wave": 7,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            }
+          ]
+        },
+        {
+          "wave": 8,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            }
+          ]
+        },
+        {
+          "wave": 9,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            }
+          ]
+        },
+        {
+          "wave": 10,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "boss",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "level": 9,
+      "waves": [
+        {
+          "wave": 1,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 4.0,
+              "delayBeforeGroup": 4.0
+            }
+          ]
+        },
+        {
+          "wave": 2,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.9,
+              "delayBeforeGroup": 1.9
+            }
+          ]
+        },
+        {
+          "wave": 3,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.85,
+              "delayBeforeGroup": 1.85
+            }
+          ]
+        },
+        {
+          "wave": 4,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.8,
+              "delayBeforeGroup": 1.8
+            }
+          ]
+        },
+        {
+          "wave": 5,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.7,
+              "delayBeforeGroup": 1.7
+            }
+          ]
+        },
+        {
+          "wave": 6,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.65,
+              "delayBeforeGroup": 1.65
+            }
+          ]
+        },
+        {
+          "wave": 7,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.6,
+              "delayBeforeGroup": 1.6
+            }
+          ]
+        },
+        {
+          "wave": 8,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.55,
+              "delayBeforeGroup": 1.55
+            }
+          ]
+        },
+        {
+          "wave": 9,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.5,
+              "delayBeforeGroup": 1.5
+            }
+          ]
+        },
+        {
+          "wave": 10,
+          "groups": [
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 0
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "normal",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "runner",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "armored",
+              "routeId": "route_a",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 1.45
+            },
+            {
+              "enemyId": "boss",
+              "routeId": "route_b",
+              "count": 1,
+              "interval": 1.45,
+              "delayBeforeGroup": 4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

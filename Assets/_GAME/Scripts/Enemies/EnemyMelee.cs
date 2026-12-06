@@ -29,10 +29,12 @@ public sealed class EnemyMelee : MonoBehaviour
     public void Release(AlliedSoldier soldier)
     {
         if(!opponents.Remove(soldier))return;
+        if(pendingTarget==soldier || opponents.Count==0){pendingTarget=null;attacking=false;cooldown=attackInterval;}
         if(!boss && opponents.Count==0 && enemy!=null && enemy.IsAlive && isActiveAndEnabled)movement.StartMovement();
     }
     private void Update()
     {
+        foreach(var soldier in opponents.ToArray())if(soldier==null || !soldier.IsAlive)Release(soldier);
         if(opponents.Count==0 || !enemy.IsAlive || Time.deltaTime<=0)return;
         if(boss)
         {

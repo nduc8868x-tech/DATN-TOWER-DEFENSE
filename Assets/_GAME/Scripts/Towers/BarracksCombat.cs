@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.Splines;
 
 [DisallowMultipleComponent]
@@ -16,6 +16,13 @@ public sealed class BarracksCombat : MonoBehaviour
     private Tower tower;
     private TextMesh timerLabel;
     private Vector3 rally;
+    [SerializeField,Min(.5f)] private float rallyMoveRange=3.5f;
+    public float RallyPlacementRange=>rallyMoveRange;
+    public bool TrySetRally(Vector3 position)
+    {
+        if(!CanFight || float.IsNaN(position.x)||float.IsNaN(position.y)||float.IsInfinity(position.x)||float.IsInfinity(position.y)||((Vector2)(position-transform.position)).sqrMagnitude>rallyMoveRange*rallyMoveRange)return false;
+        position.z=transform.position.z;rally=position;foreach(var soldier in soldiers)if(soldier!=null&&soldier.IsAlive)soldier.Disengage();return true;
+    }
     private readonly System.Collections.Generic.List<EnemyHandle> candidates=new System.Collections.Generic.List<EnemyHandle>();
     public Vector3 RallyPosition=>rally;
     public float EngagementRange=>engagementRange[level-1];

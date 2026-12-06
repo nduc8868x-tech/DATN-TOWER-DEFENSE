@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 807403956142576128}
   - component: {fileID: 3465379851147027653}
   - component: {fileID: 1709769439731600730}
+  - component: {fileID: 5353267084567123550}
   m_Layer: 0
   m_Name: Enemy_BG8_normal
   m_TagString: Untagged
@@ -223,6 +224,23 @@ MonoBehaviour:
   attackInterval: 1.2
   boss: 0
   attackWindup: 0
+--- !u!114 &5353267084567123550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1692039136884312697}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 3899452351948552313}
+  hitStyle: 0
+  shadowWidth: 0.63
+  shadowDepth: 0.162
+  shadowOffset: {x: 0, y: -0.35}
 --- !u!1 &2586009213702221770
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,4 @@
+PASS Level05: 10 upcoming-wave warning combinations/click handler references; all 3 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+FAIL: System.Exception: Lv6 W4 warning center is blocked by UI
+  at RouteRebalanceChecks+<Run>d__11.MoveNext () [0x0037d] in D:\DATN\DATN-TOWER-DEFENSE\Assets\_GAME\Editor\RouteRebalanceChecks.cs:69 
+  at RouteRebalanceChecks.Tick () [0x00100] in D:\DATN\DATN-TOWER-DEFENSE\Assets\_GAME\Editor\RouteRebalanceChecks.cs:32 

@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 1511126348284169753}
   - component: {fileID: 2403685568492434291}
   - component: {fileID: 6762885421907841809}
+  - component: {fileID: 7483275227594718980}
   m_Layer: 0
   m_Name: Enemy_B02
   m_TagString: Untagged
@@ -375,6 +376,23 @@ MonoBehaviour:
   attackInterval: 1.8
   boss: 1
   attackWindup: 0
+--- !u!114 &7483275227594718980
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6337726375519764355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 8648558840398668885}
+  hitStyle: 0
+  shadowWidth: 1.05
+  shadowDepth: 0.27
+  shadowOffset: {x: 0, y: -0.71}
 --- !u!1 &9044127413622648609
 GameObject:
   m_ObjectHideFlags: 0

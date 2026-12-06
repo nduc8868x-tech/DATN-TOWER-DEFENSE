@@ -167,6 +167,7 @@ GameObject:
   - component: {fileID: 1767209231931772370}
   - component: {fileID: 8784855531183297451}
   - component: {fileID: 1186921424797740671}
+  - component: {fileID: 5356045446774264674}
   m_Layer: 0
   m_Name: Enemy_BG5_armored
   m_TagString: Untagged
@@ -373,6 +374,23 @@ MonoBehaviour:
   attackInterval: 1.2
   boss: 0
   attackWindup: 0
+--- !u!114 &5356045446774264674
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1480833038827661781}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 5560228277641596121}
+  hitStyle: 0
+  shadowWidth: 0.6548247
+  shadowDepth: 0.1683835
+  shadowOffset: {x: 0, y: -0.35}
 --- !u!1 &7242274391874829824
 GameObject:
   m_ObjectHideFlags: 0

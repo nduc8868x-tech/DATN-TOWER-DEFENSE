@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 6108550217273325519}
   - component: {fileID: 1983356930647091956}
   - component: {fileID: 4163957345544669597}
+  - component: {fileID: 3961018208012930918}
   m_Layer: 0
   m_Name: Enemy_MonsterEnemy_07
   m_TagString: Untagged
@@ -374,6 +375,24 @@ MonoBehaviour:
   damage: 10
   attackInterval: 1.2
   boss: 0
+  attackWindup: 0
+--- !u!114 &3961018208012930918
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6774197870367617036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 2021101032214421363}
+  hitStyle: 0
+  shadowWidth: 0.62493974
+  shadowDepth: 0.1606988
+  shadowOffset: {x: 0, y: -0.35}
 --- !u!1 &7397303911807452028
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,0 +1,6 @@
+PASS Level05: 10 upcoming-wave warning combinations/click handler references; all 3 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+PASS Level06: 10 upcoming-wave warning combinations/click handler references; all 2 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+PASS Level07: 10 upcoming-wave warning combinations/click handler references; all 2 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+PASS Level08: 10 upcoming-wave warning combinations/click handler references; all 2 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+PASS Level09: 10 upcoming-wave warning combinations/click handler references; all 2 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+COMPLETE: profile and scene restored after Play Mode.

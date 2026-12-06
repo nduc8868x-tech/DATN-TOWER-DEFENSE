@@ -48,18 +48,14 @@ public sealed class WaveEntryWarning : MonoBehaviour
         }
         if (!useScenePosition) transform.localPosition = new Vector3(position.x, position.y, 0);
         manager = waves;
-        if (routeLabel != null) routeLabel.text = routeName ?? (route.name == "Spline A" ? "A" : route.name == "Spline B" ? "B" : "");
+        if (routeLabel != null) routeLabel.text = routeName ?? route.name.Replace("Spline ", "");
         bool interactable = waves.CanCallNextWaveEarly;
         display.alpha = 1; display.interactable = interactable; display.blocksRaycasts = interactable;
         callEarly.interactable = interactable;
         skull.localScale = Vector3.one;
         if (progressRing != null) progressRing.Progress = waves.CountdownProgress;
         if (countdown != null) countdown.text = Mathf.CeilToInt(waves.CountdownRemaining) + "s";
-        var direction = entry - position;
-        if (direction.sqrMagnitude < .01f) direction = Vector2.down;
-        direction.Normalize();
-        arrow.anchoredPosition = direction * 70;
-        arrow.localRotation = Quaternion.Euler(0, 0, Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg);
+        // Arrow position and rotation are authored in the scene/prefab.
     }
     public void Hide()
     {

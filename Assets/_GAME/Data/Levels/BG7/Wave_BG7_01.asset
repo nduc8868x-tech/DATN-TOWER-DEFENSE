@@ -17,52 +17,52 @@ MonoBehaviour:
   interval: 1.5
   groups:
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 0
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: runner
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: runner
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4
   - enemyId: runner
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 4
     delayBeforeGroup: 4

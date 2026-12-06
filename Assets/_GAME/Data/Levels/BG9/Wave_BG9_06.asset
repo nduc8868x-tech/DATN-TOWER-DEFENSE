@@ -26,12 +26,72 @@ MonoBehaviour:
     count: 1
     interval: 1.65
     delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: normal
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
   - enemyId: runner
     routeId: route_a
     count: 1
     interval: 1.65
     delayBeforeGroup: 1.65
   - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.65
+    delayBeforeGroup: 1.65
+  - enemyId: armored
     routeId: route_b
     count: 1
     interval: 1.65
@@ -46,72 +106,12 @@ MonoBehaviour:
     count: 1
     interval: 1.65
     delayBeforeGroup: 1.65
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
   - enemyId: armored
     routeId: route_a
     count: 1
     interval: 1.65
     delayBeforeGroup: 1.65
   - enemyId: armored
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: armored
-    routeId: route_b
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.65
-    delayBeforeGroup: 1.65
-  - enemyId: normal
     routeId: route_b
     count: 1
     interval: 1.65

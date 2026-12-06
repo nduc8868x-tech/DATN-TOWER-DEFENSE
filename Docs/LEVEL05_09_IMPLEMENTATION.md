@@ -1,5 +1,7 @@
 # Level05–09 — kế hoạch và cấu hình GDD
 
+> Cập nhật 06/12/2026: người dùng đã sửa đường. Cấu hình gameplay hiện tại và nghiệm thu mới xem [đợt điều chỉnh đường](LEVEL05_09_ROUTE_REBALANCE_20261206.md). Các tọa độ/đường và kết quả02/12 dưới đây là lịch sử triển khai ban đầu.
+
 Nguồn: năm GDD Làng Giới Tuyến, Sa Mạc Xương Trắng, Đèo Tuyết, Đầm Lầy Độc và Lòng Núi Lửa do người dùng cung cấp. Tọa độ thiết kế, quota và chỉ số được lưu tại Assets/_GAME/Editor/Level05_09.json.
 
 ## Kế hoạch thực hiện

@@ -106,7 +106,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile_Rock
   lifetime: 3
   hitRadius: 0
-  arcHeight: 0.75
+  arcHeight: 2.25
   dust: {fileID: 21300000, guid: b929dcd2064f5c499076f20972a4d3b5, type: 3}
   fragments:
   - {fileID: 21300000, guid: fa9bbb11d69223648aedcafb3aea3764, type: 2}

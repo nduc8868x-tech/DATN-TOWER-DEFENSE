@@ -40,6 +40,7 @@ public void BindCombat(CombatResolver resolver, EnemyIdentity identity)
 {
     combatResolver = resolver;
     Identity = identity;
+    GetComponent<EnemyCombatPresentation>()?.BindCombat(resolver);
 }
 
 public void RequestHit(int rawDamage)
@@ -64,7 +65,6 @@ internal void ApplyResolvedHit(int rawDamage)
 
     public void PlayHitEffect()
     {
-        if (visualEffects == null) visualEffects = GetComponent<EnemyVisualEffects>();
         if (visualEffects != null) visualEffects.PlayHit();
     }
 
@@ -102,8 +102,9 @@ internal void ApplyResolvedEscape()
         if (animator == null)
             animator = GetComponentInChildren<Animator>();
 
-        visualEffects = GetComponent<EnemyVisualEffects>();
-        if (visualEffects == null) visualEffects = gameObject.AddComponent<EnemyVisualEffects>();
+        // Prefabs with combat presentation already generate a shadow and a hit effect.
+        if (GetComponent<EnemyCombatPresentation>() == null)
+            visualEffects = GetComponent<EnemyVisualEffects>() ?? gameObject.AddComponent<EnemyVisualEffects>();
     }
 
     private void OnEnable()

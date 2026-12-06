@@ -1,9 +1,12 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [DisallowMultipleComponent]
 public sealed class AlliedSoldier : MonoBehaviour
 {
-    public Sprite[] walkFrames,attackFrames,deathFrames;
+    public Sprite[] idleFrames,walkFrames,attackFrames,deathFrames;
+    public enum Motion { Idle, Walking, Attacking, Dying }
+    public Motion CurrentMotion {get;private set;}
+    private void SetMotion(Motion value){if(CurrentMotion!=value){CurrentMotion=value;animationTime=0;}}
     public float framesPerSecond=10f;
     private BarracksCombat owner;
     private EnemyHandle target;
@@ -32,7 +35,7 @@ public sealed class AlliedSoldier : MonoBehaviour
     private void Update()
     {
         if(Time.deltaTime<=0 || owner==null)return;
-        if(dead){deathTime+=Time.deltaTime;Animate(deathFrames,deathTime,false);if(deathTime>1f)Destroy(gameObject);return;}
+        if(dead){SetMotion(Motion.Dying);deathTime+=Time.deltaTime;Animate(deathFrames,deathTime,false);if(deathTime>1f)Destroy(gameObject);return;}
         if(!owner.CanFight)return;
         animationTime+=Time.deltaTime;
         if(!target.IsAlive || Vector2.Distance(target.Position,owner.RallyPosition)>owner.EngagementRange+.2f)Disengage();
@@ -49,7 +52,11 @@ public sealed class AlliedSoldier : MonoBehaviour
         float distance=Vector2.Distance(transform.position,destination);
         transform.position=Vector3.MoveTowards(transform.position,destination,2.8f*Time.deltaTime);
         if(visual!=null && Mathf.Abs(destination.x-transform.position.x)>.01f)visual.flipX=destination.x<transform.position.x;
-        Animate(distance>.08f?walkFrames:attackFrames,animationTime,true);
+        bool striking=target.IsAlive&&distance<.35f;
+        SetMotion(striking?Motion.Attacking:distance>.08f?Motion.Walking:Motion.Idle);
+        if(CurrentMotion==Motion.Idle)
+        {var idle=idleFrames!=null&&idleFrames.Length>0?idleFrames:walkFrames;Animate(idle,0,false);}
+        else Animate(CurrentMotion==Motion.Walking?walkFrames:attackFrames,animationTime,true);
         if(target.IsAlive && distance<.35f)
         {
             remaining-=Time.deltaTime;
@@ -65,7 +72,7 @@ public sealed class AlliedSoldier : MonoBehaviour
         if(hp!=0)return;
         dead=true;Disengage();owner.SoldierDied(slot,this);if(bar!=null)bar.enabled=false;
     }
-    public void Disengage(){var previous=melee;melee=null;target=default;if(previous!=null)previous.Release(this);}
+    public void Disengage(){SetMotion(Motion.Idle);remaining=attackInterval;var previous=melee;melee=null;target=default;if(previous!=null)previous.Release(this);}
     private void OnDisable()=>Disengage();
     private void OnDestroy(){if(bar!=null && bar.sprite!=null)Destroy(bar.sprite);}
 }
