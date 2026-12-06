@@ -1,0 +1,28 @@
+PREFAB 9 IncomingWaveWarning_A: flatten parent rotation 123.1037; preserve authored child world positions/directions
+PREFAB 9 IncomingWaveWarning_B: flatten parent rotation 83.96811; preserve authored child world positions/directions
+PASS Level1/IncomingWaveWarning: rootZ=0 rootPlacementPreserved=(-870.00, -106.00)
+PASS Level2/IncomingWaveWarning_Left: rootZ=0 rootPlacementPreserved=(-870.00, -0.50)
+PASS Level2/IncomingWaveWarning_Right: rootZ=0 rootPlacementPreserved=(840.00, 236.00)
+PASS Level3/IncomingWaveWarning_A_Right: rootZ=0 rootPlacementPreserved=(850.00, 200.00)
+PASS Level3/IncomingWaveWarning_B_LowerRight: rootZ=0 rootPlacementPreserved=(850.00, -360.00)
+PASS Level4/IncomingWaveWarning_A_Left: rootZ=0 rootPlacementPreserved=(-850.00, -200.00)
+PASS Level4/IncomingWaveWarning_B_Right: rootZ=0 rootPlacementPreserved=(850.00, 160.00)
+PASS Level5/IncomingWaveWarning_A: rootZ=0 rootPlacementPreserved=(-860.00, 199.84)
+PASS Level5/IncomingWaveWarning_B: rootZ=0 rootPlacementPreserved=(246.00, -430.00)
+PASS Level6/IncomingWaveWarning_A: rootZ=0 rootPlacementPreserved=(-860.00, 187.58)
+PASS Level6/IncomingWaveWarning_B: rootZ=0 rootPlacementPreserved=(-860.00, -48.45)
+PASS Level7/IncomingWaveWarning_A: rootZ=0 rootPlacementPreserved=(-202.86, -430.31)
+PASS Level7/IncomingWaveWarning_B: rootZ=0 rootPlacementPreserved=(860.00, 272.69)
+SCENE 8 IncomingWaveWarning_Common: parent rotation 107.949 ->0
+SCENE 8 IncomingWaveWarning_Common/SkullPulse: align child position/rotation to authored HUD prefab
+SCENE 8 IncomingWaveWarning_Common/Arrow: align child position/rotation to authored HUD prefab
+SCENE 8 IncomingWaveWarning_Common/CountdownRing: align child position/rotation to authored HUD prefab
+PASS Level8/IncomingWaveWarning_Common: rootZ=0 rootPlacementPreserved=(821.00, 229.00)
+SCENE 9 IncomingWaveWarning_A/Arrow: align child position/rotation to authored HUD prefab
+PASS Level9/IncomingWaveWarning_A: rootZ=0 rootPlacementPreserved=(860.00, -231.92)
+SCENE 9 IncomingWaveWarning_B: parent rotation 85.38556 ->0
+SCENE 9 IncomingWaveWarning_B/SkullPulse: align child position/rotation to authored HUD prefab
+PASS Level9/IncomingWaveWarning_B: rootZ=0 rootPlacementPreserved=(323.00, 423.00)
+COMPLETE: 9 scenes checked; warnings=16; changed prefabs/scenes=4; root placements retained; no gameplay/data/script changes.
+
+PLAY LEVEL08: rootZ=0; arrowPositionUnchanged=True; arrowAngleUnchanged=True

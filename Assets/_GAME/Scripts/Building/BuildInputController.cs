@@ -12,6 +12,22 @@ public class BuildInputController : MonoBehaviour
     [SerializeField] private GameSession gameSession;
 
     private bool warnedMissingLayer;
+    private BarracksCombat rallySquad;
+    public bool IsPlacingRally=>rallySquad!=null;
+    public bool BeginRallyPlacement()
+    {
+        CancelRallyPlacement();
+        if(gameSession==null||!gameSession.BuildAllowed||SelectedPoint==null||!SelectedPoint.IsOccupied)return false;
+        var tower=SelectedPoint.CurrentTowerHandle.Instance;rallySquad=tower!=null?tower.GetComponent<BarracksCombat>():null;
+        return rallySquad!=null;
+    }
+    public bool TryPlaceRally(Vector3 world)
+    {
+        if(gameSession==null||!gameSession.BuildAllowed||rallySquad==null){CancelRallyPlacement();return false;}
+        if(!rallySquad.TrySetRally(world))return false;
+        CancelRallyPlacement();SelectionChanged?.Invoke(SelectedPoint);return true;
+    }
+    public void CancelRallyPlacement(){rallySquad=null;}
 
     public BuildPoint SelectedPoint { get; private set; }
 
@@ -34,6 +50,7 @@ public class BuildInputController : MonoBehaviour
 
     private void Update()
     {
+        if(IsPlacingRally&&((Mouse.current!=null&&Mouse.current.rightButton.wasPressedThisFrame)||(Keyboard.current!=null&&Keyboard.current.escapeKey.wasPressedThisFrame)))CancelRallyPlacement();
         if (gameSession != null && !gameSession.BuildAllowed)
         {
             ClearSelection();
@@ -72,6 +89,7 @@ public class BuildInputController : MonoBehaviour
 
         float depth = Mathf.Abs(mainCamera.transform.position.z);
         Vector3 worldPos = mainCamera.ScreenToWorldPoint(new Vector3(screenPos.x, screenPos.y, depth));
+        if(IsPlacingRally){TryPlaceRally(worldPos);return;}
         Collider2D hit = Physics2D.OverlapPoint(worldPos, buildPointLayer);
 
         if (hit != null && hit.TryGetComponent<BuildPoint>(out BuildPoint point))
@@ -108,6 +126,8 @@ public class BuildInputController : MonoBehaviour
         if (SelectedPoint == point)
             return;
 
+        CancelRallyPlacement();
+
         if (SelectedPoint != null)
             SelectedPoint.SetSelected(false);
 
@@ -118,6 +138,7 @@ public class BuildInputController : MonoBehaviour
 
     public void ClearSelection()
     {
+        CancelRallyPlacement();
         if (SelectedPoint == null)
             return;
 

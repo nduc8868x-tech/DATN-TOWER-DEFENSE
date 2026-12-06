@@ -1,0 +1,10 @@
+
+SCENE LINKS PASS: Level01–09 authored restart modal + rally button inherited; modal initially hidden
+HUD RESTART/CANCEL PASS
+RESTART PASS: actual Button pointerClick → modal, Cancel preserves 2x/pause/defeat, Confirm one new session and1x
+ROCK PASS: upward launch/constant gravity/exact landing; no early damage; radius1 insidehit/outside miss/queued recheck; one explosion; fragments cosmetic; Pause freezes shadow + flight
+ARROW/HIT FX PASS: physical rise/fall, stationary hit once, moved target misses/no remote damage, Magic preserved; enemy shadow + blood on actual HP decrease; Pause and Restart cleanup
+PREDICTION PASS: runner on real spline hit at predicted frozen point
+SOLDIER PASS: idle neutral; actual combat → enemy death exits attack; rally UI inside accepted/outside rejected; upgrade retains rally +2→3 units; Pause cancels placement; Restart cleanup
+TOWER INTEGRATION PASS: sell before release cancels pending shot; actual lift one launch; restart cancels flying shot
+COMPLETE PASS: runtimeErrors=0; profile and original scene restored

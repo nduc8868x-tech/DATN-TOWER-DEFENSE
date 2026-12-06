@@ -1783,7 +1783,7 @@ MonoBehaviour:
   spawnService: {fileID: 950048876}
   path: {fileID: 2035270964}
   towerData: {fileID: 11400000, guid: 56c99038276c17d4ca21d6161a458fc6, type: 2}
-  prefab: {fileID: 6836524337924469086, guid: 98ef4c6d6b72cec4c879cc70fe3b30e7, type: 3}
+  prefab: {fileID: 5238699019253135185, guid: 98ef4c6d6b72cec4c879cc70fe3b30e7, type: 3}
   report: Not run
 --- !u!1 &1887074395
 GameObject:

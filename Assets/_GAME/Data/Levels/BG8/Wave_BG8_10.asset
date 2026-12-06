@@ -17,31 +17,16 @@ MonoBehaviour:
   interval: 1.5
   groups:
   - enemyId: normal
-    routeId: route_b
+    routeId: route_a
     count: 1
     interval: 1.45
     delayBeforeGroup: 0
   - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: runner
     routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: armored
-    routeId: route_b
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: armored
+  - enemyId: normal
     routeId: route_a
     count: 1
     interval: 1.45
@@ -56,32 +41,42 @@ MonoBehaviour:
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: armored
-    routeId: route_b
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
-  - enemyId: armored
-    routeId: route_a
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
   - enemyId: normal
     routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
-  - enemyId: normal
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: armored
+    routeId: route_a
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: armored
     routeId: route_a
     count: 1
     interval: 1.45
@@ -106,13 +101,18 @@ MonoBehaviour:
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
-  - enemyId: runner
+  - enemyId: armored
     routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
   - enemyId: armored
     routeId: route_a
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: armored
+    routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45

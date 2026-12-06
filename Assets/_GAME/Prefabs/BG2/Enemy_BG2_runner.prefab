@@ -169,6 +169,7 @@ GameObject:
   - component: {fileID: 5200294324357383440}
   - component: {fileID: 2349877870195102290}
   - component: {fileID: 1692368951503860386}
+  - component: {fileID: 969872510811490359}
   m_Layer: 0
   m_Name: Enemy_BG2_runner
   m_TagString: Untagged
@@ -374,6 +375,24 @@ MonoBehaviour:
   damage: 7
   attackInterval: 0.9
   boss: 0
+  attackWindup: 0
+--- !u!114 &969872510811490359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8011322371060243250}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 3081219186700339431}
+  hitStyle: 0
+  shadowWidth: 0.4088209
+  shadowDepth: 0.105125375
+  shadowOffset: {x: 0, y: 0.012835853}
 --- !u!1 &8345613782166660142
 GameObject:
   m_ObjectHideFlags: 0

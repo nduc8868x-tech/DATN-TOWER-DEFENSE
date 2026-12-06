@@ -17,6 +17,8 @@ public sealed class LevelFeedback : MonoBehaviour
         public SplineContainer route;
         [Tooltip("Optional branch sharing the same entry warning, e.g. the swamp entrance.")]
         public SplineContainer alternateRoute;
+        [Tooltip("Further branches sharing this entrance warning, e.g. route C.")]
+        public SplineContainer[] additionalRoutes = new SplineContainer[0];
         [Tooltip("Scene warning assigned to this route. Drag its RectTransform to position it.")]
         public WaveEntryWarning warning;
         [Tooltip("Offset from this route's entry in Canvas units: +X right, +Y up.")]
@@ -79,7 +81,7 @@ public sealed class LevelFeedback : MonoBehaviour
             float radius = point.IsOccupied?point.CurrentTowerHandle.ReadSnapshot().Range:pendingRange;
             var origin = point.IsOccupied?(tower != null ? tower.transform.position : point.AnchorPosition):pendingOrigin;
             var squad = tower != null ? tower.GetComponent<BarracksCombat>() : null;
-            if (squad != null) origin = squad.RallyPosition;
+            if (squad != null){origin=hud.input.IsPlacingRally?squad.transform.position:squad.RallyPosition;if(hud.input.IsPlacingRally)radius=squad.RallyPlacementRange;}
             for (int i = 0; i < range.positionCount; i++)
             {
                 float a = i * Mathf.PI * 2 / range.positionCount;
@@ -105,8 +107,20 @@ public sealed class LevelFeedback : MonoBehaviour
                     primary |= hud.waves.IncomingRoutes[i] == placement.route;
                     alternate |= placement.alternateRoute != null && hud.waves.IncomingRoutes[i] == placement.alternateRoute;
                 }
-                if (primary || alternate) placement.warning.Refresh(hud.waves, primary ? placement.route : placement.alternateRoute, warningCanvas, worldCamera, null,
-                    placement.alternateRoute != null ? (primary && alternate ? "A + B" : primary ? "A" : "B") : null);
+                SplineContainer activeRoute = primary ? placement.route : alternate ? placement.alternateRoute : null;
+                string routeNames = primary ? RouteLabel(placement.route) : "";
+                if (alternate) routeNames += (routeNames.Length > 0 ? " + " : "") + RouteLabel(placement.alternateRoute);
+                if (placement.additionalRoutes != null)
+                    foreach (var extra in placement.additionalRoutes)
+                    {
+                        bool active = false;
+                        for (int i = 0; i < count; i++) active |= extra != null && hud.waves.IncomingRoutes[i] == extra;
+                        if (!active) continue;
+                        if (activeRoute == null) activeRoute = extra;
+                        routeNames += (routeNames.Length > 0 ? " + " : "") + RouteLabel(extra);
+                    }
+                if (activeRoute != null) placement.warning.Refresh(hud.waves, activeRoute, warningCanvas, worldCamera, null,
+                    placement.alternateRoute != null || (placement.additionalRoutes != null && placement.additionalRoutes.Length > 0) ? routeNames : null);
                 else placement.warning.Hide();
             }
         }
@@ -126,6 +140,8 @@ public sealed class LevelFeedback : MonoBehaviour
         if (damageFlash != null) damageFlash.color = new Color(1, .05f, .02f, .28f * strength);
         if (livesLabel != null) livesLabel.color = Color.Lerp(livesColor, Color.red, strength);
     }
+    private static string RouteLabel(SplineContainer route) => route != null ? route.name.Replace("Spline ", "") : "";
+
     private Vector2? OffsetForRoute(SplineContainer route)
     {
         if (routeWarningOffsets != null)

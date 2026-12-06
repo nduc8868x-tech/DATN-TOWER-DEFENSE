@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 [DisallowMultipleComponent]
 public class Tower : MonoBehaviour
@@ -329,14 +329,14 @@ public class Tower : MonoBehaviour
         bool launched;
         if (projectile is Projectile_Rock rock)
         {
-            Vector3 impactPosition = target.Position;
+            Vector3 impactPosition = BallisticFlight.Aim(target, muzzle.position, shotStats.projectileSpeed, out _);
             impactPosition.z = muzzle.position.z;
             launched = rock.Initialize(new RockShotContext(impactPosition, sessionId, shotStats.damage,
-                shotStats.radius, shotStats.projectileSpeed, projectile.Lifetime), resolver);
+                shotStats.radius, shotStats.projectileSpeed, projectile.Lifetime, new Vector3(muzzle.position.x, transform.position.y, muzzle.position.z)), resolver);
         }
         else
         {
-            var context = new ShotContext(target, sessionId, shotStats.damage, shotStats.projectileSpeed, projectile.Lifetime);
+            var context = new ShotContext(target, sessionId, shotStats.damage, shotStats.projectileSpeed, projectile.Lifetime, new Vector3(muzzle.position.x, transform.position.y, muzzle.position.z));
             launched = projectile.Initialize(context, resolver);
         }
         if (!launched)

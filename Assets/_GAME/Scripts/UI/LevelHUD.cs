@@ -29,6 +29,7 @@ public sealed class LevelHUD : MonoBehaviour
     [SerializeField] private Text speedText;
     [SerializeField] private TMP_Text speedTMPText;
     public Button restart;
+    [SerializeField] private Button rallyButton;
 
     [Header("Build Buttons")]
     public Button buy;
@@ -108,7 +109,7 @@ public sealed class LevelHUD : MonoBehaviour
             speed.onClick.AddListener(ToggleSpeed);
 
         if (restart != null)
-            restart.onClick.AddListener(Restart);
+            restart.onClick.AddListener(RequestRestart);
 
         if (buy != null)
             buy.onClick.AddListener(Buy);
@@ -125,14 +126,16 @@ public sealed class LevelHUD : MonoBehaviour
             sell.onClick.AddListener(Sell);
 
         if (resultRestart != null)
-            resultRestart.onClick.AddListener(Restart);
+            resultRestart.onClick.AddListener(RequestRestart);
 
+        if(rallyButton!=null)rallyButton.onClick.AddListener(BeginRally);
         TryBindEvents();
     }
 
     private void OnDisable()
     {
         CancelPendingPurchase();
+        if(rallyButton!=null)rallyButton.onClick.RemoveListener(BeginRally);
         if (pause != null)
             pause.onClick.RemoveListener(TogglePause);
 
@@ -140,7 +143,7 @@ public sealed class LevelHUD : MonoBehaviour
             speed.onClick.RemoveListener(ToggleSpeed);
 
         if (restart != null)
-            restart.onClick.RemoveListener(Restart);
+            restart.onClick.RemoveListener(RequestRestart);
 
         if (buy != null)
             buy.onClick.RemoveListener(Buy);
@@ -157,7 +160,7 @@ public sealed class LevelHUD : MonoBehaviour
             sell.onClick.RemoveListener(Sell);
 
         if (resultRestart != null)
-            resultRestart.onClick.RemoveListener(Restart);
+            resultRestart.onClick.RemoveListener(RequestRestart);
 
         UnbindEvents();
         SetMenuVisible(false);
@@ -176,6 +179,12 @@ public sealed class LevelHUD : MonoBehaviour
         TryBindEvents();
         ValidatePendingPurchase();
         UpdateBuildMenuPosition();
+        if(rallyButton!=null)
+        {
+            var selected=input!=null?input.SelectedPoint:null;
+            var tower=selected!=null&&selected.IsOccupied?selected.CurrentTowerHandle.Instance:null;
+            rallyButton.gameObject.SetActive(flow!=null&&flow.Session!=null&&flow.Session.BuildAllowed&&tower!=null&&tower.GetComponent<BarracksCombat>()!=null);
+        }
     }
 
     private void TryBindEvents()
@@ -248,6 +257,13 @@ public sealed class LevelHUD : MonoBehaviour
             flow.Session.Pause();
     }
 
+    private void BeginRally(){CancelPendingPurchase();if(input!=null&&input.BeginRallyPlacement())SetMessage("Chọn vị trí tập kết trong vòng tròn. Esc/chuột phải để hủy.");}
+    public void RequestRestart()
+    {
+        CancelPendingPurchase();if(input!=null)input.CancelRallyPlacement();
+        var gui=GetComponent<GameGuiCoordinator>();
+        if(gui!=null)gui.RequestRestart();else Debug.LogError("Assign GameGuiCoordinator for restart confirmation",this);
+    }
     public void Restart()
     {
         CancelPendingPurchase();
@@ -451,6 +467,12 @@ public sealed class LevelHUD : MonoBehaviour
         RefreshBuildMenu(snapshot);
         RefreshResult(snapshot);
         UpdateBuildMenuPosition();
+        if(rallyButton!=null)
+        {
+            var selected=input!=null?input.SelectedPoint:null;
+            var tower=selected!=null&&selected.IsOccupied?selected.CurrentTowerHandle.Instance:null;
+            rallyButton.gameObject.SetActive(flow!=null&&flow.Session!=null&&flow.Session.BuildAllowed&&tower!=null&&tower.GetComponent<BarracksCombat>()!=null);
+        }
     }
 
     private void RefreshResources(SessionSnapshot snapshot)

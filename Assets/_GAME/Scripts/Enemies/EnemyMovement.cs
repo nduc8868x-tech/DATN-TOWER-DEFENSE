@@ -20,6 +20,13 @@ public class EnemyMovement : MonoBehaviour
     private SpriteRenderer spriteRenderer;
     private Vector3 previousPosition;
 
+    public Vector3 PredictPosition(float seconds)
+    {
+        if(!initialized||!moving||reachedEnd||splineAnimate==null||splineAnimate.Container==null||seconds<=0)return transform.position;
+        float duration=splineAnimate.Duration;
+        if(duration<=0||float.IsNaN(duration)||float.IsInfinity(duration))return transform.position;
+        return splineAnimate.Container.EvaluatePosition(Mathf.Clamp01(Progress+seconds/duration));
+    }
     public bool IsMoving => moving;
     public bool HasReachedEnd => reachedEnd;
     private float routeLength;

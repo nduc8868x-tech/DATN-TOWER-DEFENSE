@@ -39,6 +39,7 @@ public void BindCombat(CombatResolver resolver, EnemyIdentity identity)
 {
     combatResolver = resolver;
     Identity = identity;
+    GetComponent<EnemyCombatPresentation>()?.BindCombat(resolver);
 }
 
 public void RequestHit(int rawDamage)

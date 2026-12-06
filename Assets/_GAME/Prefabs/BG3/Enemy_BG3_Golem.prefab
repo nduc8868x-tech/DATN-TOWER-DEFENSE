@@ -185,6 +185,7 @@ GameObject:
   - component: {fileID: 7102724834348189471}
   - component: {fileID: 2306034109704369484}
   - component: {fileID: 6481738608099178066}
+  - component: {fileID: 3760396963418557399}
   m_Layer: 0
   m_Name: Enemy_BG3_Golem
   m_TagString: Untagged
@@ -423,6 +424,23 @@ MonoBehaviour:
   rollSeconds: 2
   rollSpeedMultiplier: 1.4
   phase: 0
+--- !u!114 &3760396963418557399
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7298561391642246659}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 8065805479753347199}
+  hitStyle: 1
+  shadowWidth: 1.5028054
+  shadowDepth: 0.35
+  shadowOffset: {x: 0, y: -0.5182222}
 --- !u!1 &7741788063825710400
 GameObject:
   m_ObjectHideFlags: 0

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1890710170030525446}
   - component: {fileID: 5022254794863514335}
   - component: {fileID: 625641333162137365}
+  - component: {fileID: 3058987596206696797}
   m_Layer: 0
   m_Name: Enemy_Monster_10
   m_TagString: Untagged
@@ -158,6 +159,8 @@ MonoBehaviour:
   animator: {fileID: 0}
   movement: {fileID: 0}
   state: 0
+  corpseHoldTime: 0.35
+  corpseFadeTime: 0.4
 --- !u!114 &1890710170030525446
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -204,6 +207,23 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAnimationDriver
   useRunAnimation: 0
+--- !u!114 &3058987596206696797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 224953024233031645}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 8779607140004298597}
+  hitStyle: 0
+  shadowWidth: 0.42477274
+  shadowDepth: 0.10922728
+  shadowOffset: {x: 0, y: -0.0036363527}
 --- !u!1001 &4295446630398270802
 PrefabInstance:
   m_ObjectHideFlags: 0

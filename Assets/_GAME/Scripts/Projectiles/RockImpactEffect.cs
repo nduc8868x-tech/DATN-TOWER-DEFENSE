@@ -20,10 +20,11 @@ public sealed class RockImpactEffect : MonoBehaviour
     private float duration;
     private Fragment[] fragments;
     private float elapsed;
+    private LineRenderer impactRing;
     internal int SessionId => sessionId;
 
     internal static void Spawn(CombatResolver resolver, Vector3 position, SpriteRenderer source,
-        Sprite dustSprite, Sprite[] fragmentSprites, Sprite[] impactFrames, float impactFrameDuration)
+        Sprite dustSprite, Sprite[] fragmentSprites, Sprite[] impactFrames, float impactFrameDuration, float impactRadius=0f)
     {
         var root = new GameObject("Rock Impact");
         root.transform.position = position;
@@ -31,6 +32,14 @@ public sealed class RockImpactEffect : MonoBehaviour
         effect.combat = resolver;
         effect.sessionId = resolver.SessionId;
         resolver.RegisterRockImpact(effect);
+        if(impactRadius>0)
+        {
+            var ring=new GameObject("Impact Radius");ring.transform.SetParent(root.transform,false);
+            effect.impactRing=ring.AddComponent<LineRenderer>();var line=effect.impactRing;
+            line.sharedMaterial=source.sharedMaterial;line.useWorldSpace=false;line.loop=true;line.positionCount=64;line.widthMultiplier=.025f;line.startColor=line.endColor=new Color(.85f,.73f,.44f,.55f);
+            line.sortingLayerID=source.sortingLayerID;line.sortingOrder=source.sortingOrder+1;
+            for(int i=0;i<64;i++){float a=i*Mathf.PI*2/64;line.SetPosition(i,new Vector3(Mathf.Cos(a),Mathf.Sin(a),0)*impactRadius);}
+        }
         effect.frames = impactFrames;
         effect.frameDuration = Mathf.Max(0.01f, impactFrameDuration);
         effect.duration = Mathf.Max(Duration, impactFrames != null ? impactFrames.Length * effect.frameDuration : 0f);
@@ -84,6 +93,7 @@ public sealed class RockImpactEffect : MonoBehaviour
         if (elapsed >= duration) { Cancel(); return; }
 
         float progress = elapsed / duration;
+        if(impactRing!=null){float alpha=.55f*Mathf.Clamp01(1-elapsed/.22f);impactRing.startColor=impactRing.endColor=new Color(.85f,.73f,.44f,alpha);}
         if (breakup != null)
         {
             int frame = Mathf.FloorToInt(elapsed / frameDuration);

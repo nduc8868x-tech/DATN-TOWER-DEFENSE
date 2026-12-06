@@ -94,6 +94,7 @@ GameObject:
   - component: {fileID: 1648453059832106260}
   - component: {fileID: 2576896831375180267}
   - component: {fileID: 8456999564965410206}
+  - component: {fileID: 1402109570922795871}
   m_Layer: 0
   m_Name: Enemy_BG6_boss
   m_TagString: Untagged
@@ -300,6 +301,23 @@ MonoBehaviour:
   attackInterval: 1.8
   boss: 1
   attackWindup: 0
+--- !u!114 &1402109570922795871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7391763091612793258}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 3992943673446782835}
+  hitStyle: 1
+  shadowWidth: 1.05
+  shadowDepth: 0.27
+  shadowOffset: {x: 0, y: -0.71}
 --- !u!1 &7828416342921588744
 GameObject:
   m_ObjectHideFlags: 0

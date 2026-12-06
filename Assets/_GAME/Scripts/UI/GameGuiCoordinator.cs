@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
@@ -14,10 +14,38 @@ public sealed class GameGuiCoordinator : MonoBehaviour
     [SerializeField] private PauseOverlayView pauseOverlay;
     private int sessionId,startingLives=20,awardedSession;
     private bool suppressPause;
+    [SerializeField] private RestartConfirmationView restartConfirmation;
+    private bool restartPending,restartWasPaused;
+    private int restartSession;
+    public bool RestartPromptVisible=>restartConfirmation!=null&&restartConfirmation.IsVisible;
+    public void RequestRestart()
+    {
+        Bind();if(session==null||restartPending)return;
+        if(restartConfirmation==null){var library=UiPrefabLibrary.Load();if(library!=null&&library.restartConfirmation!=null)restartConfirmation=Instantiate(library.restartConfirmation,transform,false);}
+        if(restartConfirmation==null){Debug.LogError("Assign Restart Confirmation prefab",this);return;}
+        restartPending=true;restartSession=session.SessionId;restartWasPaused=session.State==GameState.Paused;
+        suppressPause=true;if(session.BuildAllowed)session.Pause();suppressPause=false;
+        if(pauseOverlay!=null)pauseOverlay.Hide();
+        restartConfirmation.Show(ConfirmRestart,CancelRestart);
+    }
+    private void ConfirmRestart()
+    {
+        if(!restartPending||session==null||session.SessionId!=restartSession){DismissRestart();return;}
+        DismissRestart();if(hud!=null)hud.Restart();
+    }
+    private void CancelRestart()
+    {
+        if(!restartPending)return;bool restore=restartWasPaused;int id=restartSession;DismissRestart();
+        if(session==null||session.SessionId!=id)return;
+        if(restore&&session.State==GameState.Paused){if(pauseOverlay!=null)pauseOverlay.Show();}
+        else if(!restore&&session.State==GameState.Paused)session.Resume();
+    }
+    private void DismissRestart(){restartPending=false;restartSession=0;if(restartConfirmation!=null)restartConfirmation.Hide();}
     private void Awake()
     {
         // An author can enable the scene instance to preview it in Edit Mode.
         if(pauseOverlay!=null)pauseOverlay.Hide();
+        if(restartConfirmation!=null)restartConfirmation.Hide();
         if(victoryOverlay!=null)victoryOverlay.Hide();if(defeatOverlay!=null)defeatOverlay.Hide();
     }
     private void Start()
@@ -41,7 +69,7 @@ public sealed class GameGuiCoordinator : MonoBehaviour
     }
     private void Snapshot(SessionSnapshot snapshot)
     {
-        if(session!=null&&session.SessionId!=sessionId){sessionId=session.SessionId;startingLives=Mathf.Max(1,snapshot.Lives);ClearResult();ClearOverlays();}
+        if(session!=null&&session.SessionId!=sessionId){sessionId=session.SessionId;startingLives=Mathf.Max(1,snapshot.Lives);DismissRestart();ClearResult();ClearOverlays();}
     }
     private void StateChanged(GameState state)
     {
@@ -57,7 +85,7 @@ public sealed class GameGuiCoordinator : MonoBehaviour
         pauseOverlay.Hide();
         TdGuiScreen.OpenOverlay(TdGuiScreen.Kind.Settings,theme,transform,()=>{if(this!=null&&pauseOverlay!=null&&session!=null&&session.State==GameState.Paused)pauseOverlay.Show();});
     }
-    private void RestartFromPause(){if(hud!=null&&hud.flow!=null)hud.flow.StartNewSession();}
+    private void RestartFromPause(){RequestRestart();}
     private void ReturnToLevels(){GuiNavigation.Go("Levels",theme);}
     private void Utility(TdGuiScreen.Kind kind)
     {
@@ -84,10 +112,10 @@ public sealed class GameGuiCoordinator : MonoBehaviour
         string ending=string.IsNullOrEmpty(victoryEnding)?"BEST: "+PlayerProgress.Stars(gameObject.scene.name)+" STARS":victoryEnding;
         view.Show(session.Lives,stars,ending,canContinue,
             ()=>GuiNavigation.Go("Levels",theme),
-            ()=>{if(won){GuiNavigation.PendingLevel=next;GuiNavigation.ReturnScene="Levels";GuiNavigation.Go("Difficulty",theme);}else if(hud!=null&&hud.flow!=null)hud.flow.StartNewSession();});
+            ()=>{if(won){GuiNavigation.PendingLevel=next;GuiNavigation.ReturnScene="Levels";GuiNavigation.Go("Difficulty",theme);}else if(hud!=null)hud.RequestRestart();});
     }
     private void ClearResult(){if(victoryOverlay!=null)victoryOverlay.Hide();if(defeatOverlay!=null)defeatOverlay.Hide();}
     private void ClearOverlays(){foreach(var gui in GetComponentsInChildren<TdGuiScreen>(true))if(gui.overlay){gui.closed=null;gui.gameObject.SetActive(false);}if(pauseOverlay!=null)pauseOverlay.Hide();}
     private void Unbind(){if(session!=null){session.StateChanged-=StateChanged;session.SnapshotChanged-=Snapshot;}session=null;}
-    private void OnDisable(){Unbind();ClearOverlays();ClearResult();}
+    private void OnDisable(){DismissRestart();Unbind();ClearOverlays();ClearResult();}
 }

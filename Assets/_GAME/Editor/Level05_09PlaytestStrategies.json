@@ -5,62 +5,62 @@
       "purchases": [
         {
           "wave": 1,
-          "point": "P1",
+          "point": "P5",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 2,
-          "point": "P3",
+          "point": "P2",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 2,
-          "point": "P1",
+          "point": "P5",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 2,
-          "point": "P3",
+          "point": "P2",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 3,
-          "point": "P6",
+          "point": "P3",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 4,
-          "point": "P6",
+          "point": "P3",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 5,
-          "point": "P2",
-          "id": "rock",
+          "point": "P6",
+          "id": "magic",
           "up": false
         },
         {
           "wave": 6,
-          "point": "P2",
-          "id": "rock",
+          "point": "P6",
+          "id": "magic",
           "up": true
         },
         {
           "wave": 7,
           "point": "P4",
-          "id": "magic",
+          "id": "rock",
           "up": false
         },
         {
           "wave": 8,
           "point": "P4",
-          "id": "magic",
+          "id": "rock",
           "up": true
         },
         {
@@ -82,7 +82,7 @@
         },
         {
           "wave": 2,
-          "point": "P6",
+          "point": "P8",
           "id": "arrow",
           "up": false
         },
@@ -94,19 +94,19 @@
         },
         {
           "wave": 2,
-          "point": "P6",
+          "point": "P8",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 3,
-          "point": "P3",
+          "point": "P6",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 4,
-          "point": "P3",
+          "point": "P6",
           "id": "arrow",
           "up": true
         },
@@ -124,20 +124,20 @@
         },
         {
           "wave": 7,
-          "point": "P2",
+          "point": "P4",
           "id": "magic",
           "up": false
         },
         {
           "wave": 8,
-          "point": "P2",
+          "point": "P4",
           "id": "magic",
           "up": true
         },
         {
           "wave": 10,
-          "point": "P4",
-          "id": "barracks",
+          "point": "P3",
+          "id": "arrow",
           "up": false
         }
       ]
@@ -159,13 +159,13 @@
         },
         {
           "wave": 2,
-          "point": "P1",
+          "point": "P4",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 2,
-          "point": "P4",
+          "point": "P1",
           "id": "arrow",
           "up": true
         },
@@ -224,12 +224,6 @@
       "purchases": [
         {
           "wave": 1,
-          "point": "P1",
-          "id": "arrow",
-          "up": false
-        },
-        {
-          "wave": 2,
           "point": "P4",
           "id": "arrow",
           "up": false
@@ -237,24 +231,30 @@
         {
           "wave": 2,
           "point": "P1",
+          "id": "arrow",
+          "up": false
+        },
+        {
+          "wave": 2,
+          "point": "P4",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 2,
-          "point": "P4",
+          "point": "P1",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 3,
-          "point": "P6",
+          "point": "P7",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 4,
-          "point": "P6",
+          "point": "P7",
           "id": "arrow",
           "up": true
         },
@@ -272,21 +272,27 @@
         },
         {
           "wave": 7,
-          "point": "P7",
+          "point": "P5",
           "id": "magic",
           "up": false
         },
         {
           "wave": 8,
-          "point": "P7",
+          "point": "P5",
           "id": "magic",
           "up": true
         },
         {
           "wave": 10,
-          "point": "P2",
-          "id": "barracks",
+          "point": "P8",
+          "id": "arrow",
           "up": false
+        },
+        {
+          "wave": 10,
+          "point": "P8",
+          "id": "arrow",
+          "up": true
         }
       ]
     },
@@ -295,25 +301,25 @@
       "purchases": [
         {
           "wave": 1,
-          "point": "P1",
-          "id": "arrow",
-          "up": false
-        },
-        {
-          "wave": 2,
-          "point": "P3",
+          "point": "P6",
           "id": "arrow",
           "up": false
         },
         {
           "wave": 2,
           "point": "P1",
+          "id": "arrow",
+          "up": false
+        },
+        {
+          "wave": 2,
+          "point": "P6",
           "id": "arrow",
           "up": true
         },
         {
           "wave": 2,
-          "point": "P3",
+          "point": "P1",
           "id": "arrow",
           "up": true
         },
@@ -331,45 +337,39 @@
         },
         {
           "wave": 5,
-          "point": "P6",
+          "point": "P4",
           "id": "rock",
           "up": false
         },
         {
           "wave": 6,
-          "point": "P6",
+          "point": "P4",
           "id": "rock",
           "up": true
         },
         {
           "wave": 7,
-          "point": "P2",
+          "point": "P3",
           "id": "magic",
           "up": false
         },
         {
           "wave": 8,
-          "point": "P2",
+          "point": "P3",
           "id": "magic",
           "up": true
         },
         {
-          "wave": 9,
+          "wave": 10,
           "point": "P8",
           "id": "arrow",
           "up": false
-        },
-        {
-          "wave": 9,
-          "point": "P8",
-          "id": "arrow",
-          "up": true
         },
         {
           "wave": 10,
-          "point": "P4",
-          "id": "barracks",
-          "up": false
+          "point": "P8",
+          "id": "arrow",
+          "up": true
         }
       ]
     }

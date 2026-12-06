@@ -1,0 +1,5 @@
+PASS Level05: 10 upcoming-wave warning combinations/click handler references; all 3 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+PASS Level06: 10 upcoming-wave warning combinations/click handler references; all 2 authored routes spawn/move; 2x/Pause/Resume/Restart cleanup; barracks build/Lv2/sell and rally on new road at every point (extra gold used only in fixture).
+FAIL: System.Exception: Lv7 W1 warning no longer matches an authored entrance
+  at RouteRebalanceChecks+<Run>d__11.MoveNext () [0x003f8] in D:\DATN\DATN-TOWER-DEFENSE\Assets\_GAME\Editor\RouteRebalanceChecks.cs:74 
+  at RouteRebalanceChecks.Tick () [0x00100] in D:\DATN\DATN-TOWER-DEFENSE\Assets\_GAME\Editor\RouteRebalanceChecks.cs:32 

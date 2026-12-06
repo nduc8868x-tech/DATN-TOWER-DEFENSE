@@ -26,22 +26,12 @@ MonoBehaviour:
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: runner
+  - enemyId: normal
     routeId: route_a
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.5
-    delayBeforeGroup: 1.5
-  - enemyId: armored
-    routeId: route_a
-    count: 1
-    interval: 1.5
-    delayBeforeGroup: 1.5
-  - enemyId: armored
+  - enemyId: normal
     routeId: route_b
     count: 1
     interval: 1.5
@@ -66,22 +56,22 @@ MonoBehaviour:
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: armored
+  - enemyId: runner
     routeId: route_a
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: armored
+  - enemyId: runner
     routeId: route_b
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: normal
+  - enemyId: armored
     routeId: route_a
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: normal
+  - enemyId: runner
     routeId: route_b
     count: 1
     interval: 1.5
@@ -111,7 +101,17 @@ MonoBehaviour:
     count: 1
     interval: 1.5
     delayBeforeGroup: 1.5
-  - enemyId: runner
+  - enemyId: armored
+    routeId: route_b
+    count: 1
+    interval: 1.5
+    delayBeforeGroup: 1.5
+  - enemyId: armored
+    routeId: route_a
+    count: 1
+    interval: 1.5
+    delayBeforeGroup: 1.5
+  - enemyId: armored
     routeId: route_b
     count: 1
     interval: 1.5

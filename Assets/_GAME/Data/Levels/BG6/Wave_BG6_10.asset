@@ -91,11 +91,6 @@ MonoBehaviour:
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.45
-    delayBeforeGroup: 1.45
   - enemyId: runner
     routeId: route_a
     count: 1
@@ -107,22 +102,27 @@ MonoBehaviour:
     interval: 1.45
     delayBeforeGroup: 1.45
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
   - enemyId: runner
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
   - enemyId: armored
-    routeId: route_a
+    routeId: route_b
+    count: 1
+    interval: 1.45
+    delayBeforeGroup: 1.45
+  - enemyId: normal
+    routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45
   - enemyId: armored
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 1.45
     delayBeforeGroup: 1.45

@@ -1,0 +1,95 @@
+=== Level05 ===
+WAVES | 10 waves; 164 enemies; 3 routes
+POINT | P1 anchor=(-3.84, 1.87, 0.00)
+POINT | P2 anchor=(2.76, 1.61, 0.00)
+POINT | P3 anchor=(0.92, -1.51, 0.00)
+POINT | P4 anchor=(-4.07, -2.30, 0.00)
+POINT | P5 anchor=(-0.90, 1.87, 0.00)
+POINT | P6 anchor=(-2.40, -4.57, 0.00)
+POINT | P7 anchor=(0.74, -4.62, 0.00)
+TOWER PASS | BG5 arrow Lv1
+TOWER PASS | BG5 arrow Lv2
+TOWER PASS | BG5 barracks Lv1
+TOWER PASS | BG5 barracks Lv2
+TOWER PASS | BG5 magic Lv1
+TOWER PASS | BG5 magic Lv2
+TOWER PASS | BG5 rock Lv1
+TOWER PASS | BG5 rock Lv2
+LEVEL SUMMARY | BG5 issues=0
+=== Level06 ===
+WAVES | 10 waves; 158 enemies; 2 routes
+POINT | P1 anchor=(-1.75, 1.96, 0.00)
+POINT | P2 anchor=(5.19, 1.96, 0.00)
+POINT | P3 anchor=(4.70, -0.97, 0.00)
+POINT | P4 anchor=(-2.51, -4.57, 0.00)
+POINT | P5 anchor=(-7.38, 2.63, 0.00)
+POINT | P6 anchor=(1.94, 2.22, 0.00)
+POINT | P7 anchor=(0.48, -0.95, 0.00)
+POINT | P8 anchor=(-5.83, -1.95, 0.00)
+POINT | P9 anchor=(2.91, -3.82, 0.00)
+TOWER PASS | BG6 arrow Lv1
+TOWER PASS | BG6 arrow Lv2
+TOWER PASS | BG6 barracks Lv1
+TOWER PASS | BG6 barracks Lv2
+TOWER PASS | BG6 magic Lv1
+TOWER PASS | BG6 magic Lv2
+TOWER PASS | BG6 rock Lv1
+TOWER PASS | BG6 rock Lv2
+LEVEL SUMMARY | BG6 issues=0
+=== Level07 ===
+WAVES | 10 waves; 183 enemies; 2 routes
+POINT | P1 anchor=(-0.73, 0.90, 0.00)
+POINT | P2 anchor=(6.72, 0.90, 0.00)
+POINT | P3 anchor=(6.13, -2.12, 0.00)
+POINT | P4 anchor=(2.20, -2.12, 0.00)
+POINT | P5 anchor=(3.03, 0.90, 0.00)
+POINT | P6 anchor=(-1.88, -1.95, 0.00)
+POINT | P7 anchor=(-3.82, -4.36, 0.00)
+TOWER PASS | BG7 arrow Lv1
+TOWER PASS | BG7 arrow Lv2
+TOWER PASS | BG7 barracks Lv1
+TOWER PASS | BG7 barracks Lv2
+TOWER PASS | BG7 magic Lv1
+TOWER PASS | BG7 magic Lv2
+TOWER PASS | BG7 rock Lv1
+TOWER PASS | BG7 rock Lv2
+LEVEL SUMMARY | BG7 issues=0
+=== Level08 ===
+WAVES | 10 waves; 158 enemies; 2 routes
+POINT | P1 anchor=(-4.75, -1.02, 0.00)
+POINT | P2 anchor=(3.31, -2.30, 0.00)
+POINT | P3 anchor=(-1.80, -2.95, 0.00)
+POINT | P4 anchor=(5.26, 1.74, 0.00)
+POINT | P5 anchor=(-6.72, -2.86, 0.00)
+POINT | P6 anchor=(-4.12, 2.11, 0.00)
+POINT | P7 anchor=(1.59, 3.00, 0.00)
+POINT | P8 anchor=(-3.75, -4.66, 0.00)
+TOWER PASS | BG8 arrow Lv1
+TOWER PASS | BG8 arrow Lv2
+TOWER PASS | BG8 barracks Lv1
+TOWER PASS | BG8 barracks Lv2
+TOWER PASS | BG8 magic Lv1
+TOWER PASS | BG8 magic Lv2
+TOWER PASS | BG8 rock Lv1
+TOWER PASS | BG8 rock Lv2
+LEVEL SUMMARY | BG8 issues=0
+=== Level09 ===
+WAVES | 10 waves; 195 enemies; 2 routes
+POINT | P1 anchor=(2.85, -1.30, 0.00)
+POINT | P2 anchor=(6.28, -1.30, 0.00)
+POINT | P3 anchor=(-6.23, 0.89, 0.00)
+POINT | P4 anchor=(-5.57, -2.01, 0.00)
+POINT | P5 anchor=(2.79, 1.81, 0.00)
+POINT | P6 anchor=(-1.51, 1.33, 0.00)
+POINT | P7 anchor=(4.52, -4.21, 0.00)
+POINT | P8 anchor=(-6.12, -4.90, 0.00)
+TOWER PASS | BG9 arrow Lv1
+TOWER PASS | BG9 arrow Lv2
+TOWER PASS | BG9 barracks Lv1
+TOWER PASS | BG9 barracks Lv2
+TOWER PASS | BG9 magic Lv1
+TOWER PASS | BG9 magic Lv2
+TOWER PASS | BG9 rock Lv1
+TOWER PASS | BG9 rock Lv2
+LEVEL SUMMARY | BG9 issues=0
+TOTAL | issues=0; serialized objects scanned=7425; dependency paths=2737

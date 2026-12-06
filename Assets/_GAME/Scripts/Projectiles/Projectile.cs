@@ -12,8 +12,8 @@ public class Projectile : MonoBehaviour
     public float Lifetime => lifetime;
     public float RemainingLifetime { get; protected set; }
     public virtual int SessionId => context.SessionId;
-    public int HitRequests { get; private set; }
-    public ShotContext Context => context;
+    public int HitRequests { get; protected set; }
+    public virtual ShotContext Context => context;
 
     public virtual bool TryValidate(out string error)
     {

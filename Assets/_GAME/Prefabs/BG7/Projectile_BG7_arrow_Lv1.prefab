@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8776632863202913660}
   - component: {fileID: 7100235710410218621}
-  - component: {fileID: 1418638932992789200}
+  - component: {fileID: 2327302021072426448}
   m_Layer: 0
   m_Name: Projectile_BG7_arrow_Lv1
   m_TagString: Untagged
@@ -92,7 +92,7 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &1418638932992789200
+--- !u!114 &2327302021072426448
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,8 +101,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 1214482662863857224}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 556a28e68a96c6f43a320cd21fedf66b, type: 3}
+  m_Script: {fileID: 11500000, guid: b86b0857f0b28a149a2de5faaa1eac64, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Projectile
+  m_EditorClassIdentifier: Assembly-CSharp::ArrowProjectile
   lifetime: 5
   hitRadius: 0.05
+  arcHeight: 0.65
+  contactRadius: 0.2

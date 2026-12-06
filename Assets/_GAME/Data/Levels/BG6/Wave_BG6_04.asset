@@ -77,12 +77,12 @@ MonoBehaviour:
     interval: 1.8
     delayBeforeGroup: 1.8
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 1.8
     delayBeforeGroup: 1.8
   - enemyId: normal
-    routeId: route_a
+    routeId: route_b
     count: 1
     interval: 1.8
     delayBeforeGroup: 1.8

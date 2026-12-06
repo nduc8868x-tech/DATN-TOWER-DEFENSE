@@ -19,6 +19,10 @@ public class CombatResolver : MonoBehaviour
     private readonly HashSet<RockImpactEffect> rockImpacts = new HashSet<RockImpactEffect>();
     internal void RegisterRockImpact(RockImpactEffect effect) => rockImpacts.Add(effect);
     internal void UnregisterRockImpact(RockImpactEffect effect) => rockImpacts.Remove(effect);
+    private readonly HashSet<CombatHitEffect> hitEffects=new HashSet<CombatHitEffect>();
+    public int HitEffectCount=>hitEffects.Count;
+    public void RegisterHitEffect(CombatHitEffect effect)=>hitEffects.Add(effect);
+    public void UnregisterHitEffect(CombatHitEffect effect)=>hitEffects.Remove(effect);
     public int ProjectileCount => projectiles.Count;
     public void RegisterProjectile(Projectile projectile) => projectiles.Add(projectile);
     public void UnregisterProjectile(Projectile projectile) => projectiles.Remove(projectile);
@@ -27,6 +31,9 @@ public class CombatResolver : MonoBehaviour
         foreach (var projectile in new List<Projectile>(projectiles))
             if (projectile != null && projectile.SessionId == session) projectile.Cancel();
 
+        foreach(var effect in new List<CombatHitEffect>(hitEffects))
+            if(effect!=null && effect.SessionId==session)effect.Cancel();
+
         foreach (var effect in new List<RockImpactEffect>(rockImpacts))
             if (effect != null && effect.SessionId == session) effect.Cancel();
     }
@@ -34,6 +41,7 @@ public class CombatResolver : MonoBehaviour
 
     public void InvalidateSession()
     {
+        CleanupProjectiles(sessionId);
         sessionId = 0;
         hits.Clear(); escapes.Clear(); Registry.ClearSession();
     }
@@ -92,7 +100,7 @@ public class CombatResolver : MonoBehaviour
         {
             HitRequest hit = hits.Dequeue();
 
-            if (CanResolve(hit.Target, hit.Identity))
+            if (CanResolve(hit.Target, hit.Identity) && hit.IsInsideImpactArea)
                 hit.Target.ApplyResolvedHit(hit.RawDamage);
         }
 

@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 4927580615156707888}
   - component: {fileID: 8621693819105277815}
   - component: {fileID: 2271124587237868469}
+  - component: {fileID: 3879538766420576234}
   m_Layer: 0
   m_Name: Enemy_BG5_boss
   m_TagString: Untagged
@@ -223,6 +224,23 @@ MonoBehaviour:
   attackInterval: 1.8
   boss: 1
   attackWindup: 0
+--- !u!114 &3879538766420576234
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 590522014233753957}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 3094384056586504589}
+  hitStyle: 0
+  shadowWidth: 0.99626863
+  shadowDepth: 0.2561834
+  shadowOffset: {x: 0, y: -0.71000004}
 --- !u!1 &1860785319758713522
 GameObject:
   m_ObjectHideFlags: 0

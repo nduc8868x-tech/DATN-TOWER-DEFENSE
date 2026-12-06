@@ -17,6 +17,7 @@ GameObject:
   - component: {fileID: 554325786098486271}
   - component: {fileID: 3848048646485675784}
   - component: {fileID: 2444730465537992726}
+  - component: {fileID: 935620773467703153}
   m_Layer: 0
   m_Name: Enemy_BG3_armored
   m_TagString: Untagged
@@ -222,6 +223,24 @@ MonoBehaviour:
   damage: 18
   attackInterval: 1.5
   boss: 0
+  attackWindup: 0
+--- !u!114 &935620773467703153
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1045477406460412235}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 7559783583887799314}
+  hitStyle: 0
+  shadowWidth: 0.35683122
+  shadowDepth: 0.1
+  shadowOffset: {x: 0, y: -0.21726894}
 --- !u!1 &4879169049629625944
 GameObject:
   m_ObjectHideFlags: 0

@@ -92,6 +92,7 @@ GameObject:
   - component: {fileID: 7735133761907279500}
   - component: {fileID: 7971465584688918377}
   - component: {fileID: 6696087137741620209}
+  - component: {fileID: 2611641742890074261}
   m_Layer: 0
   m_Name: Enemy_BG6_runner
   m_TagString: Untagged
@@ -298,6 +299,23 @@ MonoBehaviour:
   attackInterval: 1.2
   boss: 0
   attackWindup: 0
+--- !u!114 &2611641742890074261
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2713054934854093209}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 6119325448363309207}
+  hitStyle: 0
+  shadowWidth: 0.64766896
+  shadowDepth: 0.16654345
+  shadowOffset: {x: 0, y: -0.35000002}
 --- !u!1 &5964785048946198640
 GameObject:
   m_ObjectHideFlags: 0

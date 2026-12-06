@@ -26,62 +26,62 @@ MonoBehaviour:
     count: 1
     interval: 1.8
     delayBeforeGroup: 1.8
+  - enemyId: normal
+    routeId: route_c
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: normal
+    routeId: route_b
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: normal
+    routeId: route_c
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: runner
+    routeId: route_c
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
   - enemyId: runner
     routeId: route_a
     count: 1
     interval: 1.8
     delayBeforeGroup: 1.8
   - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: runner
+    routeId: route_a
+    count: 1
+    interval: 1.8
+    delayBeforeGroup: 1.8
+  - enemyId: armored
     routeId: route_b
     count: 1
     interval: 1.8
     delayBeforeGroup: 1.8
   - enemyId: armored
-    routeId: route_a
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: armored
-    routeId: route_b
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.8
-    delayBeforeGroup: 1.8
-  - enemyId: normal
     routeId: route_a
     count: 1
     interval: 1.8

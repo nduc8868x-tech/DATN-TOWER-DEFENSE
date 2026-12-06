@@ -1,6 +1,32 @@
 # DATN Tower Defense — ngữ cảnh dự án và hướng dẫn làm level tiếp theo
 
-Cập nhật: 02/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
+Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
+
+## Mốc tích hợp và lưu Git — 06/12/2026
+
+Bản cập nhật theo yêu cầu commit/push của người dùng gồm các chỉnh sửa map và đường đi 5–9, điều chỉnh lịch wave tương ứng, combat cung/đá có điểm rơi và bóng, hiệu ứng trúng đòn, trạng thái/tập kết lính, popup xác nhận Restart, prefab/HUD và các chỉnh sửa bố cục hiện có của người dùng. Giữ nhánh `integration/level01-basic-loop`.
+
+Cảnh báo wave: Arrow không tự di chuyển hoặc xoay khi Play. Chỉnh hướng/vị trí Arrow trong prefab HUD của level; vị trí cả cụm trên bản đồ có thể là override trong scene. Không xoay cha IncomingWaveWarning để chỉnh hướng Arrow. Đã kiểm tra16cụm ở9scene, sửa góc cha/override ởLevel08–09. Level07 hiện cửa dưới→Spline A, cửa trên phải→Spline B; tham chiếu LevelFeedback.routeWarningOffsets quyết định tuyến, tên GameObject *_A/*_B cũ không quyết định tuyến. Bấm một icon gọi toàn bộ wave, nên wave có A+B sẽ sinh ở cả hai đường.
+
+Bằng chứng đã lưu: compile/Play Mode UI, snapshot đạn khi nâng cấp, hit/miss và sát thương một lần, Pause/Restart/cleanup, lính/tập kết; Normal2× đủ50wave/858quái ởmap5–9 đều20mạng/3sao, vàng58/82/178/125/171; kiểm tra thực tế icon trên Level07 sinh ởSplineB, icon dưới gọi wave2 A+B đúng cấu hình. Xem Docs/COMBAT_POLISH_IMPLEMENTATION_20261206.md và Docs/Validation/. Chưa Windows build, chưa fullrun lại1–4 hoặc Easy/Hard cho bản combat này. Các ghi chú “chưa commit/push” phía dưới là nhật ký của từng tác vụ trước mốc lưu Git này.
+
+## Combat, tập kết lính và xác nhận Restart — 06/12/2026
+
+Đã tích hợp vào prefab/HUD của Level01–09. Cung dùng `ArrowProjectile`, đá dùng `Projectile_Rock`, cùng `BallisticFlight` (vận tốc ban đầu + trọng lực, điểm rơi cố định sau khi ngắm đón spline). Đá chỉ damage vùng một lần khi chạm đất; cung trượt điểm tiếp xúc không damage từ xa. `HitRequest` có ràng buộc vị trí cho đạn; CombatResolver kiểm tra lại trước khi trừ HP. ShotContext/RockShotContext giữ snapshot, không lấy lại damage từ tháp đã nâng cấp. Phép vẫn dùng MagicProjectile/tia sét và slow cũ.
+
+`GroundShadow` vẽ bóng mặt đất; `EnemyCombatPresentation` dùng renderer thật đang bật (boss không lấy renderer placeholder), bóng dưới chân và Blood/Dust/Sparks khi HP giảm. `CombatHitEffect`/RockImpactEffect chỉ hiển thị, không damage. Cả đạn/bóng/hiệu ứng dùng thời gian gameplay; Pause dừng, Restart dọn ngay qua resolver. Không sửa kinh tế, quota wave hay hình học. Đối chiếu905transform của111prefab không thay vị trí/scale/anchor. CombatSandbox đã nối lại component đạn cung mới.
+
+Lính có Idle/Walking/Attacking/Dying; hết mục tiêu phải ngừng đánh. Chọn nhà lính → `TẬP KẾT` → click trong vòng tròn; `BarracksCombat.Rally Move Range=3.5` là phạm vi đặt điểm, không thay Engagement Range. Esc/chuột phải/Pause/Restart hủy thao tác. Upgrade giữ rally và đội lính.
+
+Mọi nút Restart/Retry phải gọi `LevelHUD.RequestRestart()`: popup `RestartConfirmationOverlay` đã gán trong GameGuiCoordinator, UiPrefabLibrary và9HUD. Hủy giữ trạng thái trước đó, kể cả Pause/2× hoặc Victory/Defeat dừng; xác nhận mới reset1×. `LevelHUD.Restart()` vẫn là API reset tức thời cho coordinator sau xác nhận và test; không nối nút UI trực tiếp vào API này.
+
+Play Mode kiểm tra popup qua Button/EventSystem, damage/miss/spatial guard, pause/cleanup, lính/tập kết, hủy phát chờ khi bán, snapshot khi nâng cấp. Fullrun Normal2× map5–9 đủ50wave/858quái, cả5màn20mạng/3sao, vàng58/82/178/125/171;0lỗi runtime. Chưa fullrun lại1–4, Easy/Hard hoặc Windows build cho thay đổi này. Đọc `Docs/COMBAT_POLISH_IMPLEMENTATION_20261206.md` và `Docs/Validation/COMBAT_POLISH_*` để xem cách chỉnh Inspector và bằng chứng; không chạy lại builder level để chỉnh combat.
+
+## Đường mới map 5–9 — 06/12/2026
+
+Người dùng đã sửa spline, điểm xây và thêm các lớp nền. Đã điều chỉnh gameplay trực tiếp trên scene/data hiện có; không dựng lại hình học. Map5 có A/B/C, W1 A → W2 A+B → W3 ba tuyến; map6 thêm nhánh tắt B từ W4, giáp B từ W6, nhanh B từ W7; map7 W1 đi B dài, W2 thêm A ngắn; map8 vào từ phải, ra trái dưới; map9 giữ hai cửa vào mới. Có đủ bindings route_c/map5 và route_b/map6. Cảnh báo theo cửa mới, chung A+B+C ở map5 và A+B ở map8; map6 có icon B riêng. RallyAnchor căn lên đường mới; spline, BuildPoint và BuildAnchor giữ nguyên qua đối chiếu hình học.
+
+Giữ 120 vàng và 20 mạng ban đầu, giá tháp, damage/HP/bounty và quota từng loại của 50 wave. Lượt chơi tự nhiên Normal 2× ở cả năm map đều đạt 20 mạng/3 sao, tổng spawn 164/158/183/158/195; vàng cuối 58/82/178/125/171. Đã kiểm tra 50 tổ hợp cảnh báo, 11 tuyến sinh/di chuyển, Pause/Resume/Restart và Lính ở mọi ô; audit không có tham chiếu hỏng. Đọc Docs/LEVEL05_09_ROUTE_REBALANCE_20261206.md và nhật ký Validation cùng ngày. Đội hình tham chiếu nằm trong Level05_09PlaytestStrategies.json. Các mô tả đường/GDD và kết quả 02/12 bên dưới là lịch sử. Chưa nghiệm thu Windows build, đầy đủ Easy/Hard/Normal 1× hoặc chơi tay toàn chiến dịch; chưa commit/push.
 
 ## Tổng quan hiện tại — cập nhật 02/12/2026
 
@@ -284,4 +310,14 @@ BossLv4 hậu kiểm: hồi quy Phép/Lính/pathLevel02–04PASS; Data/Scenes/BG
 ## Lưu Git ngày03/12/2026
 
 Người dùng đã yêu cầu commit và push bản tích hợp Lv5–9 cùng tài liệu, prefab, dữ liệu và kết quả kiểm thử. Các ghi chú chưa commit/push ở trên mô tả thời điểm triển khai trước yêu cầu này. Giữ nguyên nhánh integration/level01-basic-loop.
+
+
+## Arrow cảnh báo wave — 06/12/2026
+WaveEntryWarning.Refresh không tự đặt khoảng cách70 hay xoay Arrow theo spline nữa. Chỉnh RectTransform của Arrow trong Hierarchy/prefab; giữ vị trí/góc đã căn khi Play. Tham chiếu Arrow được giữ để không mất dữ liệu prefab hiện có.
+
+
+Cảnh báo wave hậu kiểm9scene:16cụm cảnh báo. Đã chuẩn hóa góc cha của2cụm trong HUD_Level09 về0, giữ hình/hướng đã căn bằng chuyển transform sang con; sửa override xoay ởsceneLevel08/09 và đồng bộ vị trí/gócArrow theoHUDprefab. Giữ nguyên vị trí root icon và mọi map/spline/BuildPoint. Kết quả: Docs/Validation/WARNING_LAYOUT_REPAIR_20261206.txt. Khi chỉnh hướng hãy chỉnh Arrow, không xoay cả IncomingWaveWarning.
+
+
+Level07 cảnh báo cửa vào hậu kiểm: SplineA bắt đầu cửa dưới, SplineB bắt đầu trên phải. Scene người dùng đặt marker *_A ởtrên phải và *_B ởdưới, nên đã đổi LevelFeedback.routeWarningOffsets: SplineA→marker dưới (*_B), SplineB→marker trên (*_A). Giữ nguyên vịtrí/góc marker, không đổi spline/wave. TênGameObject cũkhông quyếtđịnh tuyến; thamchiếu routeWarningOffsets mới là binding. Bấm icon gọi cảwave; từwave2 cóA+B thì cảhai đường sẽ sinh theo lịch wave.
 

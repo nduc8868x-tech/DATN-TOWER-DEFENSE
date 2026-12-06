@@ -1,0 +1,6 @@
+Spline A -> IncomingWaveWarning_B position=(-189.00, -398.00) visible=False
+Spline B -> IncomingWaveWarning_A position=(706.00, 282.00) visible=True
+CLICK IncomingWaveWarning_A at upper right; state=Running
+ACTUAL UI CLICK RESULT: wave=1 spawned=3 route=Spline B; upper-right -> Spline B PASS=True
+CLICK Wave2 bottom marker=IncomingWaveWarning_B
+PASS Wave2 bottom click: actual spawn routes A+B as configured; both entry warnings map to correct positions. Wave calling remains whole-wave.

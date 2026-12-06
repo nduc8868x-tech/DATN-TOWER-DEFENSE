@@ -167,6 +167,7 @@ GameObject:
   - component: {fileID: 198080691819496970}
   - component: {fileID: 3985966317533018257}
   - component: {fileID: 3760591080624828083}
+  - component: {fileID: 986243896226437660}
   m_Layer: 0
   m_Name: Enemy_TD10
   m_TagString: Untagged
@@ -373,6 +374,23 @@ MonoBehaviour:
   attackInterval: 1.2
   boss: 0
   attackWindup: 0
+--- !u!114 &986243896226437660
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5722365943002457445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1b96fcf720d4494fab2bfe88ded231e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyCombatPresentation
+  body: {fileID: 3157403620351561359}
+  hitStyle: 0
+  shadowWidth: 0.64766896
+  shadowDepth: 0.16654345
+  shadowOffset: {x: 0, y: -0.35000002}
 --- !u!1 &7114731727214921913
 GameObject:
   m_ObjectHideFlags: 0

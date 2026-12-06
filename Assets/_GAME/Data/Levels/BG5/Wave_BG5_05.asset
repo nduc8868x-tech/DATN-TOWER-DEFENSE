@@ -26,6 +26,41 @@ MonoBehaviour:
     count: 1
     interval: 1.7
     delayBeforeGroup: 1.7
+  - enemyId: normal
+    routeId: route_c
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: normal
+    routeId: route_b
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: normal
+    routeId: route_c
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: normal
+    routeId: route_a
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: runner
+    routeId: route_b
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: runner
+    routeId: route_c
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
   - enemyId: runner
     routeId: route_a
     count: 1
@@ -37,6 +72,11 @@ MonoBehaviour:
     interval: 1.7
     delayBeforeGroup: 1.7
   - enemyId: armored
+    routeId: route_c
+    count: 1
+    interval: 1.7
+    delayBeforeGroup: 1.7
+  - enemyId: runner
     routeId: route_a
     count: 1
     interval: 1.7
@@ -46,47 +86,7 @@ MonoBehaviour:
     count: 1
     interval: 1.7
     delayBeforeGroup: 1.7
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: runner
-    routeId: route_a
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
   - enemyId: armored
-    routeId: route_a
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: normal
-    routeId: route_b
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: normal
-    routeId: route_a
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: runner
-    routeId: route_b
-    count: 1
-    interval: 1.7
-    delayBeforeGroup: 1.7
-  - enemyId: normal
     routeId: route_a
     count: 1
     interval: 1.7
