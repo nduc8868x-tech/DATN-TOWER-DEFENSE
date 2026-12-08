@@ -125,7 +125,7 @@ public sealed class TdGuiScreen : MonoBehaviour
         {
             BindVolume("Music",true);BindVolume("Sound",false);Hook("Quality Minus",()=>Quality(-1));Hook("Quality Plus",()=>Quality(1));
         }
-        else if(page==Kind.Difficulty){Hook("Easy",()=>StartLevel(0));Hook("Normal",()=>StartLevel(1));Hook("Hard",()=>StartLevel(2));}
+        else if(page==Kind.Difficulty){Hook("Easy",()=>ConfirmDifficulty(0));Hook("Normal",()=>ConfirmDifficulty(1));Hook("Hard",()=>ConfirmDifficulty(2));}
         else if(page==Kind.Pause)
         {
             Hook("Resume",Close);Hook("Settings",()=>{gameObject.SetActive(false);OpenOverlay(Kind.Settings,theme,transform.parent,()=>{if(this!=null)gameObject.SetActive(true);});});
@@ -149,6 +149,14 @@ public sealed class TdGuiScreen : MonoBehaviour
         }
     }
     private void Quality(int delta){int value=Mathf.Clamp(QualitySettings.GetQualityLevel()+delta,0,QualitySettings.names.Length-1);QualitySettings.SetQualityLevel(value);PlayerProgress.Data.quality=value;PlayerProgress.Store();Find("Quality").GetComponent<Text>().text=QualitySettings.names[value];}
-    private void StartLevel(int difficulty){if(busy)return;PlayerProgress.Data.difficulty=difficulty;PlayerProgress.Store();busy=GuiNavigation.Go(GuiNavigation.PendingLevel,theme);}
+    private void ConfirmDifficulty(int difficulty)
+    {
+        string destination = GuiNavigation.PendingLevel;
+        if (busy || !GuiNavigation.Go(destination, theme, useCampaignGate: destination == CampaignMapProgress.SceneName)) return;
+
+        busy = true;
+        PlayerProgress.Data.difficulty = difficulty;
+        PlayerProgress.Store();
+    }
     private void Close(){if(overlay){var action=closed;closed=null;gameObject.SetActive(false);action?.Invoke();}else GuiNavigation.Go(GuiNavigation.ReturnScene==gameObject.scene.name?"MainMenu":GuiNavigation.ReturnScene,theme);}
 }

@@ -53,6 +53,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_GAME/Scenes/Level09.unity
     guid: 57f99bd29d96090498220ff57da9e927
+  - enabled: 1
+    path: Assets/_GAME/Scenes/CampaignMap.unity
+    guid: afa042306e1c44244b358dd1cf6ec87e
+  - enabled: 1
+    path: Assets/_GAME/Scenes/CampaignStageDetails.unity
+    guid: 1bb63e49989ecee499621e38ac3b0b61
+  - enabled: 1
+    path: Assets/_GAME/Scenes/AboutUs.unity
+    guid: ffb20b5759bd37e41886561ae02f2bfc
+  - enabled: 1
+    path: Assets/_GAME/Scenes/News.unity
+    guid: 08bc1a529adf52c4a8020d990d2b9ff3
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

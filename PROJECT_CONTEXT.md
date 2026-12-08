@@ -2,6 +2,18 @@
 
 Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
+## Scene Bản đồ chiến dịch — 08/12/2026
+
+Mở `Assets/_GAME/Scenes/CampaignMap.unity` trong Unity để chỉnh bản đồ. Scene có nền địa hình dùng vân đất từ các level gameplay, các cụm cảnh quan ghép từ asset của game và 9 cột cờ có biểu tượng tháp nối theo thứ tự Level01–09. Chỉnh vị trí từng cờ trong nhóm Level Markers. Đã thay hai mảng vách đá cắt mép ở tiền đồn bằng đá rời, căn các cụm cây và dung nham dọc bờ và kiểm tra ảnh render trong Unity. CampaignMap dùng PlayerProgress để hiện sao từng màn và tổng tối đa 27 sao. Nút Menu chính gọi GuiNavigation để mở MainMenu. Scene có trong danh sách build. Đã kiểm tra Play Mode với hồ sơ trống, các mốc 1–3 sao và bấm nút về MainMenu. Cờ xám theo điều kiện mở màn trong PlayerProgress. Bấm cờ đã mở tải scene CampaignStageDetails. Ba cuộn giấy Nhiệm vụ, Chiến thuật và Thành tích đổi nội dung trên hồ sơ, dùng ảnh khu vực và tiến độ của màn đang chọn. Nút Bản đồ quay về CampaignMap, nút Vào trận giữ độ khó đã chọn. Sau trận, Pause hoặc bảng kết quả có thể quay về CampaignMap. Đã kiểm tra Play Mode mở scene từ cờ Level02, chuyển qua cả ba tab, kiểm tra chữ của chín màn, quay lại bản đồ và vào Level02. Nút Play của MainMenu mở Difficulty trước. Chọn độ khó lưu vào PlayerProgress, đóng cổng gỗ, tải CampaignMap sau cổng và mở cổng khi bản đồ sẵn sàng. Hiệu ứng cổng dùng ở bước Difficulty → CampaignMap và khi bấm Vào trận trong CampaignStageDetails, mở cổng khi scene đích đã tải. Đã kiểm tra Play Mode cổng che kín khi kích hoạt bản đồ và luồng quay lại dùng loading thường. Cờ đã mở dẫn sang hồ sơ màn rồi vào trận với độ khó đã chọn. Đã kiểm tra chọn Khó từ MainMenu, nút quay lại trong Difficulty, và luồng Levels chọn Dễ vào level trực tiếp.
+
+## Animation mở MainMenu — 08/12/2026
+
+MainMenuScreen dùng MainMenuEntrance cho intro. Logo lớn hơn khoảng 18%, rơi tăng tốc, co giãn tại điểm chạm và nảy hai nhịp thấp dần. Play và hai hàng biểu tượng bắt đầu trượt sau khi logo đứng yên. Khi Play vào vị trí, biển Registration cùng hai dây thả xuống từ sau mép dưới nút Play. Các chuyển động của nhóm nút chạy 2×. Đã kiểm tra Play Mode thứ tự logo, nút Play và biển treo, cùng luồng mở Levels và Registration.
+
+## About Us và News — 09/12/2026
+
+MainMenu có hai icon News và About Us ở góc trên trái, mở News.unity và AboutUs.unity theo thứ tự từ trái sang phải. Điều khiển nhạc và hiệu ứng âm thanh nằm trong Settings. Mỗi scene có ScrollRect dọc, thanh cuộn và nút Menu chính. About Us trình bày giới thiệu đồ án, lối chơi và chiến dịch trên nền giấy, sau đó ghi tên và MSV ba thành viên. News có bản tin cập nhật chiến dịch, thử thách chơi đủ 20 mạng và bài giới thiệu game. Nút Chơi ngay trong News mở Difficulty, hủy quay về News. Nội dung chỉnh trực tiếp trong Content của mỗi bảng. Đã kiểm tra Play Mode mở hai scene từ menu, cuộn bằng con lăn, kéo, dùng thanh cuộn và quay về.
+
 ## Mốc tích hợp và lưu Git — 06/12/2026
 
 Bản cập nhật theo yêu cầu commit/push của người dùng gồm các chỉnh sửa map và đường đi 5–9, điều chỉnh lịch wave tương ứng, combat cung/đá có điểm rơi và bóng, hiệu ứng trúng đòn, trạng thái/tập kết lính, popup xác nhận Restart, prefab/HUD và các chỉnh sửa bố cục hiện có của người dùng. Giữ nhánh `integration/level01-basic-loop`.

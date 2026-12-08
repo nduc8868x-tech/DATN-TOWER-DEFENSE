@@ -86,7 +86,8 @@ public sealed class GameGuiCoordinator : MonoBehaviour
         TdGuiScreen.OpenOverlay(TdGuiScreen.Kind.Settings,theme,transform,()=>{if(this!=null&&pauseOverlay!=null&&session!=null&&session.State==GameState.Paused)pauseOverlay.Show();});
     }
     private void RestartFromPause(){RequestRestart();}
-    private void ReturnToLevels(){GuiNavigation.Go("Levels",theme);}
+    private bool CameFromCampaignMap => GuiNavigation.ReturnScene == CampaignMapProgress.SceneName;
+    private void ReturnToLevels() => GuiNavigation.Go(CameFromCampaignMap ? CampaignMapProgress.SceneName : "Levels", theme);
     private void Utility(TdGuiScreen.Kind kind)
     {
         if(session==null||!session.BuildAllowed)return;suppressPause=true;bool resume=session.Pause();suppressPause=false;
@@ -111,8 +112,18 @@ public sealed class GameGuiCoordinator : MonoBehaviour
         bool canContinue=!won||Application.CanStreamedLevelBeLoaded(next);
         string ending=string.IsNullOrEmpty(victoryEnding)?"BEST: "+PlayerProgress.Stars(gameObject.scene.name)+" STARS":victoryEnding;
         view.Show(session.Lives,stars,ending,canContinue,
-            ()=>GuiNavigation.Go("Levels",theme),
-            ()=>{if(won){GuiNavigation.PendingLevel=next;GuiNavigation.ReturnScene="Levels";GuiNavigation.Go("Difficulty",theme);}else if(hud!=null)hud.RequestRestart();});
+            ReturnToLevels,
+            () =>
+            {
+                if (!won) hud?.RequestRestart();
+                else if (CameFromCampaignMap) GuiNavigation.Go(next, theme);
+                else
+                {
+                    GuiNavigation.PendingLevel = next;
+                    GuiNavigation.ReturnScene = "Levels";
+                    GuiNavigation.Go("Difficulty", theme);
+                }
+            });
     }
     private void ClearResult(){if(victoryOverlay!=null)victoryOverlay.Hide();if(defeatOverlay!=null)defeatOverlay.Hide();}
     private void ClearOverlays(){foreach(var gui in GetComponentsInChildren<TdGuiScreen>(true))if(gui.overlay){gui.closed=null;gui.gameObject.SetActive(false);}if(pauseOverlay!=null)pauseOverlay.Hide();}

@@ -11,23 +11,60 @@ public sealed class GuiNavigation : MonoBehaviour
     public static bool Loading=>instance!=null;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics(){instance=null;PendingLevel="Level01";ReturnScene="MainMenu";}
-    public static bool Go(string scene,TdGuiTheme theme=null)
+    public static bool Go(string scene,TdGuiTheme theme=null, bool useCampaignGate=false)
     {
-        if(theme==null)theme=Resources.Load<TdGuiTheme>("TdGuiTheme");
         if(Loading||string.IsNullOrWhiteSpace(scene)||!Application.CanStreamedLevelBeLoaded(scene))return false;
-        var go=new GameObject("Scene Loading");DontDestroyOnLoad(go);instance=go.AddComponent<GuiNavigation>();instance.StartCoroutine(instance.Load(scene,theme));return true;
+        var go=new GameObject("Scene Loading");DontDestroyOnLoad(go);instance=go.AddComponent<GuiNavigation>();instance.StartCoroutine(instance.Load(scene,useCampaignGate));return true;
     }
-    private IEnumerator Load(string scene,TdGuiTheme theme)
+    private IEnumerator Load(string scene, bool useCampaignGate)
     {
-        var library=UiPrefabLibrary.Load();
-        if(library==null||library.loadingOverlay==null){Debug.LogError("Assign Loading Overlay in UiPrefabLibrary.");instance=null;Destroy(gameObject);yield break;}
-        var root=Instantiate(library.loadingOverlay,transform,false);root.gameObject.SetActive(true);var fill=root.progress;fill.fillAmount=0;
+        var library = UiPrefabLibrary.Load();
+        var gatePrefab = useCampaignGate && library != null ? library.campaignGate : null;
+        CampaignGateView gate = null;
+        Image fill = null;
+        if (gatePrefab != null)
+        {
+            gate = Instantiate(gatePrefab, transform, false);
+            yield return gate.Close();
+        }
+        else
+        {
+            if (library == null || library.loadingOverlay == null)
+            {
+                Debug.LogError("Assign Loading Overlay in UiPrefabLibrary.");
+                instance = null;
+                Destroy(gameObject);
+                yield break;
+            }
+            var overlay = Instantiate(library.loadingOverlay, transform, false);
+            overlay.gameObject.SetActive(true);
+            fill = overlay.progress;
+            fill.fillAmount = 0f;
+            yield return null;
+        }
+
+        float earliestReveal = Time.unscaledTime + (gate != null ? .23f : 0f);
+        var operation = SceneManager.LoadSceneAsync(scene);
+        operation.allowSceneActivation = false;
+        while (operation.progress < .9f)
+        {
+            if (fill != null) fill.fillAmount = Mathf.Clamp01(operation.progress / .9f);
+            yield return null;
+        }
+        if (fill != null) fill.fillAmount = 1f;
         yield return null;
-        var operation=SceneManager.LoadSceneAsync(scene);operation.allowSceneActivation=false;
-        while(operation.progress<.9f){fill.fillAmount=Mathf.Clamp01(operation.progress/.9f);yield return null;}
-        fill.fillAmount=1;yield return null;operation.allowSceneActivation=true;
-        while(!operation.isDone)yield return null;
-        instance=null;Destroy(gameObject);
+        operation.allowSceneActivation = true;
+        while (!operation.isDone) yield return null;
+
+        if (gate != null)
+        {
+            yield return null;
+            while (Time.unscaledTime < earliestReveal) yield return null;
+            yield return gate.Open();
+        }
+
+        instance = null;
+        Destroy(gameObject);
     }
     private void OnDestroy(){if(instance==this)instance=null;}
 }
