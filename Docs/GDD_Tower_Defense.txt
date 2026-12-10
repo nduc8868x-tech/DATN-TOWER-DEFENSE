@@ -1,0 +1,235 @@
+GDD - TOWER DEFENSE
+Tài liệu thiết kế trò chơi (Game Design Document)
+Bản làm việc dựa trên mã nguồn, scene và tài liệu dự án hiện có
+
+CHƯƠNG 2: XÂY DỰNG GAME DESIGN DOCUMENT
+
+2.1. Xác định yêu cầu bài toán
+
+2.1.1. Yêu cầu bài toán
+Xây dựng trò chơi thủ thành 2D bằng Unity. Người chơi bảo vệ căn cứ khỏi các đợt quái xâm lược bằng cách xây, nâng cấp và điều khiển các tháp phòng thủ. Mỗi màn có bản đồ, đường di chuyển của quái, các vị trí được phép xây tháp và điều kiện thắng hoặc thua riêng. Màn chơi được chia thành nhiều đợt tấn công; mỗi đợt quy định loại quái, số lượng, cửa vào hoặc tuyến di chuyển, thứ tự xuất hiện và khoảng cách thời gian giữa các quái.
+
+2.1.2. Đối tượng và phạm vi nghiên cứu
+Đối tượng là người chơi phổ thông yêu thích chiến thuật thời gian thực ở nhịp độ vừa phải. Phạm vi hiện thực gồm menu và hồ sơ cục bộ, chọn màn, xây dựng và nâng cấp tháp, sử dụng kỹ năng, chống các đợt quái thường và boss, HUD, tạm dừng, điều chỉnh tốc độ, thắng thua và chơi lại. Trong mỗi đợt tấn công, trò chơi lần lượt hoặc đồng thời đưa các nhóm quái vào từ một hay nhiều cửa; từng nhóm có loại quái, số lượng, tuyến đường và thời gian xuất hiện được xác định cho màn đó. Trò chơi được triển khai bằng Unity 2D; tài khoản trực tuyến, lưu đám mây và chơi nhiều người không thuộc phạm vi đã xác nhận.
+
+2.1.3. Mục tiêu và nhiệm vụ nghiên cứu
+Mục tiêu là tạo vòng lặp chơi hoàn chỉnh, dễ hiểu nhưng có lựa chọn chiến thuật. Nhiệm vụ gồm thiết kế bản đồ và các tuyến quái; xác định lịch từng đợt tấn công (loại và số lượng quái, cửa xuất hiện, thứ tự và khoảng cách giữa các lần xuất hiện); thiết kế quái, tháp và kỹ năng; xử lý chọn mục tiêu, đường đạn, sát thương và hiệu ứng; cung cấp phản hồi giao diện; kiểm thử cân bằng và tính ổn định ở các màn.
+
+2.1.4. Tính cấp thiết của sản phẩm
+Đồ án kết hợp thiết kế game, lập trình hướng đối tượng, Unity, quản lý tài nguyên 2D, AI di chuyển theo đường, mô phỏng chiến đấu và thiết kế giao diện. Sản phẩm cho phép đánh giá một hệ thống tương tác hoàn chỉnh thay vì chỉ một thuật toán đơn lẻ.
+
+2.2. Tài liệu thiết kế game – Game Design Document
+
+2.2.1. Tổng quan về game “Unknow”
+Tên hiển thị trong tài liệu dự án hiện chưa được xác nhận thống nhất; “Unknown” được dùng làm tên tạm. Thể loại tower defense 2D fantasy. Người chơi dùng vàng để bố trí tháp tại các điểm hợp lệ, chống các wave quái tiến đến cửa/căn cứ. Vòng chơi gồm chuẩn bị, gọi wave, chiến đấu, nhận thưởng và tiếp tục đến khi thắng hoặc mất hết sinh lực căn cứ.
+
+2.2.2. Mục tiêu của trò chơi
+Ngăn quái đi hết tuyến và làm giảm sinh lực căn cứ về 0. Người chơi cần chọn loại tháp, vị trí, cấp nâng cấp và thời điểm dùng kỹ năng. Màn được hoàn thành khi vượt qua các wave/boss được cấu hình; thất bại khi căn cứ hết máu.
+
+2.2.3. Tổng quan về cốt truyện
+Chiến dịch gồm 9 màn, xoay quanh việc truy tìm và phong tỏa một mạch năng lượng cổ đang thức tỉnh. Ở Lv1, Vệ Binh Bình Minh bảo vệ Tàn Tích Cổ Ngữ, hạ Hộ Vệ Phong Ấn và thu mảnh bia vỡ. Lv2 đưa đội tới Rừng Nấm Pha Lê để bảo vệ đường rút, đánh bại Boss Pha Lê và lấy lõi pha lê. Sang Lv3, đội giữ đường cho đoàn trinh sát qua Hẻm Núi Tử Ảnh, hạ Cự Nhân Đá và thu bản chép bia chỉ vị trí ổ khóa. Lv4 quay lại Tàn Tích bằng lối dưới, kết hợp mảnh bia, lõi pha lê và bản chép để đóng mạch ngầm. Sau khi phong ấn khép lại, hành trình tiếp tục ở vùng biên: Lv5 giữ đường làng và hộ tống người đưa tin qua cầu, thu được bản đồ chỉ tới giếng cổ; Lv6 bảo vệ đoàn trinh sát đưa ống đồng khắc ký hiệu ra khỏi Sa Mạc Xương Trắng; Lv7 vượt Đèo Tuyết theo dấu ký hiệu; Lv8 đưa hộp tinh thể qua Đầm Lầy Độc; Lv9 tiến vào Lòng Núi Lửa, đóng bộ dẫn đang nung các tinh thể và đánh bại hộ vệ của lò. Như vậy Lv1–Lv4 giải quyết sự cố phong ấn, còn Lv5–Lv9 lần theo các vật chứng và nguồn tinh thể liên quan để ngăn mạch năng lượng tiếp tục bị khai thác. Diễn biến Lv2 được phục dựng từ scene và tài liệu BG2 do GDD gốc bị mất; chi tiết nối truyện của màn này cần được người thiết kế xác nhận.
+
+2.2.4. Điều khiển trò chơi
+Điều khiển chính bằng chuột trong giao diện: nhấn điểm xây để mở lựa chọn tháp, chọn phương án xây/nâng cấp; nhấn nút wave để gọi đợt quái theo cấu hình màn. Các nút HUD dùng để tạm dừng, tiếp tục, đổi tốc độ, mở hướng dẫn/cài đặt và khởi động lại. Cơ chế chọn tower và xác nhận xây được thể hiện qua BuildMenuSelectionView, BuildPurchaseButtonView và BuildConfirmationTick. Phím tắt cần đối chiếu cấu hình Input thực tế của từng scene trước khi công bố.
+
+2.2.5. Yêu cầu công nghệ
+Engine Unity 6 (6000.3.11f1), game 2D dùng C#. Các gói và cấu hình được quản lý trong Packages. Dự án dùng sprite/prefab/scene, Animator, UI Canvas, Input System và các thành phần Unity 2D. Phiên bản build đích và cấu hình phát hành cần xác nhận trong Player Settings; hiện tài liệu dự án chưa chứng minh bản build cuối cho Windows.
+
+2.2.6. Biểu đồ luồng trò chơi
+Khởi động → Main Menu → chọn màn/hồ sơ → tải scene màn chơi → đặt/nâng cấp tháp → gọi wave → quái di chuyển và tháp tấn công → wave kế tiếp → thắng khi hoàn tất mục tiêu hoặc thua khi căn cứ hết máu → chọn chơi lại/quay về menu. Có thể tạm dừng, thay đổi tốc độ hoặc mở giao diện trợ giúp trong lúc chơi.
+
+2.2.7. Màn hình bắt đầu
+Main Menu dùng bộ giao diện fantasy: nền rừng, logo, nút Play, Registration, âm thanh, nhạc, cài đặt và liên kết mạng xã hội. Logo và nút Play xuất hiện trước; các nút phụ trượt vào với chuyển động nảy; bảng Registration được kéo bằng dây. Nút Play là điểm vào luồng chọn/chơi màn theo cấu hình scene hiện hành.
+
+2.2.8. HUD system
+HUD trong màn chơi hiển thị sinh lực căn cứ, vàng, wave/tiến độ, nút gọi wave, trợ giúp, cài đặt, pause, tốc độ và restart. Khi chọn điểm xây, HUD hiện lựa chọn công trình và chi phí. Thanh máu quái và phản hồi wave giúp người chơi đọc tình trạng chiến đấu. UI có thể khác đôi chút theo màn; scene/prefab là nguồn xác thực cuối cùng.
+
+2.2.9. Loading screen
+Chưa thấy một loading screen riêng được xác nhận trong tài liệu và mã nguồn đã khảo sát. Chuyển scene hiện có thể dùng quy trình tải scene trực tiếp. Nếu thời gian tải dài, cần bổ sung màn tải, trạng thái tiến trình và mẹo chơi.
+
+2.2.10. Game camera(s)
+Gameplay sử dụng camera 2D trực quan hóa bản đồ và HUD. Bố cục các màn đã được căn theo kích thước scene; không tự ý thay đổi camera, vùng nhìn, spline, BuildPoint hoặc vị trí prefab đã được người thiết kế xác nhận. Cần xác nhận camera có cho phép kéo/zoom ở bản phát hành; hiện chưa ghi nhận đây là tính năng người chơi.
+
+2.2.11. Player characters
+Không có nhân vật avatar do người chơi trực tiếp điều khiển trên bản đồ. “Người chơi” là vai trò chỉ huy phòng thủ, thao tác qua UI. Các đơn vị lính do tháp Barracks tạo ra là đơn vị đồng minh tự chiến đấu, không phải nhân vật điều khiển trực tiếp.
+
+2.2.12. Player skills
+Người chơi có kỹ năng chủ động theo cấu hình màn/UI, gồm kỹ năng phép (MagicProjectile/hiệu ứng phép) và kỹ năng gọi/tập kết lực lượng ở các cấu hình liên quan. Kỹ năng có mục tiêu, thời gian hồi hoặc giới hạn riêng theo dữ liệu. Cần tra prefab/scene cụ thể để chốt chi phí, sát thương và cooldown; không suy diễn con số nếu chưa có dữ liệu.
+
+2.2.13. Công cụ hòm đồ của người chơi
+Không thấy hòm đồ truyền thống trong vòng chơi. Thay vào đó là menu xây tháp, lựa chọn/nâng cấp công trình và các nút kỹ năng. Các lựa chọn này là công cụ chiến thuật, tiêu tốn vàng hoặc chịu điều kiện của màn.
+
+2.2.14. Vật phẩm
+Đối tượng gameplay bao gồm tháp và cấp nâng cấp, đạn mũi tên/đá/phép, quái, điểm xây, tuyến đường, wave và tài nguyên vàng/máu. Vật phẩm có thể nhặt trên bản đồ chưa được xác nhận là hệ thống chung; không nên ghi chúng như tính năng đã hoàn thiện.
+
+2.2.15. Phần thưởng và hệ thống tiền tệ
+Vàng được dùng để xây/nâng cấp tháp. Hạ quái có thể trao bounty theo cấu hình. Kết quả màn có thể đánh giá bằng số sao và phần thưởng. Giá xây, giá nâng cấp, bounty, thưởng hoàn thành và điều kiện sao nằm trong dữ liệu/prefab/màn; cần cân bằng theo từng level, tránh áp dụng một bảng giá không đúng cho toàn bộ game.
+
+2.2.16. Tổng quan tiến trình trò chơi
+Người chơi đi qua các màn chiến dịch; độ khó tăng qua số lượng, nhóm, tốc độ và đặc tính quái, tuyến đường, giới hạn kinh tế và boss. Hoàn thành màn mở bước tiếp theo theo cơ chế chọn màn hiện có. Hồ sơ người chơi được lưu cục bộ theo hệ thống profile; chưa xác nhận backend tài khoản trực tuyến.
+
+2.2.17. Phân loại lối chơi
+Thủ thành chiến thuật thời gian thực; quản lý tài nguyên; bố trí và nâng cấp công trình; điều phối thời điểm bắt đầu wave; phối hợp sát thương đơn mục tiêu, diện rộng, làm chậm và đơn vị cận chiến.
+
+2.2.18. Tổng quan về thế giới trò chơi
+Thế giới fantasy gồm nhiều vùng địa hình: đồng/rừng, vùng băng hoặc pha lê, hẻm núi tối và tàn tích phủ rêu. Mỗi bản đồ có đường đi sáng rõ, vật cản trang trí, vị trí có thể xây và cửa quái. Mỹ thuật sử dụng bộ sprite 2D phong cách hoạt hình. Các chi tiết truyện cụ thể tham chiếu các tài liệu GDD Lv3/Lv4 hiện có.
+
+2.2.19. Cơ chế trò chơi
+Quái đi theo spline/tuyến đã định và hướng đến cửa/căn cứ. Tháp tìm mục tiêu trong tầm, chọn mục tiêu theo logic riêng, tạo đạn hoặc hiệu ứng, gây sát thương/hiệu ứng trạng thái. Mũi tên và đá dùng quỹ đạo đạn có trọng lực, điểm rơi được tính; phép có logic projectile riêng. Đá có thể gây sát thương vùng theo cấu hình. Quái có HP, trạng thái chết, thanh máu và hiệu ứng trực quan; chết trao thưởng theo quy tắc. Xây/nâng cấp kiểm tra điểm hợp lệ, vàng và xác nhận thao tác. Pause, restart và tốc độ ảnh hưởng mô phỏng theo điều khiển HUD.
+
+2.2.20. Các màn chơi
+Dự án có Level01 trở đi, trong đó bốn màn đầu là nền tảng cốt truyện, và tài liệu/validation gần đây đề cập Level05–Level09. Lv1–4 gồm các map nền khác nhau (đồng/rừng, băng/pha lê, hẻm núi, tàn tích cổ). Lv5–9 có cấu hình wave và tuyến đường riêng; validation nội bộ ghi nhận các lượt Normal 2x qua 50 wave cho từng map 5–9, nhưng đây không thay thế kiểm thử mọi độ khó/đội hình. Dữ liệu từng màn nằm trong scene, prefab và cấu hình wave.
+
+2.2.21. Quy tắc chung về kẻ địch
+Quái xuất hiện theo wave, có thể sinh theo nhóm và từ nhiều tuyến. Mỗi quái có tốc độ, HP, phần thưởng và hành vi riêng. Quái tuân theo tuyến đã gán, có thể bị tấn công, làm chậm hoặc tác động bởi kỹ năng. Nếu lọt đến cửa, trừ sinh lực căn cứ theo cấu hình. Boss có cơ chế chiến đấu riêng. HUD/hiệu ứng báo trạng thái để người chơi phản ứng.
+
+2.2.22. Kẻ địch trong từng màn chơi cụ thể
+Loại và số lượng chính xác phải lấy từ cấu hình của level, không nên gán một roster cố định cho cả chiến dịch. Lv2 có boss pha lê; Lv3 có boss Golem; Lv4 có Seal Guardian. Mỗi boss có animation và logic combat riêng; tài liệu BOSS_LEVEL02/03/04_IMPLEMENTATION mô tả hành vi chi tiết. Lv1 và các màn khác sử dụng nhóm quái theo prefab/wave của scene.
+
+2.2.23. Cơ chế sinh kẻ địch
+WaveManager chịu trách nhiệm tiến trình wave, lịch sinh, nhóm quái và nhiều tuyến nếu được cấu hình. Một wave có thể có nhiều nhóm 3, 5 hoặc số lượng khác, không bắt buộc từng con xuất hiện cách xa nhau. Màn nhiều tuyến có thể sinh đồng thời ở tuyến A/B theo dữ liệu wave. Thứ tự, khoảng cách, tốc độ và quota cần lấy từ cấu hình level. UI nút gọi wave kích hoạt toàn bộ thành phần của wave đó.
+
+2.2.24. Trùm
+Boss được thiết kế riêng cho từng vùng: Crystal boss Lv2, Golem Lv3, Seal Guardian Lv4. Boss có trạng thái đi/đánh/bị thương/chết và kỹ năng đặc trưng; một số có phản kích hoặc cơ chế đặc biệt theo HP, thời gian tụ lực, bán kính và giới hạn mục tiêu. Chi tiết chỉ áp dụng đúng prefab/boss tương ứng theo Docs/BOSS_LEVEL02_IMPLEMENTATION.md, BOSS_LEVEL03_IMPLEMENTATION.md và BOSS_LEVEL04_IMPLEMENTATION.md.
+
+2.2.25. Nhân vật không phải người chơi – NPC
+Không có NPC hội thoại thường trực được xác nhận trong gameplay cốt lõi. Lính do Barracks sinh ra là đồng minh chiến đấu. Các lời dẫn/hội thoại trong chiến dịch, nếu có, được trình bày qua sự kiện hoặc UI; nội dung canon cần đồng bộ với GDD cốt truyện.
+
+2.2.26. Vật phẩm có thể thu thập
+Chưa xác nhận hệ thống thu thập vật phẩm trên bản đồ trong vòng chơi chính. Vàng nhận từ hạ địch/hoàn thành mục tiêu được cộng vào tài nguyên. Các vật thể trang trí trên bản đồ không mặc định là vật phẩm tương tác.
+
+2.2.27. Các đoạn cắt cảnh
+Chưa thấy pipeline cinematic/cắt cảnh riêng được xác nhận. Diễn biến cốt truyện hiện có thể kể qua màn hình đầu/cuối màn, lời dẫn hoặc tài liệu. Cần đánh dấu đây là nội dung dự kiến cho đến khi scene chứa cutscene thực tế.
+
+2.2.28. Âm nhạc và hiệu ứng âm thanh
+Giao diện menu có nút bật/tắt âm thanh và nhạc; lớp GuiAudio hỗ trợ âm thanh UI. Các hiệu ứng gameplay cần phản hồi bắn, trúng đòn, phép, xây/nâng cấp, wave, thắng/thua. Danh mục nhạc nền/SFX và ánh xạ đầy đủ từng sự kiện cần rà soát Audio assets và scene trước khi nghiệm thu.
+
+2.3. Tiểu kết chương 2
+GDD mô tả game thủ thành 2D với chiến dịch nhiều màn, hệ thống tháp, quái, wave, boss, tài nguyên và HUD. Tài liệu phân biệt tính năng đã quan sát trong mã/scene với nội dung chưa xác nhận. Các con số cân bằng, điều kiện mở màn, điều khiển phím, loading và cutscene cần được chốt bằng dữ liệu runtime và yêu cầu nghiệm thu.
+
+PHỤ LỤC: NGUỒN ĐỐI CHIẾU TRONG DỰ ÁN
+- PROJECT_CONTEXT.md
+- Docs/BOSS_LEVEL02_IMPLEMENTATION.md, Docs/BOSS_LEVEL03_IMPLEMENTATION.md, Docs/BOSS_LEVEL04_IMPLEMENTATION.md
+- Docs/COMBAT_POLISH_IMPLEMENTATION_20261206.md
+- Docs/MONSTER_PACKS.md, Docs/ARROW_BUILD_FIX.md
+- Docs/GDD_Level_03_Hem_Nui_Tu_Anh.docx, Docs/GDD_Level_04_Tan_Tich_Co_Ngu.docx, Docs/GDD_Level_03_04_Cot_Truyen_Chien_Dich.docx
+- Assets/_GAME/Scripts/Waves, Enemies, Projectiles, Towers, UI; scenes và prefabs tương ứng.
+
+Ghi chú: Đây là bản GDD tổng quan làm việc được tổng hợp từ repository. Các thông số gameplay phải đối chiếu phiên bản scene/prefab hiện hành trước khi dùng trong báo cáo nghiệm thu.
+
+
+
+2.2.29. Phạm vi sản phẩm và phần việc của nhóm
+Sản phẩm là game tower defense 2D chạy trên Unity. Người chơi tổ chức phòng thủ bằng cách chọn công trình, đặt tại vị trí hợp lệ, nâng cấp theo lượng vàng và điều phối kỹ năng trong các đợt quái. Nội dung GDD tập trung vào trải nghiệm và quy tắc sản phẩm: mục tiêu chơi, vòng lặp, vai trò màn chơi, tuyến, wave, tháp, địch, boss, giao diện dự kiến và phản hồi cần có.
+
+Nhóm kế thừa nền tảng kỹ thuật Unity và sử dụng bộ hình ảnh có sẵn làm nguồn mỹ thuật. Đóng góp của nhóm cần được thể hiện ở thiết kế cấu hình chiến dịch, cách chia tuyến và wave, luật tương tác, logic chiến đấu, các biến thể boss, cân bằng và kiểm thử. Danh sách đóng góp cuối cùng phải căn cứ phần việc thực tế của từng thành viên. GDD không khẳng định nhóm tự vẽ các sprite được mua hoặc tải từ gói tài nguyên.
+
+Các phạm vi không thuộc phiên bản GDD hiện tại: điều khiển nhân vật tự do, multiplayer, dịch vụ tài khoản trực tuyến, lưu đám mây, hệ thống vật phẩm loot phức tạp và cinematic dài. Chỉ đưa các tính năng này vào khi nhóm thống nhất làm và có kế hoạch hoàn thiện.
+
+2.2.30. Định hướng mỹ thuật và tài nguyên
+Phong cách hình ảnh hướng tới fantasy hoạt hình 2D, màu sắc rõ, silhouette dễ nhận biết và độ tương phản đủ để phân biệt đường quái với vùng đặt tháp. Các map dùng môi trường khác nhau để tạo không khí chiến dịch. Trong GDD, minh họa map ở mức sơ đồ: nền khối đơn giản, đường di chuyển, cửa vào/ra, điểm xây và vị trí boss. Không dùng ảnh sprite thành phẩm thay cho sơ đồ ý tưởng.
+
+Khi đưa sản phẩm vào báo cáo hoặc demo, nhóm cần ghi đúng tên gói tài nguyên, nơi phát hành, phiên bản/license và lưu chứng từ mua hoặc trang điều khoản. Tài nguyên được phân loại thành: dùng nguyên bản; chỉnh sửa từ asset có sẵn; tự tạo. Quyền sử dụng phải được xác minh từ license cụ thể của gói đang dùng; tài liệu này không tự suy diễn giấy phép thương mại nếu chưa có chứng cứ.
+
+2.2.31. Điểm nhấn gameplay dự kiến
+Trải nghiệm cần tạo quyết định chiến thuật chứ không chỉ dựa vào đồ họa. Các điểm nhấn thiết kế của phiên bản hiện tại gồm: wave có thể chia thành nhiều nhóm và chạy trên các tuyến được cấu hình; điểm xây tạo góc bao phủ khác nhau; tháp cung và đá có projectile theo quỹ đạo; kỹ năng phép tạo phương án xử lý mục tiêu; boss có hành vi đặc trưng theo từng vùng. Người chơi quan sát đường đi, vàng và mật độ địch để quyết định tập trung sát thương hay chia lực lượng.
+
+Mỗi điểm nhấn được đánh giá qua câu hỏi: nó tạo quyết định nào, người chơi nhận được thông tin gì, lựa chọn sai gây hậu quả gì, và lần chơi tiếp theo có thể thử cách khác ra sao. Ví dụ, hai tuyến đồng thời buộc người chơi chọn phân bổ tháp hay chấp nhận một tuyến yếu; quỹ đạo đạn khiến tầm bắn và thời điểm khai hỏa có ý nghĩa; kỹ năng boss buộc người chơi ưu tiên mục tiêu hoặc nâng cấp phù hợp. Các quy tắc và con số chính xác sẽ được chốt theo cấu hình gameplay được chọn cho bản demo.
+
+2.2.32. Thiết kế luồng màn hình ở mức wireframe
+Wireframe mô tả vị trí và chức năng trước khi dùng giao diện hoàn thiện. Màn menu dự kiến gồm vùng logo, nút bắt đầu, lựa chọn cài đặt/âm thanh và nút đăng ký nếu luồng profile cục bộ được giữ lại. Màn chọn level mô tả danh sách màn, màn khóa/mở và nút xác nhận. Màn gameplay chia thành vùng bản đồ trung tâm, cụm thông tin máu/vàng/wave, nhóm nút điều khiển thời gian và vùng chọn tháp khi người chơi chọn điểm xây. Màn kết quả hiển thị thắng/thua, kết quả, nút chơi lại và quay về.
+
+Các thành phần được mô tả bằng ô chữ nhật và nhãn, không phụ thuộc skin đồ họa. Tên và trạng thái nút trong wireframe phải thống nhất với use case. Ví dụ: khi thiếu vàng, lựa chọn xây không xác nhận được và lý do cần thể hiện; khi pause, mô phỏng dừng và overlay cung cấp tiếp tục/cài đặt/restart; khi wave có hai tuyến, UI cần giúp người chơi biết cả hai nhóm đang hoạt động.
+
+2.2.33. Storyboard một lượt chơi
+Khung 1: Người chơi vào menu và chọn màn. Mục tiêu là xác định điểm bắt đầu rõ ràng.
+Khung 2: Màn chơi hiển thị tuyến quái, điểm xây, cửa vào và căn cứ. Người chơi đọc bố cục trước khi gọi wave.
+Khung 3: Người chơi chọn điểm xây; bảng chọn tháp cho biết loại, công dụng và chi phí.
+Khung 4: Người chơi xác nhận xây. Công trình xuất hiện và vàng được cập nhật.
+Khung 5: Người chơi gọi wave. Một hoặc nhiều nhóm quái xuất hiện theo dữ liệu tuyến.
+Khung 6: Tháp phát hiện mục tiêu và tấn công. Người chơi quan sát máu quái, đường bay và mức độ bao phủ.
+Khung 7: Trước nguy cơ quái lọt tuyến, người chơi nâng cấp hoặc sử dụng kỹ năng, cân nhắc vàng còn lại.
+Khung 8: Boss xuất hiện với dấu hiệu/cơ chế riêng. Người chơi thay đổi ưu tiên mục tiêu hoặc dùng kỹ năng.
+Khung 9: Kết quả màn được hiển thị. Người chơi thấy điều kiện đạt/chưa đạt và chọn tiếp tục hoặc chơi lại.
+
+Storyboard này là mô hình trải nghiệm cần thiết kế, không khẳng định đã có hoạt cảnh cinematic tương ứng. Các khung có thể được trình bày bằng phác thảo tay hoặc sơ đồ hình khối; ở phần triển khai mới đối chiếu với giao diện và scene chạy thật.
+
+2.2.34. Nguyên tắc thể hiện sơ đồ level
+Sơ đồ level trong GDD dùng nền trung tính. Mỗi sơ đồ phải có chú giải: điểm spawn, hướng di chuyển, điểm cuối/căn cứ, tuyến A/B, build point P1…Pn, vùng boss và chướng ngại ảnh hưởng lối đi nếu có. Ghi rõ hướng đọc sơ đồ, tên màn và mục đích của từng cụm điểm xây. Đường trang trí không được nhầm là tuyến quái. Nếu tuyến giao nhau, đánh dấu rõ quái rẽ hay tiếp tục đi thẳng.
+
+Đối với level nhiều đường, mô tả riêng từng tuyến bằng thứ tự các đoạn và điểm rẽ. Ghi nhận điểm xây nào phủ một tuyến, phủ cả hai hay hỗ trợ đoạn giao nhau. Mục đích là giúp người đọc hiểu quyết định bố trí trước khi nhìn asset hoặc ảnh chụp game. Bản đồ game thực tế có thể được đưa sang phần sản phẩm/triển khai của báo cáo sau này, nhưng GDD giữ trọng tâm ở ý đồ thiết kế.
+
+2.2.35. Tiêu chí trải nghiệm và cân bằng
+Người chơi cần nhận biết được vì sao quái lọt, vì sao một tháp không bắn, mình còn bao nhiêu vàng và mục tiêu nào sắp gây nguy hiểm. Thông tin quan trọng không nên chỉ dựa vào màu sắc; cần có biểu tượng, nhãn hoặc hình dạng bổ sung. Nút gọi wave, pause và restart phải phản hồi rõ khi khả dụng/không khả dụng.
+
+Cân bằng được đánh giá theo nhóm tình huống: người chơi xây ít tháp, đầu tư sớm vào một tháp, chia đều lực lượng cho hai tuyến, dành vàng cho nâng cấp, hoặc sử dụng kỹ năng đúng lúc. Theo dõi số quái lọt, HP căn cứ còn lại, thời gian hoàn thành, số lần dùng kỹ năng và lượng vàng dư. Dữ liệu kiểm thử là cơ sở điều chỉnh; không viết rằng game đã cân bằng tuyệt đối chỉ từ một lượt thắng.
+
+2.2.36. Phạm vi xác nhận và giả định của GDD
+Các thông tin về Unity, tổ chức script, tên boss và một số kết quả test được đối chiếu từ dự án hiện có. Tên thương hiệu chính thức, nền tảng phát hành cuối, cấu hình license, toàn bộ thông số cân bằng và tính năng đăng ký tài khoản cần chủ dự án xác nhận. Những phần được ghi là “dự kiến”, “cần xác minh” hoặc “theo cấu hình màn” không phải cam kết rằng tính năng đã hoàn thiện.
+
+GDD là tài liệu mô tả trò chơi dự kiến hoàn chỉnh về luật, nhịp chơi và trải nghiệm. Sơ đồ, storyboard và wireframe trong tài liệu thể hiện ý đồ thiết kế độc lập với asset. Khi nhóm chốt thay đổi gameplay, cần cập nhật quy tắc và sơ đồ trước; sau đó mới cập nhật bản triển khai để hai phần không mâu thuẫn.
+
+CHƯƠNG 4. THIẾT KẾ CHIẾN DỊCH VÀ CÁC MÀN CHƠI
+
+Ghi chú phân biệt: Các nội dung dưới đây là mô tả thiết kế sản phẩm. Số liệu cụ thể chỉ ghi khi có tài liệu level hoặc cấu hình trong project. Những chỗ ghi “định hướng” là đề xuất cần người thiết kế duyệt trước khi xem như đặc tả cuối.
+
+4.1. Mạch truyện chiến dịch
+Tên sản phẩm theo các GDD level: GUARDIANS OF DAWN – Vệ Binh Bình Minh. Một vòng đá cổ dưới Tàn Tích Cổ Ngữ bị nứt, làm mạch năng lượng ngầm thức tỉnh và đánh động các hộ vệ/quái vật trên đường dẫn. Đội Vệ Binh phải giữ các tuyến rút lui, điều tra dấu vết và thu thập các vật chứng để khóa lại nguồn năng lượng. Bốn màn đầu tạo thành một chương truyện khép kín; các màn 5–9 mở rộng hành trình từ vùng biên tới lò nung núi lửa.
+
+Trình tự truyện: Lv1 hạ Hộ Vệ Phong Ấn và lấy mảnh bia vỡ; Lv2 bảo vệ đường rút ở Rừng Nấm Pha Lê, hạ Boss Pha Lê và thu lõi; Lv3 giữ đoàn trinh sát ở Hẻm Núi Tử Ảnh, hạ Cự Nhân Đá và lấy bản chép bia chỉ vị trí ổ khóa; Lv4 quay lại Tàn Tích theo lối dưới, dùng mảnh bia, lõi pha lê và bản chép để đóng mạch ngầm. Sau khi phong ấn khép lại, các trạm canh vùng ngoài mất liên lạc: Lv5 hộ tống người đưa tin qua làng; Lv6 đưa ống đồng khỏi giếng hóa thạch; Lv7 vượt đèo tuyết theo dấu ký hiệu; Lv8 đưa hộp tinh thể qua đầm lầy; Lv9 tới Lòng Núi Lửa để đóng bộ dẫn và hạ hộ vệ của lò. Mạch truyện 5–9 là nội dung từ bộ GDD level người dùng gửi; tên gọi và sự kiện cần kiểm tra tính thống nhất trong bản nộp cuối.
+
+4.2. Đặc tả Level 01 – Tàn Tích Cổ Ngữ
+Vai trò: màn mở đầu dạy cách đọc đường, sử dụng build point, xây công trình và gọi wave. Người chơi giữ lối vào di tích trước Hộ Vệ Phong Ấn đang mất kiểm soát. Sau trận, mảnh bia vỡ gợi ra dấu vết dẫn tới Rừng Nấm Pha Lê. Nhịp đầu cần cho thời gian quan sát; dần giới thiệu địch thường, nhanh và giáp, sau đó kết thúc bằng boss.
+
+Mục tiêu trải nghiệm là để người chơi hiểu vòng lặp thủ thành mà không phải học nhiều quy tắc cùng lúc. HUD cần cho biết máu, vàng, wave; lựa chọn tháp phải phản hồi rõ chi phí và tầm tác động. Đặc tả ban đầu của level có các điểm cần xử lý gồm tốc độ quái, animation di chuyển, thanh máu, vùng tầm tháp khi chọn, phản hồi nâng cấp, dọn xác, tự chuyển wave và cảnh báo wave tới. Đây là checklist thiết kế/kiểm thử lịch sử, không khẳng định mỗi mục là lỗi hiện tại.
+
+4.3. Đặc tả Level 02 – Rừng Nấm Pha Lê (dựng lại)
+Căn cứ phục dựng: scene `Level02.unity`, dữ liệu riêng BG2, hai spline A/B, các BuildPoint P1–P4, tài liệu `LEVEL02_BG2.md` và `BOSS_LEVEL02_IMPLEMENTATION.md`. Vì file GDD gốc đã mất, mô tả này là bản dựng lại từ cấu hình và story arc Lv1–Lv4; phần story mới đề xuất cần người dùng duyệt.
+
+Vai trò truyện: sau khi mảnh bia từ Lv1 chỉ tới khu rừng, Vệ Binh tìm thấy lõi pha lê làm sáng ký hiệu đường xuống hẻm núi. Quái tràn ra từ hai hướng, đe dọa đường rút và lõi vừa khai quật. Người chơi phải bảo vệ cả hai lối tiếp cận, hạ Boss Pha Lê và thu lõi để mở dấu dẫn đến Lv3.
+
+Thiết kế trận đã xác nhận: 10 wave, khởi đầu 20 mạng và 120 vàng, 4 điểm xây P1–P4; hai tuyến A/B; tổng 149 quái thường và 1 boss ở W10; boss xuất hiện ở tuyến B sau quái thường cuối 4 giây. Boss có 950 HP, tốc độ 0,7, giáp 20%, thưởng 20 vàng, lọt đích gây thua. Boss dùng Hộ Giáp Pha Lê một lần khi HP xuống 50%: kết tinh 0,8 giây, giảm thêm 20% damage nhận trong 4 giây. Những con số này theo tài liệu triển khai hiện có và nên chốt lại với cấu hình scene khi làm bản phát hành.
+
+Tổ hợp tower được cấu hình gồm Cung, Đá, Phép và Lính. Lính ở BG2 có tối đa 3 đơn vị, 130 HP mỗi lính và hồi slot sau 9 giây gameplay; mỗi lính giữ tối đa một quái thường, boss có thể bị tối đa ba lính tấn công nhưng không bị giữ đứng. Cần thể hiện áp lực hai tuyến bằng cảnh báo hướng và cho phép người chơi phân bổ tháp. Kết thúc thắng khi hoàn tất W10, boss bị hạ và còn mạng; boss thoát dẫn tới Defeat.
+
+4.4. Đặc tả Level 03 – Hẻm Núi Tử Ảnh
+Vai trò chiến dịch: bảo vệ đường rút của đoàn trinh sát trong 10 wave. Quái vào từ mép phải và mép dưới, nhập ở khúc cua giữa rồi đi về lối rút phía trái. Càng về cuối, số địch giáp tăng; Cự Nhân Đá dẫn đợt công kích cuối từ tuyến dưới. Đội trinh sát thu bản chép bia giải thích vết nứt và vị trí ổ khóa.
+
+Điểm nhấn chiến thuật là hai cửa vào cùng hội tụ: người chơi phải phân bố hỏa lực theo thời gian quái tới điểm nhập. Build point được đặt gần đoạn đầu, khúc hợp lưu và lối rút; mỗi vị trí đảm nhận vai trò đón, khống chế hoặc kết liễu. Boss tuyến dưới tạo áp lực ở giai đoạn cuối. Kịch bản lời thoại gắn với W1, sau W5, trước W10 và victory theo tài liệu level. Chỉ số, vị trí P1–P4 và lịch wave chi tiết tham chiếu file GDD Lv3 kèm theo, không chép thành thông số chung cho toàn game.
+
+4.5. Đặc tả Level 04 – Tàn Tích Cổ Ngữ
+Đây là hồi kết của chương truyện đầu: Vệ Binh quay lại di tích bằng lối dưới, mang theo mảnh bia, lõi pha lê và bản chép để đóng mạch ngầm trong lúc giữ hai tuyến. Boss Hộ Vệ Phong Ấn là mối đe dọa tại khu vực trung tâm/điện ấn. Thiết kế cần khiến người chơi dùng hiểu biết đã học từ ba màn trước, thay vì chỉ tăng máu địch.
+
+Map có hai hướng quái, các điểm xây hỗ trợ cả đường vòng và đoạn hội tụ. Mục tiêu là giữ mạch ngầm đủ lâu để hoàn tất thao tác đóng ấn. Kết thúc victory đóng chương truyện và cung cấp chuyển tiếp sang các sự kiện vùng biên ở Lv5. Cốt truyện theo GDD Lv4; vị trí cụ thể, đội hình wave và số liệu boss phải tham chiếu chính tài liệu đó.
+
+4.6. Đặc tả Level 05 – Làng Giới Tuyến
+Sau khi phong ấn khép lại, các trạm canh ngoài rìa mất liên lạc. Người đưa tin mang thư cầu viện qua làng bị quái chặn. Người chơi giữ cầu và đường làng; chiến thắng thu được bản đồ của kẻ cầm đầu, đánh dấu giếng cổ giữa sa mạc.
+
+Bản đồ có hai tuyến nhập ở ngã ba: A qua cầu và đường phía trên, B từ nhánh dưới phải, sau đó cùng thoát về nhánh dưới trái. Có 7 điểm xây P1–P7; thiết kế gợi ý Cung đón A, Đá ở cua, Phép trước nút nhập, Lính trên đoạn chung. Level có 10 wave, 20 mạng, 120 vàng; 163 quái thường (69 Normal, 59 Runner, 35 Armored) và boss Kẻ Phá Cầu ở tuyến A W10. Boss lọt gây thua. Cơ chế chính là đọc hướng spawn và dồn lực ở điểm nhập nhưng vẫn canh tuyến cầu.
+
+4.7. Đặc tả Level 06 – Sa Mạc Xương Trắng
+Đội Vệ Binh tới một giếng cạnh bãi xương hóa thạch. Khi trinh sát kéo ống đồng khắc dấu hiệu lên, quái tràn ra. Nhiệm vụ là giữ đường rút để mang ống đồng về trạm; ký hiệu chỉ tới Đèo Tuyết.
+
+Màn dùng một tuyến A dài, đi từ mép trái trên, vòng theo rìa bắc và phía đông ốc đảo rồi trở xuống đích gần trung tâm phía dưới. Có 9 build point để người chơi thử phối hợp Cung, Đá và Phép ở các khúc cua mà không phải chia ngân sách cho hai cửa. Cấu hình tài liệu gồm 10 wave, 20 mạng, 120 vàng, 157 quái thường (68 Normal, 50 Runner, 39 Armored), boss Cự Thú Xương Trắng ở W10. Vai trò tuyến đơn là tăng áp lực theo chiều dài và tạo nhiều cơ hội bắn lặp trên một mục tiêu.
+
+4.8. Đặc tả Level 07 – Đèo Tuyết
+Đây là đoạn hành trình qua đèo, nối dấu hiệu trên ống đồng với manh mối trong khu vực lạnh giá. Người chơi giữ tuyến rút qua địa hình hẹp, nơi các khúc cua và điểm nhập có thể tạo tình huống giao chiến dồn cụm. Tài liệu Lv7 là nguồn chính cho tuyến đường, số build point, phân chia quái, boss và lời thoại; các dữ liệu này cần giữ nguyên khi biên tập tổng thể.
+
+Nhịp màn cần chuyển từ bài tập tuyến đơn ở Lv6 sang thử thách chọn vị trí và canh nhịp spawn theo bản đồ Lv7. GDD riêng có các bảng wave, quota và gợi ý bố trí tháp; trong tài liệu tổng, sử dụng sơ đồ đơn sắc có ký hiệu A/B và P1…Pn. Không suy ra loại boss/chỉ số chỉ từ tên map nếu chưa kiểm tra trang chi tiết của GDD Level07.
+
+4.9. Đặc tả Level 08 – Đầm Lầy Độc
+Giữa các xe hàng hỏng, đội phát hiện hộp đựng tinh thể có dấu lò nung dưới núi lửa. Khi nhấc hộp, cây cổ thụ rung chuyển và quái tấn công. Nhiệm vụ là bảo vệ đoàn vận chuyển rời đầm cùng chiếc hộp.
+
+Quái vào từ mép trái dưới, tách làm hai nhánh quanh cây cổ thụ: A đi phía nam, B đi phía bắc, sau đó nhập gần cua đông bắc và cùng ra mép phải. Có 8 build point. W1 chỉ có tuyến A; từ W2–W10, quái xuất hiện trên cả A/B, tổng 157 quái thường (68 Normal, 44 Runner, 45 Armored) và 1 boss tuyến B ở W10. Thiết kế yêu cầu người chơi chuyển từ tập trung một nhánh sang giữ hai nhánh, đặc biệt phân biệt vị trí xử lý cụm giáp và Runner vòng phía bắc.
+
+4.10. Đặc tả Level 09 – Lòng Núi Lửa
+Hộp tinh thể dẫn đến lò nung bỏ hoang. Một bộ dẫn đang nung số tinh thể còn lại và thu hút quái từ hai cửa. Người chơi bảo vệ người giữ ấn đóng bộ dẫn trước khi nham thạch cắt đường rút, đồng thời hạ hộ vệ của lò.
+
+Hai đường đá nhập trước khi vòng quanh tượng rồi đi xuống lối thoát. Có 8 build point. Màn cuối của nhóm level 5–9 có 10 wave, 194 quái cơ bản (79 Normal, 67 Runner, 48 Armored) và 1 boss tuyến B. Vai trò của màn là tổng hợp quản lý nhiều tuyến, lựa chọn điểm chặn và dồn sát thương boss trong khi Runner vẫn gây áp lực trên nhánh còn lại. Victory đóng chiến dịch của chặng này và không mở màn kế tiếp theo GDD Level09.
+
+4.11. Liên kết tiến trình và nguyên tắc giữ nhất quán
+Mạch Lv1–Lv4 phải kể theo đúng thứ tự lấy mảnh bia, lõi pha lê, bản chép và trở lại di tích. Lv5–Lv9 dùng các dấu vết từ phong ấn để mở tuyến truy tìm bộ dẫn tinh thể. Khi thay lời thoại, tên boss hoặc thứ tự vật chứng ở một level, cần rà lại các level trước/sau. Tên môi trường, tên boss và sự kiện chiến thắng phải giống nhau giữa GDD tổng, GDD từng màn và phần demo.
+
+GDD tổng ưu tiên tóm lược vai trò thiết kế; tài liệu level riêng giữ bảng quota, tọa độ, kinh tế, lịch mua và ca kiểm thử chi tiết. Bản đồ trong GDD tổng dùng wireframe; ảnh scene/asset chỉ dùng ở phần triển khai báo cáo hoặc phụ lục minh họa đã được yêu cầu. Với Lv2, nội dung vừa khôi phục là bản tổng hợp từ project, còn lời kể về khai quật lõi và nhiệm vụ hộ tống là đề xuất nối mạch truyện cần xác nhận.
+
+
