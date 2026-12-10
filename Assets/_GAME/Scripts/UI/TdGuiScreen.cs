@@ -14,6 +14,7 @@ public sealed class TdGuiScreen : MonoBehaviour
     [NonSerialized] public Action closed;
     private readonly List<Action> unsubscribe=new List<Action>();
     private Transform panel;
+    private DifficultyMenuView difficultyMenu;
     private bool busy;
     [Serializable] public struct Element { public string id; public Transform target; }
     [SerializeField] private bool authoredLayout;
@@ -120,12 +121,21 @@ public sealed class TdGuiScreen : MonoBehaviour
     private void OnEnable()
     {
         if(!Application.isPlaying)return;if(theme==null)theme=Resources.Load<TdGuiTheme>("TdGuiTheme");if(theme==null)return;
+        if(page==Kind.Difficulty)
+        {
+            GuiAudio.Ensure();
+            difficultyMenu=new DifficultyMenuView(transform.Find("GUI Page"),PlayerProgress.Data.difficulty,
+                GuiNavigation.PendingLevel==CampaignMapProgress.SceneName);
+            Hook("Close",Close);
+            difficultyMenu.Bind(Hook,ConfirmDifficulty);
+            return;
+        }
         Build();GuiAudio.Ensure();Hook("Close",Close);
         if(page==Kind.Settings)
         {
             BindVolume("Music",true);BindVolume("Sound",false);Hook("Quality Minus",()=>Quality(-1));Hook("Quality Plus",()=>Quality(1));
+            Hook("Sign Out", SignOut);
         }
-        else if(page==Kind.Difficulty){Hook("Easy",()=>ConfirmDifficulty(0));Hook("Normal",()=>ConfirmDifficulty(1));Hook("Hard",()=>ConfirmDifficulty(2));}
         else if(page==Kind.Pause)
         {
             Hook("Resume",Close);Hook("Settings",()=>{gameObject.SetActive(false);OpenOverlay(Kind.Settings,theme,transform.parent,()=>{if(this!=null)gameObject.SetActive(true);});});
@@ -158,5 +168,16 @@ public sealed class TdGuiScreen : MonoBehaviour
         PlayerProgress.Data.difficulty = difficulty;
         PlayerProgress.Store();
     }
-    private void Close(){if(overlay){var action=closed;closed=null;gameObject.SetActive(false);action?.Invoke();}else GuiNavigation.Go(GuiNavigation.ReturnScene==gameObject.scene.name?"MainMenu":GuiNavigation.ReturnScene,theme);}
+    private void Close()
+    {
+        if(overlay){var action=closed;closed=null;gameObject.SetActive(false);action?.Invoke();return;}
+        string destination=GuiNavigation.ReturnScene==gameObject.scene.name?"MainMenu":GuiNavigation.ReturnScene;
+        GuiNavigation.Go(destination,theme,showLoadingOverlay: destination!="ModeSelect");
+    }
+
+    private void SignOut()
+    {
+        PlayerProgress.SignOut();
+        Close();
+    }
 }

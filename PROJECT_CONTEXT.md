@@ -2,6 +2,28 @@
 
 Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
+## Hồ sơ Chỉ huy — 10/12/2026
+
+`CommanderProfile.unity` mở từ icon hiệp sĩ ở góc trên trái của MainMenu. Scene MainMenu đặt News, Help và Settings thành hàng trên bên phải. About Us, Google Plus và VK nằm thẳng cột ở hàng dưới, còn Facebook và Twitter đối xứng ở góc dưới trái. Khoảng cách tâm của các nút liền nhau là 122 đơn vị canvas. Đã xem bố cục trong Game View 16:9.
+
+Hồ sơ có Tổng quan, Lịch sử đấu và Phó bản. Các danh sách dùng ScrollRect với thanh cuộn khi tràn. Tổng sao lấy từ PlayerProgress và Elo lấy từ RankedLadder.
+
+Trong MainMenuScreen, News, About Us, Help và Settings có scale 2/3. Nút Hồ sơ giữ kích thước gốc và dùng viền vàng sáng trên khung avatar có sẵn. Đã đối chiếu bố cục trong Game View 16:9.
+
+Chạm avatar để chọn một trong 10 sprite từ game. Unity Editor và bản Windows có thể chọn ảnh PNG/JPG từ máy. Đổi tên cần xác nhận và có thể đổi lại sau 30 ngày theo giờ UTC; thông báo mở khóa dùng giờ địa phương. Ảnh, tên và tiến độ lưu cục bộ. Lịch sử ghi nhận các lượt hoàn thành sau khi tích hợp, với trận phòng riêng hiển thị riêng và giữ nguyên Elo.
+
+Đã thử Game View 16:9 từ MainMenu. Hai nút ở cột trái mở đúng Hồ sơ và News. Trong hồ sơ đã đổi và lưu avatar Pháp sư, trả lại Hiệp sĩ, mở xác nhận đổi tên rồi hủy, chuyển bộ lọc lịch sử, mở chi tiết Elo và cuộn tới màn 09 để mở điều kiện khóa. Kiểm tra dữ liệu với thư mục thử riêng đã qua ghi kết quả hai chế độ 1v1, nhập lại hồ sơ, giữ Elo khi đổi tên và kiểm tra mốc 30 ngày. Chưa thử hộp chọn ảnh trên bản Windows đóng gói.
+
+## Tên trong game và Đăng xuất — 10/12/2026
+
+Biển gỗ dưới Play trong MainMenuScreen hiển thị tên đã lưu từ sảnh 1v1 hoặc hồ sơ cục bộ, dùng `admim123` khi chưa có tên đang hoạt động. Biển giữ hiệu ứng dây treo và chỉ hiển thị tên. Play mở thẳng ModeSelect. SettingsScreen và SettingsOverlay có nút Đăng xuất dưới Graphics. Nút kết thúc phiên tên cục bộ, giữ sao, thiết lập và dữ liệu Elo đã lưu, rồi đóng Settings. Chưa nối dịch vụ xác thực.
+
+Đã kiểm tra Play Mode 16:9. Biển hiện tên thử sau khi tạo phòng riêng, bấm Đăng xuất trong Settings đưa menu về `admim123`, Play mở thẳng ModeSelect, và bản đồ vẫn hiện 3/27 sao. Đã bấm Đăng xuất trong Settings ở Tiền Đồn để kiểm tra bảng đóng và quay lại trận.
+
+## Kiểm thử lưu tiến độ và sảnh 1v1 — 10/12/2026
+
+Kiểm tra thủ công từ MainMenu trong Unity Play Mode. Chơi hết Tiền Đồn ở độ khó Dễ, xây, nâng cấp và bán tháp, thắng sau 6/6 wave với 2 mạng. Bảng kết quả hiện 1 sao của lượt chơi và giữ kỷ lục 2 sao có sẵn. Về bản đồ vẫn thấy tổng 3/27 sao của hồ sơ. Đã mở Registration, vào sảnh 1v1 ở 1000 Elo bậc Đồng, tạo phòng riêng có mã 5 số, bật và hủy sẵn sàng. Nút Tìm trận yêu cầu nhập tên khi để trống. Lượt kiểm thử này dùng một phiên Unity và dừng ở phòng chờ 1v1.
+
 ## Scene Bản đồ chiến dịch — 08/12/2026
 
 Mở `Assets/_GAME/Scenes/CampaignMap.unity` trong Unity để chỉnh bản đồ. Scene có nền địa hình dùng vân đất từ các level gameplay, các cụm cảnh quan ghép từ asset của game và 9 cột cờ có biểu tượng tháp nối theo thứ tự Level01–09. Chỉnh vị trí từng cờ trong nhóm Level Markers. Đã thay hai mảng vách đá cắt mép ở tiền đồn bằng đá rời, căn các cụm cây và dung nham dọc bờ và kiểm tra ảnh render trong Unity. CampaignMap dùng PlayerProgress để hiện sao từng màn và tổng tối đa 27 sao. Nút Menu chính gọi GuiNavigation để mở MainMenu. Scene có trong danh sách build. Đã kiểm tra Play Mode với hồ sơ trống, các mốc 1–3 sao và bấm nút về MainMenu. Cờ xám theo điều kiện mở màn trong PlayerProgress. Bấm cờ đã mở tải scene CampaignStageDetails. Ba cuộn giấy Nhiệm vụ, Chiến thuật và Thành tích đổi nội dung trên hồ sơ, dùng ảnh khu vực và tiến độ của màn đang chọn. Nút Bản đồ quay về CampaignMap, nút Vào trận giữ độ khó đã chọn. Sau trận, Pause hoặc bảng kết quả có thể quay về CampaignMap. Đã kiểm tra Play Mode mở scene từ cờ Level02, chuyển qua cả ba tab, kiểm tra chữ của chín màn, quay lại bản đồ và vào Level02. Nút Play của MainMenu mở Difficulty trước. Chọn độ khó lưu vào PlayerProgress, đóng cổng gỗ, tải CampaignMap sau cổng và mở cổng khi bản đồ sẵn sàng. Hiệu ứng cổng dùng ở bước Difficulty → CampaignMap và khi bấm Vào trận trong CampaignStageDetails, mở cổng khi scene đích đã tải. Đã kiểm tra Play Mode cổng che kín khi kích hoạt bản đồ và luồng quay lại dùng loading thường. Cờ đã mở dẫn sang hồ sơ màn rồi vào trận với độ khó đã chọn. Đã kiểm tra chọn Khó từ MainMenu, nút quay lại trong Difficulty, và luồng Levels chọn Dễ vào level trực tiếp.
@@ -13,6 +35,36 @@ MainMenuScreen dùng MainMenuEntrance cho intro. Logo lớn hơn khoảng 18%, r
 ## About Us và News — 09/12/2026
 
 MainMenu có hai icon News và About Us ở góc trên trái, mở News.unity và AboutUs.unity theo thứ tự từ trái sang phải. Điều khiển nhạc và hiệu ứng âm thanh nằm trong Settings. Mỗi scene có ScrollRect dọc, thanh cuộn và nút Menu chính. About Us trình bày giới thiệu đồ án, lối chơi và chiến dịch trên nền giấy, sau đó ghi tên và MSV ba thành viên. News có bản tin cập nhật chiến dịch, thử thách chơi đủ 20 mạng và bài giới thiệu game. Nút Chơi ngay trong News mở Difficulty, hủy quay về News. Nội dung chỉnh trực tiếp trong Content của mỗi bảng. Đã kiểm tra Play Mode mở hai scene từ menu, cuộn bằng con lăn, kéo, dùng thanh cuộn và quay về.
+
+## Đấu trường Công Thủ 1v1 — 09/12/2026
+
+Play ở MainMenu mở ModeSelect. Hai mảng rừng và đầm lầy trượt ngang từ hai mép trong 0,72 giây, khép vào đường chéo và làm sáng mép trong 0,14 giây. Phó bản mở Difficulty với ba thẻ Dễ, Thường, Khó, tỷ lệ máu địch, nút Quay lại và nút xác nhận. Chọn thẻ chỉ đổi lựa chọn, xác nhận mới lưu độ khó rồi mở CampaignMap qua cổng gỗ hoặc mở level đang chờ. Chọn Đấu hạng mở RankedOverview, sau đó nút Đấu hạng mở RankedLobby. RankedOverview và RankedLobby fade in 0,15 giây theo thời gian thực và khóa nút đến hết hiệu ứng. Từ MainMenu, người chơi vào Đấu hạng qua Play → Chọn chế độ.
+
+Đã kiểm tra trong Game View 16:9 từ Play sang Chọn chế độ, vào sảnh và phòng chờ, quay lại qua hai màn, rồi mở Chọn độ khó từ Phó bản. Kiểm tra này dừng ở giao diện.
+
+Bản chỉnh độ khó đã được thử ở Game View 16:9. Chọn Khó đánh dấu thẻ mà vẫn ở màn chọn, Quay lại mở ModeSelect và bỏ lựa chọn chưa xác nhận, Vào bản đồ mở CampaignMap.
+
+Bố cục Chọn độ khó được lưu trong DifficultyScreen.prefab dưới Difficulty Controller → GUI Page. Mở Difficulty.unity ở Edit Mode để xem và chỉnh các thẻ. Khi chạy, script đọc các nút từ prefab, chọn độ khó đã lưu và đổi nhãn xác nhận theo đích.
+
+Bố cục hiện tại dùng một bảng gỗ viền sắt với ba hàng Dễ, Thường, Khó. Ở chân bảng, Quay lại nằm ở góc dưới trái và nút xác nhận nằm ở góc dưới phải.
+
+Sảnh RankedOverview có huy hiệu theo Elo với các bậc Đồng, Bạc, Vàng, Bạch Kim, Kim Cương và Huyền Thoại (ngưỡng 1100/1250/1400/1550/1750). Bấm huy hiệu mở bảng Bậc đấu hạng ngay trên sảnh. Bảng mở ở hạng hiện tại, có nút trái/phải để xem huy hiệu và khoảng Elo từng bậc. Nền trưng bày chuyển màu theo bậc đang xem, với cường độ quầng sáng và số hạt sáng tăng dần từ Đồng tới Huyền Thoại. Tháp & Lính mở lưới icon hai hàng dùng ảnh lính và icon mua tháp có sẵn, mỗi ô hiện tên và giá. ID phòng chỉ yêu cầu mã 5 số. Tên lấy từ hồ sơ hiện tại; dùng tên Khách khi thiếu tên hoặc trùng tên chủ phòng.
+
+Mở hai phiên trên cùng máy và dùng hai tên khác nhau. Bấm Đấu hạng → Tìm trận ở cả hai phiên để ghép khi chênh tối đa 200 Elo. Cả hai phải chấp nhận trong 12 giây. Khi một người từ chối hoặc không chấp nhận, người còn lại tiếp tục tìm. Với trận riêng, Tạo phòng ID mở giao diện chờ riêng trong RankedLobby, với mã 5 số bấm để sao chép ở góc trên phải. Phiên còn lại nhập mã tại sảnh để vào phòng. Giao diện phòng có chân dung và tên ở ô của người chơi, còn vị trí đối thủ hiện dấu hỏi cho đến khi có người vào. Chủ phòng có thể bấm Sẵn sàng ở góc dưới phải trước khi khách vào. Sau khi bấm, nút hiện Hủy với dòng Đang tìm trận nhỏ bên dưới. Trạng thái tìm trận và bộ đếm chính ở giữa phía trên bắt đầu ở 1 giây. Bấm lại nút này để bỏ sẵn sàng, tắt bộ đếm và ở lại phòng. Khi cả hai người cùng sẵn sàng, bộ đếm tắt và phòng tự chuyển vào trận. Nếu khách rời trước khi bắt đầu, chủ phòng giữ mã và trạng thái sẵn sàng được đặt lại. Trận qua ID không tính Elo. Khi vào RankedBattle, cổng gỗ và bộ luật trận hiện có tiếp tục được dùng. RankedLeaderboard đã đăng ký trong Editor Build Settings.
+
+RankedSession dùng TCP loopback. Phiên chủ phòng chạy luật và tính Elo của trận ghép. Kết quả ghép hạng lưu vào ranked-ladder.json trong thư mục dữ liệu của game và hiển thị cho hai phiên trên cùng máy. Ghép qua Internet và bảng xếp hạng dùng chung giữa nhiều máy cần dịch vụ riêng. Kiểm thử TCP qua hai kết nối đã kiểm tra chấp nhận, từ chối, hết giờ, chênh Elo, ghi kết quả xếp hạng và trận ID không đổi Elo.
+
+RankedRules chạy 10 nhịp/giây. Hai bên có 20 máu, 120 vàng, 40/60 năng lượng. Cho xây trong 20 giây đầu. Vàng mua và nâng tháp hoặc nâng trại 80 vàng để tăng kho lên 80 năng lượng. Lính thường, nhanh và giáp tốn lần lượt 16, 22, 28 năng lượng. Khi xuất quân có 2 giây báo trước. Bấm vào nhóm của mình đang hành quân, trước ngã ba, để đổi tuyến một lần với 8 năng lượng và 1,5 giây báo trước. Từ 4:30 hồi 7 năng lượng/giây. Từ 5:30 quân vượt tháp gây 2 sát thương mỗi lính. Hết 7 phút so máu nhà, bằng nhau thì hòa.
+
+RankedBattle có một sân chung đối xứng trái/phải, dùng nền RankedSwampArena.png ghép từ layer gốc của Đầm Lầy Độc và 12 bệ xây đối xứng. Mỗi phiên nhìn nhà mình ở trái và nhà địch ở phải, nền map và vị trí vật thể xoay theo người xem. Chỉ bệ xây trên sân nhà nhận thao tác. Khi tháp địch đã xây thì hiện hình tháp đối với cả hai bên. Quân xuất phát từ căn cứ mình, rẽ sang nhánh A hoặc B, đi qua đường giữa cạnh cây cổ thụ rồi tiến tới căn cứ đối thủ. RankedField định nghĩa đường đi và bệ theo tọa độ nền. Xếp tài nguyên, máu và nút điều quân trên cùng màn hình. Tháp bắn quân đã vượt nửa sân trong tầm, và hai phiên dùng chung trạng thái đạn do máy chủ phòng gửi. Dùng cùng một phiên bản game để kết nối.
+
+Kiểm tra mã 1v1 bằng Roslyn với thư viện Unity và mô phỏng luật: hai hướng dùng chung đường, 12 bệ có vị trí đối xứng, cả hai phía gửi và đổi tuyến, cùng loại quân và cách đặt tháp cho cùng thời điểm bắn.
+
+Build Windows và smoke test trên hai phiên đã qua tạo/vào phòng, hiển thị cả hai nửa sân, bấm bệ bên mình để xây, nâng trại, gửi quân, đổi tuyến và tháp bắn. Hai phiên dừng ở đầu trận.
+
+HUD 1v1 đã duyệt có minimap góc trên trái, điểm máu và đồng hồ ở giữa, vàng và nâng trại ở dưới trái, ba nút lính ở dưới phải. Kéo cờ nhà lên hoặc xuống để chốt nhánh. Vệt sáng chỉ hiện khi kéo, mũi chỉ nhánh hiện sau khi thả. Bấm búa để mở đúng BuildMenu của HUD_Level08, chọn một trong ba tháp rồi bấm tick để xác nhận. Chân tháp gắn tại tọa độ bệ, hình tháp đọc các SpriteRenderer trong prefab BG8. Đội lính của đối thủ hiển thị như vật thể chiến đấu, đội lính của mình chỉ nhận bấm đổi tuyến khi còn đủ điều kiện.
+
+Đã build Windows và kiểm thử giao diện mới bằng hai phiên localhost. Kiểm tra búa chỉ hiện bên sân nhà, lần bấm đầu chỉ chọn tháp, lần xác nhận mới xây, hình tháp gắn đúng bệ, kéo hai hướng khác nhau, nâng trại, gửi lính, đổi nhánh và đồng bộ tháp bắn. Kết quả cả hai phiên PASS.
 
 ## Mốc tích hợp và lưu Git — 06/12/2026
 

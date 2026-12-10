@@ -7,6 +7,7 @@ public sealed class MenuSceneLink : MonoBehaviour
 {
     [SerializeField] private string targetScene = "Levels";
     [SerializeField] private string difficultyDestination;
+    [SerializeField] private bool skipLoadingOverlay;
     private Button button;
     private bool loading;
     private void Awake() => button = GetComponent<Button>();
@@ -15,7 +16,7 @@ public sealed class MenuSceneLink : MonoBehaviour
     private void Open()
     {
         if (loading) return;
-        loading = GuiNavigation.Go(targetScene);
+        loading = GuiNavigation.Go(targetScene, showLoadingOverlay: !skipLoadingOverlay);
         if (!loading) return;
 
         if (targetScene == "Difficulty" && !string.IsNullOrWhiteSpace(difficultyDestination))

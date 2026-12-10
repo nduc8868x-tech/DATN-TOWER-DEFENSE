@@ -12,7 +12,7 @@ public sealed class GameGuiCoordinator : MonoBehaviour
     [SerializeField] private ResultOverlayView victoryOverlay,defeatOverlay;
     [SerializeField] private GameplayLinksView gameplayLinks;
     [SerializeField] private PauseOverlayView pauseOverlay;
-    private int sessionId,startingLives=20,awardedSession;
+    private int sessionId,startingLives=20,awardedSession,recordedSession;
     private bool suppressPause;
     [SerializeField] private RestartConfirmationView restartConfirmation;
     private bool restartPending,restartWasPaused;
@@ -103,6 +103,11 @@ public sealed class GameGuiCoordinator : MonoBehaviour
         }
         if(view==null){Debug.LogError("Missing authored result overlay",this);return;}
         if(view.gameObject.activeSelf)return;
+        if (recordedSession != session.SessionId)
+        {
+            recordedSession = session.SessionId;
+            PlayerProgress.RecordCampaignRun(gameObject.scene.name, session.Lives, won);
+        }
         int stars=0;
         if(won)
         {

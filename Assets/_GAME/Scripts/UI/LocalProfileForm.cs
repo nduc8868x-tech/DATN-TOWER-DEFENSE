@@ -17,6 +17,8 @@ public sealed class LocalProfileForm : MonoBehaviour
         string first=firstName.text.Trim(),last=lastName.text.Trim(),address=email.text.Trim();
         if(first.Length==0){status.text="Please enter your first name.";return;}
         if(address.Length>0&&(!address.Contains("@")||!address.Substring(address.IndexOf('@')+1).Contains("."))){status.text="Please enter a valid email, or leave it empty.";return;}
-        PlayerProgress.Data.firstName=first;PlayerProgress.Data.lastName=last;PlayerProgress.Data.email=address;PlayerProgress.Store();GuiAudio.Click();status.text="Profile saved on this device.";
+        PlayerProgress.Data.firstName=first;PlayerProgress.Data.lastName=last;PlayerProgress.Data.email=address;
+        PlayerProgress.Data.signedOut = false;
+        PlayerProgress.Store();GuiAudio.Click();status.text="Profile saved on this device.";
     }
 }

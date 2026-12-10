@@ -11,12 +11,12 @@ public sealed class GuiNavigation : MonoBehaviour
     public static bool Loading=>instance!=null;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics(){instance=null;PendingLevel="Level01";ReturnScene="MainMenu";}
-    public static bool Go(string scene,TdGuiTheme theme=null, bool useCampaignGate=false)
+    public static bool Go(string scene,TdGuiTheme theme=null, bool useCampaignGate=false, bool showLoadingOverlay=true)
     {
         if(Loading||string.IsNullOrWhiteSpace(scene)||!Application.CanStreamedLevelBeLoaded(scene))return false;
-        var go=new GameObject("Scene Loading");DontDestroyOnLoad(go);instance=go.AddComponent<GuiNavigation>();instance.StartCoroutine(instance.Load(scene,useCampaignGate));return true;
+        var go=new GameObject("Scene Loading");DontDestroyOnLoad(go);instance=go.AddComponent<GuiNavigation>();instance.StartCoroutine(instance.Load(scene,useCampaignGate,showLoadingOverlay));return true;
     }
-    private IEnumerator Load(string scene, bool useCampaignGate)
+    private IEnumerator Load(string scene, bool useCampaignGate, bool showLoadingOverlay)
     {
         var library = UiPrefabLibrary.Load();
         var gatePrefab = useCampaignGate && library != null ? library.campaignGate : null;
@@ -27,7 +27,7 @@ public sealed class GuiNavigation : MonoBehaviour
             gate = Instantiate(gatePrefab, transform, false);
             yield return gate.Close();
         }
-        else
+        else if (showLoadingOverlay)
         {
             if (library == null || library.loadingOverlay == null)
             {
