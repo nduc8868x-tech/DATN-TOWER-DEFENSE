@@ -1,0 +1,336 @@
+Menu button / visual audit
+
+SCENE MainMenu
+CONTROL Menu Canvas/Menu Layout/About Us Button
+DISABLED Menu Canvas/Menu Layout/Twitter
+DISABLED Menu Canvas/Menu Layout/Google Plus
+DISABLED Menu Canvas/Menu Layout/Facebook
+CONTROL Menu Canvas/Menu Layout/Play
+DISABLED Menu Canvas/Menu Layout/VK
+FINISHED MainMenu; cumulative clicks=0
+SKIP intentionally inactive menu link Settings; open its existing scene separately for audit.
+
+SCENE Settings
+CONTROL Settings Canvas/Settings Controller/GUI Page/Music Toggle
+CONTROL Settings Canvas/Settings Controller/GUI Page/Sign Out
+CONTROL Settings Canvas/Settings Controller/GUI Page/Sound Toggle
+CONTROL Settings Canvas/Settings Controller/GUI Page/Quality Minus
+CONTROL Settings Canvas/Settings Controller/GUI Page/Close
+CONTROL Settings Canvas/Settings Controller/GUI Page/Quality Plus
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Music Toggle
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Music Toggle
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Sound Toggle
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Sound Toggle
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Quality Minus
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Quality Minus
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Quality Plus
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Quality Plus
+FINISHED Settings; cumulative clicks=8
+CLICK Settings / Settings Canvas/Settings Controller/GUI Page/Close
+SKIP intentionally inactive menu link Help; open its existing scene separately for audit.
+
+SCENE Help
+CONTROL Help Canvas/Help Controller/GUI Page/Close
+FINISHED Help; cumulative clicks=9
+CLICK Help / Help Canvas/Help Controller/GUI Page/Close
+CLICK MainMenu / Menu Canvas/Menu Layout/About Us Button
+
+SCENE AboutUs
+CONTROL About Us Screen/Page/Back to Main Menu
+FINISHED AboutUs; cumulative clicks=11
+CLICK AboutUs / About Us Screen/Page/Back to Main Menu
+SKIP intentionally inactive menu link News Button; open its existing scene separately for audit.
+
+SCENE News
+CONTROL News Screen/Page/Bulletin Board/Viewport/Content/Game Promotion/Play Now
+CONTROL News Screen/Page/Back to Main Menu
+FINISHED News; cumulative clicks=12
+CLICK News / News Screen/Page/Bulletin Board/Viewport/Content/Game Promotion/Play Now
+
+SCENE Difficulty
+CONTROL Difficulty Canvas/Difficulty Controller/GUI Page/Normal
+CONTROL Difficulty Canvas/Difficulty Controller/GUI Page/Easy
+CONTROL Difficulty Canvas/Difficulty Controller/GUI Page/Hard
+CONTROL Difficulty Canvas/Difficulty Controller/GUI Page/Close
+CONTROL Difficulty Canvas/Difficulty Controller/GUI Page/Confirm
+FINISHED Difficulty; cumulative clicks=13
+CLICK Difficulty / Difficulty Canvas/Difficulty Controller/GUI Page/Close
+CLICK News / News Screen/Page/Back to Main Menu
+SKIP intentionally inactive menu link Profile Button; open its existing scene separately for audit.
+
+SCENE CommanderProfile
+CONTROL CommanderProfile/Profile and navigation/Phó bản
+CONTROL CommanderProfile/Profile and navigation/Lịch sử đấu
+CONTROL CommanderProfile/Profile and navigation/Chi tiết Elo
+CONTROL CommanderProfile/Profile and navigation/Profile plate/Đổi tên
+CONTROL CommanderProfile/Profile and navigation/Tổng quan
+CONTROL CommanderProfile/Header/Quay lại
+CONTROL CommanderProfile/Tổng quan/Bản đồ chiến dịch
+CONTROL CommanderProfile/Profile and navigation/Profile plate/Đổi ảnh đại diện
+CONTROL CommanderProfile/Tổng quan/Đấu trường
+CLICK CommanderProfile / CommanderProfile/Tổng quan/Bản đồ chiến dịch
+CLICK CommanderProfile / CommanderProfile/Tổng quan/Đấu trường
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Chi tiết Elo
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Profile plate/Đổi ảnh đại diện
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Hiệp sĩ
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Thủ lĩnh Orc
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Goblin giáp
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Bóng ma
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Du kích
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Quỷ băng
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Bọ cạp đỏ
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Pháp sư
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Hộ vệ đá
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Quỷ xám
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Lưu ảnh
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Profile plate/Đổi ảnh đại diện
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Profile plate/Đổi tên
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Tiếp tục
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Tiếp tục
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Quay lại
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Tiếp tục
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Xác nhận
+PASS rename confirmation applies 30-day lock
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Profile plate/Đổi tên
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Profile plate/Đổi tên
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Hủy
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Lịch sử đấu
+CLICK CommanderProfile / CommanderProfile/Lịch sử đấu/Đấu hạng 1v1
+CLICK CommanderProfile / CommanderProfile/Lịch sử đấu/Phòng riêng
+CLICK CommanderProfile / CommanderProfile/Lịch sử đấu/Phó bản
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Phó bản
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Lòng Núi Lửa
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Đầm Lầy Độc
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Sa Mạc Xương Trắng
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Làng Giới Tuyến
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Rừng Nấm Pha Lê
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Tàn Tích Cổ Ngữ
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Đèo Tuyết
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Tiền Đồn
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Phó bản/Campaign map and levels/Viewport/Rows/Hẻm Núi Tử Ảnh
+CLICK CommanderProfile / CommanderProfile/Modal/Wood frame/Đóng
+CLICK CommanderProfile / CommanderProfile/Profile and navigation/Tổng quan
+FINISHED CommanderProfile; cumulative clicks=67
+CLICK CommanderProfile / CommanderProfile/Header/Quay lại
+SKIP intentionally inactive menu link Shop; open its existing scene separately for audit.
+
+SCENE Shop
+CONTROL Shop Screen/Shop Layout/Tab 2
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 2
+CONTROL Shop Screen/Shop Layout/Gems/Topup
+CONTROL Shop Screen/Shop Layout/Close
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 1
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 5
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 3/Buy
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 3
+CONTROL Shop Screen/Shop Layout/Tab 1
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 4
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 4/Buy
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 5/Buy
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 0/Buy
+CONTROL Shop Screen/Shop Layout/Tab 0
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 1/Buy
+CONTROL Shop Screen/Shop Layout/Detail/Primary
+CONTROL Shop Screen/Shop Layout/Back
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 0
+CONTROL Shop Screen/Shop Layout/Viewport/Content/Card 2/Buy
+CLICK Shop / Shop Screen/Shop Layout/Tab 0
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-01
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-01
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-01
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-02
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-02
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-02
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-03
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-03
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-03
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-04
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-04
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-04
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-05
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-05
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-05
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase enemy-skin-06
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy enemy-skin-06
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip enemy-skin-06
+CLICK Shop / Shop Screen/Shop Layout/Tab 1
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase forest
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy forest
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip forest
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase fire
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy fire
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip fire
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase ice
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy ice
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip ice
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase ancient
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy ancient
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip ancient
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase venom
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy venom
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip venom
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase steel
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy steel
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+PASS equip steel
+CLICK Shop / Shop Screen/Shop Layout/Tab 2
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 0/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase energy
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy energy
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use energy
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 1/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase crystal
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy crystal
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use crystal
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 2/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase starter
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy starter
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use starter
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 3/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase heal
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy heal
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use heal
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 4/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase star
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy star
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use star
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5
+CLICK Shop / Shop Screen/Shop Layout/Viewport/Content/Card 5/Buy
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 0
+PASS cancel purchase boost
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS buy boost
+CLICK Shop / Shop Screen/Shop Layout/Detail/Use
+PASS use boost
+CLICK Shop / Shop Screen/Shop Layout/Gems/Topup
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -79378
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Retired -79490
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -79562
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS test topup 100
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -79778
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Retired -79850
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -79958
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS test topup 500
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -80174
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Retired -80210
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Packs/Retired -80354
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Action 1
+PASS test topup 1200
+CLICK Shop / Shop Screen/Shop Layout/Detail/Primary
+CLICK Shop / Shop Screen/Shop Layout/Modal/Box/Actions/Retired -80462
+PASS insufficient funds displays feedback
+FAIL System.Exception: Missing or disabled audit button 
+  at MenuButtonAudit.Press (UnityEngine.UI.Button b) [0x00011] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:25 
+  at MenuButtonAudit.P (System.String name) [0x00000] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:45 
+  at MenuButtonAudit+<Probe>d__11.MoveNext () [0x0106a] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:130 
+  at MenuPrototypeAcceptance.Tick () [0x001af] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuPrototypeAcceptance.cs:95 

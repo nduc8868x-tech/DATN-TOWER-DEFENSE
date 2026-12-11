@@ -81,7 +81,7 @@ public sealed class CampaignMapProgress : MonoBehaviour
 
     private void ReturnToMainMenu()
     {
-        if (GuiNavigation.Go("MainMenu"))
+        if (GuiNavigation.Go(GuiNavigation.CampaignReturnScene))
             GuiAudio.Click();
     }
 }

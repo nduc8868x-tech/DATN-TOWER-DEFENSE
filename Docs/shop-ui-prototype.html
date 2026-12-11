@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop UI prototype</title>
+<style>
+  :root { --asset: url('../Assets/_GAME/Art/UI/PNG/shop/'); --cream:#f5ddb0; --gold:#e9b84e; --wood:#432a1c; }
+  * { box-sizing:border-box }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#101b0b; font-family:Georgia,serif; color:var(--cream) }
+  .stage { position:relative; width:min(100vw,177.778vh); aspect-ratio:16/9; overflow:hidden; background:url('../Assets/_GAME/Art/UI/PNG/shop/bg.png') center/cover }
+  .stage:before {content:'';position:absolute;inset:0;background:#111b0e7a}
+  .shop {position:absolute;inset:7% 5.5% 5%; background:url('../Assets/_GAME/Art/UI/PNG/shop/table.png') center/100% 100%; filter:drop-shadow(0 12px 10px #0b100b99)}
+  .header {position:absolute;top:3.3%;left:50%;transform:translateX(-50%);width:26%;height:17%;object-fit:fill}
+  .close {position:absolute;top:7%;right:5.5%;width:5%;cursor:pointer}
+  .rope {position:absolute;top:-2%;height:19%;width:3%;object-fit:fill;opacity:.9}.rope.a{left:24%}.rope.b{right:23%}
+  .wallet {position:absolute;top:17.5%;right:11%;display:flex;gap:1.2%;width:32%;justify-content:flex-end}
+  .balance {display:flex;align-items:center;justify-content:center;gap:8px;background:#382316;border:3px solid #9e6332;border-radius:12px;min-width:44%;height:42px;box-shadow:inset 0 2px 4px #160e09;color:#ffe2a1;font:bold clamp(12px,1.5vw,23px) Georgia}
+  .balance img{height:70%}
+  .content{position:absolute;left:8.4%;right:8.5%;top:27%;bottom:13%;display:grid;grid-template-columns:17% 58% 25%;gap:1.2%}
+  .tabs{display:flex;flex-direction:column;gap:13px;padding-top:4px}.tab,.buy,.action{border:0;background:url('../Assets/_GAME/Art/UI/PNG/shop/button_empty.png') center/100% 100%;color:#f3dfb5;text-shadow:1px 2px #2b150e;font:bold clamp(12px,1.45vw,23px) Georgia;cursor:pointer}.tab{height:19%}.tab.active{color:#ffd264;filter:brightness(1.13)}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:2.5% 2%;min-height:0}
+  .card{position:relative;border:3px solid #9d6530;border-radius:12px;background:linear-gradient(#5b3925,#3b2418);box-shadow:inset 0 0 0 3px #2c1b13,0 3px 3px #1d130e;display:flex;align-items:center;flex-direction:column;min-width:0;cursor:pointer;padding:3% 5%}.card.selected{border-color:#d7a549;box-shadow:inset 0 0 0 3px #3b2717,0 0 0 2px #f1c16c77}
+  .name{font:bold clamp(11px,1.22vw,20px) Georgia;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.rarity{font:bold clamp(9px,.85vw,14px) Georgia;color:#e9c592;margin-top:2px}.icon{display:grid;place-items:center;flex:1;font-size:clamp(30px,5vw,82px);filter:drop-shadow(1px 4px 2px #1c120d);line-height:1}.price{font:bold clamp(10px,1.1vw,18px) Georgia;color:#f2d58d}.price img{height:1em;vertical-align:middle}.buy{height:21%;width:88%;font-size:clamp(10px,1vw,16px)}
+  .detail{border:3px solid #9d6530;border-radius:13px;box-shadow:inset 0 0 0 3px #2c1b13;background:#3a2418;display:flex;align-items:center;flex-direction:column;padding:5% 6%;gap:2%;min-width:0}.detail .preview{width:100%;height:52%;border:2px solid #7c542f;border-radius:8px;background:radial-gradient(circle at center,#765333,#2d2018 75%);display:grid;place-items:center;font-size:clamp(45px,8vw,130px)}.detail h2{margin:0;color:#f5dbab;text-align:center;font-size:clamp(12px,1.4vw,22px)}.detail p{text-align:center;margin:2% 0;line-height:1.25;font-size:clamp(10px,.95vw,16px);color:#dbbf91}.action{margin-top:auto;width:100%;height:19%;color:#ffe1a0}
+  .note{position:absolute;bottom:7.7%;left:9%;color:#e0bb87;font-size:clamp(10px,1vw,16px);opacity:.85}
+  @media(max-width:700px){.content{top:29%;bottom:14%}.tabs{gap:4px}.balance{height:22px;border-width:1px}.card{border-width:1px}.detail{border-width:1px}.note{display:none}}
+</style>
+</head>
+<body>
+<main class="stage">
+  <div class="shop"></div>
+  <img class="rope a" src="../Assets/_GAME/Art/UI/PNG/shop/rope_big.png" alt="">
+  <img class="rope b" src="../Assets/_GAME/Art/UI/PNG/shop/rope_big.png" alt="">
+  <img class="header" src="../Assets/_GAME/Art/UI/PNG/shop/header_shop.png" alt="SHOP">
+  <img class="close" src="../Assets/_GAME/Art/UI/PNG/shop/button_close.png" alt="Đóng">
+  <div class="wallet"><div class="balance"><img src="../Assets/_GAME/Art/UI/PNG/shop/crystal_1.png" alt="">1.250</div><div class="balance"><img src="../Assets/_GAME/Art/UI/PNG/shop/crystal_2.png" alt="">480</div></div>
+  <div class="content"><nav class="tabs" id="tabs"><button class="tab active" data-tab="Tháp">THÁP</button><button class="tab" data-tab="Skin tháp">SKIN THÁP</button><button class="tab" data-tab="Kỹ năng">KỸ NĂNG</button><button class="tab" data-tab="Vật phẩm">VẬT PHẨM</button></nav><section class="grid" id="grid"></section><aside class="detail"><div class="preview" id="preview">♜</div><h2 id="title">THÁP CUNG</h2><p id="description">Xem thông tin vật phẩm đã chọn.</p><button class="action" id="action">XEM CHI TIẾT</button></aside></div>
+  <div class="note">BẢN PHÁC THẢO GIAO DIỆN · hình vật phẩm là ký hiệu tạm</div>
+</main>
+<script>
+const items={
+ 'Tháp':[['Tháp Cung','Cơ bản','♜',250],['Tháp Pháo','Cơ bản','♟',500],['Tháp Phép','Hiếm','✦',700],['Tháp Băng','Hiếm','❄',700],['Tháp Lửa','Hiếm','♨',900],['Tháp Độc','Hiếm','☣',900]],
+ 'Skin tháp':[['Cung Rừng','Thường','♜',350],['Cung Lửa','Hiếm','♜',700],['Pháo Đồng','Thường','♟',450],['Băng Giá','Hiếm','❄',850],['Pháp Sư Cổ','Sử thi','✦',1200],['Độc Mộc','Hiếm','☣',850]],
+ 'Kỹ năng':[['Mưa Tên','Thường','➶',300],['Đóng Băng','Hiếm','❄',600],['Hỏa Cầu','Hiếm','☄',650],['Tiếp Viện','Thường','⚑',500],['Lá Chắn','Hiếm','⬟',650],['Sấm Sét','Sử thi','ϟ',1000]],
+ 'Vật phẩm':[['Vé Thưởng','Thường','✦',120],['Rương Gỗ','Thường','▣',200],['Rương Bạc','Hiếm','▣',500],['Vé Chơi Lại','Thường','↺',100],['Túi Vàng','Thường','◆',300],['Rương Vàng','Sử thi','▣',900]]
+};
+let tab='Tháp', selected=0;
+function render(){const grid=document.getElementById('grid');grid.innerHTML='';items[tab].forEach((it,i)=>{const el=document.createElement('article');el.className='card'+(selected===i?' selected':'');el.innerHTML=`<div class="name">${it[0].toUpperCase()}</div><div class="rarity">${it[1].toUpperCase()}</div><div class="icon">${it[2]}</div><div class="price"><img src="../Assets/_GAME/Art/UI/PNG/shop/crystal_1.png" alt=""> ${it[3]}</div><button class="buy">XEM</button>`;el.onclick=()=>{selected=i;render()};grid.append(el)});const it=items[tab][selected];document.getElementById('preview').textContent=it[2];document.getElementById('title').textContent=it[0].toUpperCase();document.getElementById('description').textContent=tab==='Skin tháp'?'Skin đi kèm ngoại hình và hiệu ứng đạn của tháp.':`Vật phẩm ${it[1].toLowerCase()} · giá ${it[3]} tinh thể`;document.getElementById('action').textContent='MUA · '+it[3]}
+document.getElementById('tabs').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;tab=b.dataset.tab;selected=0;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));render()};render();
+</script>
+</body>
+</html>

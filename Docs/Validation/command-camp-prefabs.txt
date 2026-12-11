@@ -1,0 +1,2 @@
+PASS: 21 nested prop instances; 22 images with valid sprites and raycast disabled; baked background disabled; sprite gutters corrected.
+PASS manual Play Mode: camp renders modular environment, Shop button opens Shop and Back returns to CommandCamp, zero Console errors observed. Existing warnings: removed Events/Towers/Monsters buttons and Unity AI Account API.

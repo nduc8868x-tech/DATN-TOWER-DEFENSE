@@ -1,0 +1,204 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 577902c0043638144b450f4b6a8a4d0f, type: 3}
+  m_Name: ShopCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::ShopCatalog
+  items:
+  - id: enemy-skin-01
+    title: "QU\xC1I R\u1EEANG"
+    description: "C\u01A1 th\u1EC3 xanh r\xEAu, v\xF2ng l\xE1 v\xE0 ch\u0129a g\u1ED7.
+      Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9 s\u1ED1."
+    rarity: COMMON
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 250
+    premium: 0
+    icon: {fileID: 3933836867955840574, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: enemy-skin-02
+    title: "QU\xC1I \u0110\u1ED2NG"
+    description: "M\u0169 gi\xE1p \u0111\u1ED3ng, \xE1o gi\xE1p nh\u1ECF v\xE0 ch\u0129a
+      th\xE9p. Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9 s\u1ED1."
+    rarity: RARE
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 500
+    premium: 0
+    icon: {fileID: -5885624210761384026, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: enemy-skin-03
+    title: "QU\xC1I L\u1EECA"
+    description: "S\u1EEBng \u0111en, m\xE0u l\u1EEDa \u0111\u1ECF v\xE0 \u0111inh
+      ba r\u1EF1c ch\xE1y. Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9
+      s\u1ED1."
+    rarity: RARE
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 700
+    premium: 0
+    icon: {fileID: 4078253932230735839, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: enemy-skin-04
+    title: "QU\xC1I B\u0102NG"
+    description: "V\u01B0\u01A1ng mi\u1EC7n b\u0103ng, c\u1ED5 l\xF4ng v\xE0 ch\u0129a
+      b\u0103ng. Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9 s\u1ED1."
+    rarity: RARE
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 700
+    premium: 0
+    icon: {fileID: 6035961409190543103, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: enemy-skin-05
+    title: "QU\xC1I S\xC9T"
+    description: "M\u0169 cu\u1ED9n \u0111\u1ED3ng, \xE1o s\u1EA5m s\xE9t v\xE0 ch\u0129a
+      \u0111i\u1EC7n. Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9
+      s\u1ED1."
+    rarity: EPIC
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 1500
+    premium: 1
+    icon: {fileID: 1987371984458222388, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: enemy-skin-06
+    title: "QU\xC1I \u0110\u1ED8C"
+    description: "M\u0169 n\u1EA5m, b\xECnh \u0111\u1ED9c v\xE0 ch\u0129a t\u1EA9m
+      \u0111\u1ED9c. Ch\u1EC9 thay ngo\u1EA1i h\xECnh, kh\xF4ng t\u0103ng ch\u1EC9
+      s\u1ED1."
+    rarity: RARE
+    equipmentSlot: enemy-appearance-default
+    category: 0
+    price: 900
+    premium: 0
+    icon: {fileID: 2151395900446812055, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: forest
+    title: FOREST ARCHER
+    description: "N\u1ECF r\u1EEBng c\u1ED5, c\u1EDD xanh v\xE0 d\xE2y leo ph\u1EE7
+      quanh ch\xE2n th\xE1p."
+    rarity: RARE
+    equipmentSlot: skin-arrow
+    category: 1
+    price: 350
+    premium: 1
+    icon: {fileID: 6563034843013484293, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: fire
+    title: INFERNO ARCHER
+    description: "N\u1ECF v\xE0ng, c\u1EDD l\u1EEDa \u0111\u1ECF v\xE0 hai ng\u1ECDn
+      \u0111u\u1ED1c. Hi\u1EC7u \u1EE9ng \u0111\u1EA1n \u0111i c\xF9ng skin."
+    rarity: EPIC
+    equipmentSlot: skin-arrow
+    category: 1
+    price: 700
+    premium: 1
+    icon: {fileID: -211052356437260946, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: ice
+    title: FROST TOWER
+    description: "Th\xE1p pha l\xEA b\u0103ng xanh v\u1EDBi tuy\u1EBFt ph\u1EE7 v\xE0
+      c\u1EDD hoa tuy\u1EBFt."
+    rarity: RARE
+    equipmentSlot: skin-frost
+    category: 1
+    price: 850
+    premium: 1
+    icon: {fileID: -3449240799636042382, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: ancient
+    title: LIGHTNING TOWER
+    description: "Cu\u1ED9n d\xE2y v\xE0ng, tia \u0111i\u1EC7n t\xEDm v\xE0 huy hi\u1EC7u
+      s\u1EA5m s\xE9t."
+    rarity: EPIC
+    equipmentSlot: skin-lightning
+    category: 1
+    price: 1200
+    premium: 1
+    icon: {fileID: -7413032251410405177, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: venom
+    title: POISON TOWER
+    description: "V\u1EA1c \u0111\u1ED9c xanh, \u1ED1ng \u0111\u1ED3ng v\xE0 c\u1EDD
+      \u0111\u1EA7u l\xE2u."
+    rarity: RARE
+    equipmentSlot: skin-poison
+    category: 1
+    price: 900
+    premium: 1
+    icon: {fileID: 8513272907260914290, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: steel
+    title: BRONZE CANNON
+    description: "Ph\xE1o b\u1ECDc \u0111\u1ED3ng, \u0111ai th\xE9p v\xE0 gi\xE1p
+      b\u1EA3o v\u1EC7 ch\xE2n th\xE1p."
+    rarity: RARE
+    equipmentSlot: skin-cannon
+    category: 1
+    price: 500
+    premium: 1
+    icon: {fileID: 2487588761741982694, guid: 5cb1724eb9a993a47936efbe9ff3f890, type: 2}
+  - id: energy
+    title: ENERGY PACK
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: RARE
+    equipmentSlot: 
+    category: 2
+    price: 100
+    premium: 0
+    icon: {fileID: 6137907615203100133, guid: d6821913733e96841a7a2c606f14e887, type: 3}
+  - id: crystal
+    title: CRYSTAL PACK
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: COMMON
+    equipmentSlot: 
+    category: 2
+    price: 200
+    premium: 0
+    icon: {fileID: -7163338726608522091, guid: 9469b191eeb64fb4c87a4a4864bc3330, type: 3}
+  - id: starter
+    title: STARTER PACK
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: EPIC
+    equipmentSlot: 
+    category: 2
+    price: 350
+    premium: 1
+    icon: {fileID: 98569001016123792, guid: 6b4267fc9e2982946a5d56221dd380a4, type: 3}
+  - id: heal
+    title: HEAL TOKEN
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: COMMON
+    equipmentSlot: 
+    category: 2
+    price: 150
+    premium: 0
+    icon: {fileID: 9109439068530145714, guid: e561d6d4747e2904ba157ce5554418b1, type: 2}
+  - id: star
+    title: STAR TOKEN
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: RARE
+    equipmentSlot: 
+    category: 2
+    price: 300
+    premium: 0
+    icon: {fileID: -16325273302289806, guid: e561d6d4747e2904ba157ce5554418b1, type: 2}
+  - id: boost
+    title: SPEED BOOST
+    description: "V\u1EADt ph\u1EA9m h\u1ED7 tr\u1EE3 th\u1EED. D\xF9ng \u0111\u1EC3
+      ki\u1EC3m tra kho v\xE0 s\u1ED1 l\u01B0\u1EE3ng; ch\u01B0a \xE1p d\u1EE5ng
+      hi\u1EC7u \u1EE9ng v\xE0o tr\u1EADn."
+    rarity: COMMON
+    equipmentSlot: 
+    category: 2
+    price: 250
+    premium: 0
+    icon: {fileID: 6137907615203100133, guid: d6821913733e96841a7a2c606f14e887, type: 3}

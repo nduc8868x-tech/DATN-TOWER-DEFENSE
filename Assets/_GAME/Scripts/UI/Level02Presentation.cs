@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 using UnityEngine.UI;
 
 // Scene-specific tutorial and boss HUD. No state changes or combat callbacks originate here.
@@ -28,7 +28,7 @@ public sealed class Level02Presentation : MonoBehaviour
         foreach(var point in points)
         {
             var go=new GameObject("Unlock "+point.PointId);go.transform.SetParent(point.transform,false);go.transform.position=point.MenuPosition+Vector3.up*.45f;
-            var text=go.AddComponent<TextMesh>();text.anchor=TextAnchor.MiddleCenter;text.fontSize=42;text.characterSize=.045f;text.color=new Color(1,.85f,.35f);locks.Add(point,text);
+            var text=go.AddComponent<TextMesh>();go.AddComponent<GameTypography>().role=GameTypography.Role.Body;text.anchor=TextAnchor.MiddleCenter;text.fontSize=42;text.characterSize=.045f;text.color=new Color(1,.85f,.35f);locks.Add(point,text);
         }
     }
     private void LateUpdate()

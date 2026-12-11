@@ -1,0 +1,20 @@
+Unity menu prototype navigation acceptance
+1. MainMenu / link:Settings -> Settings
+2. Settings / Close -> MainMenu
+3. MainMenu / link:Help -> Help
+4. Help / Close -> MainMenu
+5. MainMenu / link:AboutUs -> AboutUs
+6. AboutUs / link:MainMenu -> MainMenu
+7. MainMenu / link:News -> News
+8. News / link:Difficulty -> Difficulty
+9. Difficulty / Close -> News
+10. News / link:MainMenu -> MainMenu
+11. MainMenu / link:CommanderProfile -> CommanderProfile
+12. CommanderProfile / Quay lại -> MainMenu
+13. MainMenu / link:Shop -> Shop
+FAIL: System.Exception: Missing or disabled audit button 
+  at MenuButtonAudit.Press (UnityEngine.UI.Button b) [0x00011] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:25 
+  at MenuButtonAudit.P (System.String name) [0x00000] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:45 
+  at MenuButtonAudit+<Probe>d__11.MoveNext () [0x0106a] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:130 
+  at MenuPrototypeAcceptance.Tick () [0x001af] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuPrototypeAcceptance.cs:95 
+Restored local player/shop/name saves after test.

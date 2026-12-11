@@ -1,0 +1,18 @@
+PASS
+PASS CommandCamp: 70 Text components use shared typography
+PASS CommanderProfile: 18 Text components use shared typography
+PASS Shop: 32 Text components use shared typography
+PASS ModeSelect: 7 Text components use shared typography
+PASS Difficulty: 12 Text components use shared typography
+PASS CampaignMap: 3 Text components use shared typography
+PASS CampaignStageDetails: 21 Text components use shared typography
+PASS RankedOverview: 9 Text components use shared typography
+PASS RankedLeaderboard: 5 Text components use shared typography
+PASS RankedLobby: 28 Text components use shared typography
+PASS Settings: 4 Text components use shared typography
+PASS News: 12 Text components use shared typography
+PASS Help: 1 Text components use shared typography
+PASS AboutUs: 14 Text components use shared typography
+PASS Levels: 0 Text components use shared typography
+PASS MainMenu: 3 Text components use shared typography
+PASS Level01: 37 Text components use shared typography

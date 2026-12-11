@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 28285888448248259}
   - component: {fileID: 6263748791684933254}
   - component: {fileID: 8719147667569463129}
+  - component: {fileID: 5124064328350528831}
   m_Layer: 0
   m_Name: Message
   m_TagString: Untagged
@@ -67,7 +68,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 9bed6b0ba5e77164da07248dbac1648a, type: 3}
     m_FontSize: 27
     m_FontStyle: 0
     m_BestFit: 0
@@ -94,8 +95,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.12, g: 0.05, b: 0, a: 0.8}
-  m_EffectDistance: {x: 1, y: -1}
+  m_EffectDistance: {x: 0.35, y: -0.35}
   m_UseGraphicAlpha: 1
+--- !u!114 &5124064328350528831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1678266440565731506}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ee9ddcd6c0baa40975c3fd098c5bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTypography
+  role: 1
 --- !u!1 &2048693648152083324
 GameObject:
   m_ObjectHideFlags: 0
@@ -229,6 +243,7 @@ GameObject:
   - component: {fileID: 3929395431811829510}
   - component: {fileID: 1527378718406208984}
   - component: {fileID: 7659453726203931941}
+  - component: {fileID: 785325649123594667}
   m_Layer: 0
   m_Name: Caption
   m_TagString: Untagged
@@ -284,7 +299,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 9bed6b0ba5e77164da07248dbac1648a, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -310,8 +325,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.12, g: 0.05, b: 0, a: 0.8}
-  m_EffectDistance: {x: 1, y: -1}
+  m_EffectDistance: {x: 0.35, y: -0.35}
   m_UseGraphicAlpha: 1
+--- !u!114 &785325649123594667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3387568581393808327}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ee9ddcd6c0baa40975c3fd098c5bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTypography
+  role: 1
 --- !u!1 &3532017573989065333
 GameObject:
   m_ObjectHideFlags: 0
@@ -537,6 +565,7 @@ GameObject:
   - component: {fileID: 5218630802975533991}
   - component: {fileID: 7654914834199133384}
   - component: {fileID: 6692467641594276468}
+  - component: {fileID: 8365992845456878360}
   m_Layer: 0
   m_Name: Title
   m_TagString: Untagged
@@ -592,11 +621,11 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 9bed6b0ba5e77164da07248dbac1648a, type: 3}
     m_FontSize: 42
     m_FontStyle: 0
-    m_BestFit: 0
-    m_MinSize: 10
+    m_BestFit: 1
+    m_MinSize: 27
     m_MaxSize: 42
     m_Alignment: 4
     m_AlignByGeometry: 0
@@ -620,6 +649,19 @@ MonoBehaviour:
   m_EffectColor: {r: 0.12, g: 0.05, b: 0, a: 0.8}
   m_EffectDistance: {x: 1, y: -1}
   m_UseGraphicAlpha: 1
+--- !u!114 &8365992845456878360
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6321123500556428924}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ee9ddcd6c0baa40975c3fd098c5bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTypography
+  role: 0
 --- !u!1 &7100582453454167517
 GameObject:
   m_ObjectHideFlags: 0
@@ -632,6 +674,7 @@ GameObject:
   - component: {fileID: 8652483074799869545}
   - component: {fileID: 944751518135224709}
   - component: {fileID: 7628979276508572351}
+  - component: {fileID: 8687692022157827965}
   m_Layer: 0
   m_Name: Caption
   m_TagString: Untagged
@@ -687,7 +730,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 9bed6b0ba5e77164da07248dbac1648a, type: 3}
     m_FontSize: 26
     m_FontStyle: 0
     m_BestFit: 0
@@ -713,8 +756,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
   m_EffectColor: {r: 0.12, g: 0.05, b: 0, a: 0.8}
-  m_EffectDistance: {x: 1, y: -1}
+  m_EffectDistance: {x: 0.35, y: -0.35}
   m_UseGraphicAlpha: 1
+--- !u!114 &8687692022157827965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7100582453454167517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30ee9ddcd6c0baa40975c3fd098c5bf4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameTypography
+  role: 1
 --- !u!1 &8270492945048491185
 GameObject:
   m_ObjectHideFlags: 0

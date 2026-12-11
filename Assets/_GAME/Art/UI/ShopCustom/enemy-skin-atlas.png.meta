@@ -1,0 +1,2431 @@
+fileFormatVersion: 2
+guid: 6b55ddf38ed963b44be4366be8f7cdbc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8433062993621241764
+    second: enemy-skin-atlas_0
+  - first:
+      213: 7357952364118483643
+    second: enemy-skin-atlas_1
+  - first:
+      213: 500680778646775929
+    second: enemy-skin-atlas_2
+  - first:
+      213: -3789035130276937639
+    second: enemy-skin-atlas_3
+  - first:
+      213: 6619979595021658765
+    second: enemy-skin-atlas_4
+  - first:
+      213: 6635264774758477998
+    second: enemy-skin-atlas_5
+  - first:
+      213: 7813421945495761884
+    second: enemy-skin-atlas_6
+  - first:
+      213: 5131634622403477933
+    second: enemy-skin-atlas_7
+  - first:
+      213: -3995713605564488931
+    second: enemy-skin-atlas_8
+  - first:
+      213: -2105633837048205434
+    second: enemy-skin-atlas_9
+  - first:
+      213: -5889991729594462702
+    second: enemy-skin-atlas_10
+  - first:
+      213: 8116869560793846430
+    second: enemy-skin-atlas_11
+  - first:
+      213: -5154359421021327322
+    second: enemy-skin-atlas_12
+  - first:
+      213: -6944262212268275416
+    second: enemy-skin-atlas_13
+  - first:
+      213: 1932663850394542206
+    second: enemy-skin-atlas_14
+  - first:
+      213: 4056412597873757861
+    second: enemy-skin-atlas_15
+  - first:
+      213: 1965941695173509988
+    second: enemy-skin-atlas_16
+  - first:
+      213: -4878454042130150411
+    second: enemy-skin-atlas_17
+  - first:
+      213: -5231282785318730969
+    second: enemy-skin-atlas_18
+  - first:
+      213: -8674902600693714943
+    second: enemy-skin-atlas_19
+  - first:
+      213: -9007685620728459004
+    second: enemy-skin-atlas_20
+  - first:
+      213: -4255730372141711149
+    second: enemy-skin-atlas_21
+  - first:
+      213: -1690519290029276518
+    second: enemy-skin-atlas_22
+  - first:
+      213: -8280560295577271136
+    second: enemy-skin-atlas_23
+  - first:
+      213: 1018254925171332784
+    second: enemy-skin-atlas_24
+  - first:
+      213: -459169052414732381
+    second: enemy-skin-atlas_25
+  - first:
+      213: -1422033099512242346
+    second: enemy-skin-atlas_26
+  - first:
+      213: 2767383715873356794
+    second: enemy-skin-atlas_27
+  - first:
+      213: 6127086128989820544
+    second: enemy-skin-atlas_28
+  - first:
+      213: 8679788823113481469
+    second: enemy-skin-atlas_29
+  - first:
+      213: 5420756622407621643
+    second: enemy-skin-atlas_30
+  - first:
+      213: -4728539120646254035
+    second: enemy-skin-atlas_31
+  - first:
+      213: 2762395590167434633
+    second: enemy-skin-atlas_32
+  - first:
+      213: -5366673884781028383
+    second: enemy-skin-atlas_33
+  - first:
+      213: -8202858769031523006
+    second: enemy-skin-atlas_34
+  - first:
+      213: -7861705618111521775
+    second: enemy-skin-atlas_35
+  - first:
+      213: 3669258260362580657
+    second: enemy-skin-atlas_36
+  - first:
+      213: -2695355404561803528
+    second: enemy-skin-atlas_37
+  - first:
+      213: 4722701500691147800
+    second: enemy-skin-atlas_38
+  - first:
+      213: 2382404794482794736
+    second: enemy-skin-atlas_39
+  - first:
+      213: -2178329812176752306
+    second: enemy-skin-atlas_40
+  - first:
+      213: -7240859799772315036
+    second: enemy-skin-atlas_41
+  - first:
+      213: 8478413686132483970
+    second: enemy-skin-atlas_42
+  - first:
+      213: 8131133984704655272
+    second: enemy-skin-atlas_43
+  - first:
+      213: 4092680340196054048
+    second: enemy-skin-atlas_44
+  - first:
+      213: -4494101549639820473
+    second: enemy-skin-atlas_45
+  - first:
+      213: 6726891559304716103
+    second: enemy-skin-atlas_46
+  - first:
+      213: 7171399555397452282
+    second: enemy-skin-atlas_47
+  - first:
+      213: 8310940604324533108
+    second: enemy-skin-atlas_48
+  - first:
+      213: -5424429399678583150
+    second: enemy-skin-atlas_49
+  - first:
+      213: -8617114803563746394
+    second: enemy-skin-atlas_50
+  - first:
+      213: -799020321071328626
+    second: enemy-skin-atlas_51
+  - first:
+      213: 12825681757955622
+    second: enemy-skin-atlas_52
+  - first:
+      213: -2139345210212071347
+    second: enemy-skin-atlas_53
+  - first:
+      213: -1400261734907727024
+    second: enemy-skin-atlas_54
+  - first:
+      213: -1846923096593225209
+    second: enemy-skin-atlas_55
+  - first:
+      213: 7001180740403032479
+    second: enemy-skin-atlas_56
+  - first:
+      213: -817301402157628723
+    second: enemy-skin-atlas_57
+  - first:
+      213: 4448636962247098777
+    second: enemy-skin-atlas_58
+  - first:
+      213: 1041043255569683486
+    second: enemy-skin-atlas_59
+  - first:
+      213: -3104274603453044658
+    second: enemy-skin-atlas_60
+  - first:
+      213: -4250660157324907311
+    second: enemy-skin-atlas_61
+  - first:
+      213: -820485690429785872
+    second: enemy-skin-atlas_62
+  - first:
+      213: 4618167120226146983
+    second: enemy-skin-atlas_63
+  - first:
+      213: -2852668152445214457
+    second: enemy-skin-atlas_64
+  - first:
+      213: -1352093835976292386
+    second: enemy-skin-atlas_65
+  - first:
+      213: 424356643760574401
+    second: enemy-skin-atlas_66
+  - first:
+      213: -4385810430479596093
+    second: enemy-skin-atlas_67
+  - first:
+      213: 8974739587185295878
+    second: enemy-skin-atlas_68
+  - first:
+      213: 3918145888703120666
+    second: enemy-skin-atlas_69
+  - first:
+      213: 6998284536372100997
+    second: enemy-skin-atlas_70
+  - first:
+      213: 4195255773358014679
+    second: enemy-skin-atlas_71
+  - first:
+      213: -8121184342277574118
+    second: enemy-skin-atlas_72
+  - first:
+      213: -8579046914151816078
+    second: enemy-skin-atlas_73
+  - first:
+      213: 2107330396106481486
+    second: enemy-skin-atlas_74
+  - first:
+      213: 7689530220186843948
+    second: enemy-skin-atlas_75
+  - first:
+      213: 5938967755930470176
+    second: enemy-skin-atlas_76
+  - first:
+      213: 1582683381208724595
+    second: enemy-skin-atlas_77
+  - first:
+      213: -5808324676884905074
+    second: enemy-skin-atlas_78
+  - first:
+      213: -730080876827602838
+    second: enemy-skin-atlas_79
+  - first:
+      213: 5140165280509854750
+    second: enemy-skin-atlas_80
+  - first:
+      213: 8362904427266419797
+    second: enemy-skin-atlas_81
+  - first:
+      213: 7592743169992588733
+    second: enemy-skin-atlas_82
+  - first:
+      213: 2370609348278293806
+    second: enemy-skin-atlas_83
+  - first:
+      213: 11241228569352727
+    second: enemy-skin-atlas_84
+  - first:
+      213: 7113067460711963092
+    second: enemy-skin-atlas_85
+  - first:
+      213: 4488520346962429768
+    second: enemy-skin-atlas_86
+  - first:
+      213: -3505732580154902166
+    second: enemy-skin-atlas_87
+  - first:
+      213: 4337210186984266622
+    second: enemy-skin-atlas_88
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: enemy-skin-atlas_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 495
+        width: 479
+        height: 511
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c50b6b833edb7fa80800000000000000
+      internalID: -8433062993621241764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_1
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 991
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb22789e0b2bc1660800000000000000
+      internalID: 7357952364118483643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_2
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 957
+        width: 63
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9786b15f386c2f600800000000000000
+      internalID: 500680778646775929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_3
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 975
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9500e5acf94aa6bc0800000000000000
+      internalID: -3789035130276937639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_4
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 355
+        width: 541
+        height: 661
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8aa9951e54eedb50800000000000000
+      internalID: 6619979595021658765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_5
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 919
+        width: 81
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea034225822351c50800000000000000
+      internalID: 6635264774758477998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_6
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 431
+        width: 461
+        height: 577
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd33485bcd9de6c60800000000000000
+      internalID: 7813421945495761884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_7
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 977
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da18471208a373740800000000000000
+      internalID: 5131634622403477933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_8
+      rect:
+        serializedVersion: 2
+        x: 985
+        y: 979
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d13222c55af5c88c0800000000000000
+      internalID: -3995713605564488931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_9
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 971
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68fe2bb6e2947c2e0800000000000000
+      internalID: -2105633837048205434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_10
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 805
+        width: 85
+        height: 141
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21e888b7abb824ea0800000000000000
+      internalID: -5889991729594462702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_11
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 921
+        width: 23
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e925c4b4cd9e4a070800000000000000
+      internalID: 8116869560793846430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_12
+      rect:
+        serializedVersion: 2
+        x: 1046
+        y: 919
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 620f5516a690878b0800000000000000
+      internalID: -5154359421021327322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_13
+      rect:
+        serializedVersion: 2
+        x: 1502
+        y: 951
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 829c49a6f4601af90800000000000000
+      internalID: -6944262212268275416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_14
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 895
+        width: 37
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e706101488332da10800000000000000
+      internalID: 1932663850394542206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_15
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 898
+        width: 41
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae4fa614c54b4830800000000000000
+      internalID: 4056412597873757861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_16
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 869
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46342f54e8d684b10800000000000000
+      internalID: 1965941695173509988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_17
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 785
+        width: 47
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fb83c555ef3c4cb0800000000000000
+      internalID: -4878454042130150411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_18
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 753
+        width: 55
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7230675f500c667b0800000000000000
+      internalID: -5231282785318730969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_19
+      rect:
+        serializedVersion: 2
+        x: 1462
+        y: 820
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 100f988db0e8c9780800000000000000
+      internalID: -8674902600693714943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_20
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 805
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 401161817a54ef280800000000000000
+      internalID: -9007685620728459004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_21
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 799
+        width: 15
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d007ac36cb90f4c0800000000000000
+      internalID: -4255730372141711149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_22
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 743
+        width: 17
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a920cd799a11a88e0800000000000000
+      internalID: -1690519290029276518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_23
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 677
+        width: 17
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4c9e0984a851d80800000000000000
+      internalID: -8280560295577271136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_24
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 643
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b611a1a571912e00800000000000000
+      internalID: 1018254925171332784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_25
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 645
+        width: 27
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a797fafd24b0a9f0800000000000000
+      internalID: -459169052414732381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_26
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 575
+        width: 43
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65f99b42e6ce34ce0800000000000000
+      internalID: -1422033099512242346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_27
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 589
+        width: 51
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afbf4ddc3d8b76620800000000000000
+      internalID: 2767383715873356794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_28
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 559
+        width: 29
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08659a22f58c70550800000000000000
+      internalID: 6127086128989820544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_29
+      rect:
+        serializedVersion: 2
+        x: 554
+        y: 584
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfcb51772fdc47870800000000000000
+      internalID: 8679788823113481469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_30
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 510
+        width: 83
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0cd37c7d656a3b40800000000000000
+      internalID: 5420756622407621643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_31
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 553
+        width: 10
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22975ff8bad06eb0800000000000000
+      internalID: -4728539120646254035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_32
+      rect:
+        serializedVersion: 2
+        x: 486
+        y: 547
+        width: 19
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98519094720065620800000000000000
+      internalID: 2762395590167434633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_33
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 551
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ebd240298eb585b0800000000000000
+      internalID: -5366673884781028383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_34
+      rect:
+        serializedVersion: 2
+        x: 1088
+        y: 567
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2459d210967992e80800000000000000
+      internalID: -8202858769031523006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_35
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 527
+        width: 25
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11c15c7b46c95e290800000000000000
+      internalID: -7861705618111521775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_36
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 497
+        width: 33
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b2541e72f2dbe230800000000000000
+      internalID: 3669258260362580657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_37
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 439
+        width: 71
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f61aa74a8c289ad0800000000000000
+      internalID: -2695355404561803528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_38
+      rect:
+        serializedVersion: 2
+        x: 478
+        y: 543
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81c66e03ef76a8140800000000000000
+      internalID: 4722701500691147800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_39
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 543
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f0a55eb980001120800000000000000
+      internalID: 2382404794482794736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_40
+      rect:
+        serializedVersion: 2
+        x: 508
+        y: 541
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41bf8db39405c1e0800000000000000
+      internalID: -2178329812176752306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_41
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 529
+        width: 7
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4624a26306c438b90800000000000000
+      internalID: -7240859799772315036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_42
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 527
+        width: 17
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 287acb4b35069a570800000000000000
+      internalID: 8478413686132483970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_43
+      rect:
+        serializedVersion: 2
+        x: 952
+        y: 535
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af6d6b474797d070800000000000000
+      internalID: 8131133984704655272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_44
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 543
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0245c90e51f1cc830800000000000000
+      internalID: 4092680340196054048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_45
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 537
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74b9f2d837eb1a1c0800000000000000
+      internalID: -4494101549639820473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_46
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 513
+        width: 10
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74f5eea8b38ba5d50800000000000000
+      internalID: 6726891559304716103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_47
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 527
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af10cd166ede58360800000000000000
+      internalID: 7171399555397452282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_48
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 527
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47352264274665370800000000000000
+      internalID: 8310940604324533108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_49
+      rect:
+        serializedVersion: 2
+        x: 944
+        y: 527
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29ef8fa633e88b4b0800000000000000
+      internalID: -5424429399678583150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_50
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 509
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aba2d8ddbbd96880800000000000000
+      internalID: -8617114803563746394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_51
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 507
+        width: 12
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82993a504f49e4f0800000000000000
+      internalID: -799020321071328626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_52
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 507
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6266f2db3e09d2000800000000000000
+      internalID: 12825681757955622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_53
+      rect:
+        serializedVersion: 2
+        x: 574
+        y: 0
+        width: 479
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d484065bdd48f42e0800000000000000
+      internalID: -2139345210212071347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_54
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 502
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 053b04afe55419ce0800000000000000
+      internalID: -1400261734907727024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_55
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 509
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70aa814aa396e56e0800000000000000
+      internalID: -1846923096593225209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_56
+      rect:
+        serializedVersion: 2
+        x: 1166
+        y: 497
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9177002ac0392160800000000000000
+      internalID: 7001180740403032479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_57
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 500
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc247f974bc58a4f0800000000000000
+      internalID: -817301402157628723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_58
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 15
+        width: 547
+        height: 479
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991496d4fbbbcbd30800000000000000
+      internalID: 4448636962247098777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_59
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 17
+        width: 459
+        height: 463
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e141c044357827e00800000000000000
+      internalID: 1041043255569683486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_60
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 477
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e482aeff1b66be4d0800000000000000
+      internalID: -3104274603453044658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_61
+      rect:
+        serializedVersion: 2
+        x: 1394
+        y: 471
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc2ebd9b1f9205c0800000000000000
+      internalID: -4250660157324907311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_62
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 469
+        width: 19
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f834a69c9c0d94f0800000000000000
+      internalID: -820485690429785872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_63
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 445
+        width: 13
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aad77a1786071040800000000000000
+      internalID: 4618167120226146983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_64
+      rect:
+        serializedVersion: 2
+        x: 1472
+        y: 389
+        width: 21
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701ee6fed694968d0800000000000000
+      internalID: -2852668152445214457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_65
+      rect:
+        serializedVersion: 2
+        x: 1486
+        y: 423
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed743a3e1d56c3de0800000000000000
+      internalID: -1352093835976292386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_66
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 367
+        width: 26
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf0d618e1e93e500800000000000000
+      internalID: 424356643760574401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_67
+      rect:
+        serializedVersion: 2
+        x: 974
+        y: 367
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c58f0786a87223c0800000000000000
+      internalID: -4385810430479596093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_68
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 369
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 602c0d5ba1eac8c70800000000000000
+      internalID: 8974739587185295878
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_69
+      rect:
+        serializedVersion: 2
+        x: 994
+        y: 357
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a158e423dec006630800000000000000
+      internalID: 3918145888703120666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_70
+      rect:
+        serializedVersion: 2
+        x: 1482
+        y: 367
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58f719315b6ee1160800000000000000
+      internalID: 6998284536372100997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_71
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 317
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d049e006ea883a30800000000000000
+      internalID: 4195255773358014679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_72
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 325
+        width: 23
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a12b41b5ed1cb4f80800000000000000
+      internalID: -8121184342277574118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_73
+      rect:
+        serializedVersion: 2
+        x: 1012
+        y: 317
+        width: 29
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274e19a094a11f880800000000000000
+      internalID: -8579046914151816078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_74
+      rect:
+        serializedVersion: 2
+        x: 1464
+        y: 335
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4f5f4484ddbe3d10800000000000000
+      internalID: 2107330396106481486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_75
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 303
+        width: 17
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b3edf8ef2b6ba60800000000000000
+      internalID: 7689530220186843948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_76
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 321
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0270cb045b37b6250800000000000000
+      internalID: 5938967755930470176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_77
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 277
+        width: 19
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3743cd85622d6f510800000000000000
+      internalID: 1582683381208724595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_78
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 263
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e83c32eea7fa46fa0800000000000000
+      internalID: -5808324676884905074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_79
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 231
+        width: 41
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6092678f4b3ed5f0800000000000000
+      internalID: -730080876827602838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_80
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 185
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e14069fb619855740800000000000000
+      internalID: 5140165280509854750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_81
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 171
+        width: 21
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55ca1cd94410f0470800000000000000
+      internalID: 8362904427266419797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_82
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 103
+        width: 7
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbd7e2e5fa7de5960800000000000000
+      internalID: 7592743169992588733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_83
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 69
+        width: 15
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e25195964a816e020800000000000000
+      internalID: 2370609348278293806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_84
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 37
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a17bb76dfe72000800000000000000
+      internalID: 11241228569352727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_85
+      rect:
+        serializedVersion: 2
+        x: 1392
+        y: 29
+        width: 9
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d9502b3b21b6b260800000000000000
+      internalID: 7113067460711963092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_86
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 37
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8470fcf697d6a4e30800000000000000
+      internalID: 4488520346962429768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_87
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 21
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a697a52eac2295fc0800000000000000
+      internalID: -3505732580154902166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: enemy-skin-atlas_88
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 17
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7b176f7fadd03c30800000000000000
+      internalID: 4337210186984266622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      enemy-skin-atlas_0: -8433062993621241764
+      enemy-skin-atlas_1: 7357952364118483643
+      enemy-skin-atlas_10: -5889991729594462702
+      enemy-skin-atlas_11: 8116869560793846430
+      enemy-skin-atlas_12: -5154359421021327322
+      enemy-skin-atlas_13: -6944262212268275416
+      enemy-skin-atlas_14: 1932663850394542206
+      enemy-skin-atlas_15: 4056412597873757861
+      enemy-skin-atlas_16: 1965941695173509988
+      enemy-skin-atlas_17: -4878454042130150411
+      enemy-skin-atlas_18: -5231282785318730969
+      enemy-skin-atlas_19: -8674902600693714943
+      enemy-skin-atlas_2: 500680778646775929
+      enemy-skin-atlas_20: -9007685620728459004
+      enemy-skin-atlas_21: -4255730372141711149
+      enemy-skin-atlas_22: -1690519290029276518
+      enemy-skin-atlas_23: -8280560295577271136
+      enemy-skin-atlas_24: 1018254925171332784
+      enemy-skin-atlas_25: -459169052414732381
+      enemy-skin-atlas_26: -1422033099512242346
+      enemy-skin-atlas_27: 2767383715873356794
+      enemy-skin-atlas_28: 6127086128989820544
+      enemy-skin-atlas_29: 8679788823113481469
+      enemy-skin-atlas_3: -3789035130276937639
+      enemy-skin-atlas_30: 5420756622407621643
+      enemy-skin-atlas_31: -4728539120646254035
+      enemy-skin-atlas_32: 2762395590167434633
+      enemy-skin-atlas_33: -5366673884781028383
+      enemy-skin-atlas_34: -8202858769031523006
+      enemy-skin-atlas_35: -7861705618111521775
+      enemy-skin-atlas_36: 3669258260362580657
+      enemy-skin-atlas_37: -2695355404561803528
+      enemy-skin-atlas_38: 4722701500691147800
+      enemy-skin-atlas_39: 2382404794482794736
+      enemy-skin-atlas_4: 6619979595021658765
+      enemy-skin-atlas_40: -2178329812176752306
+      enemy-skin-atlas_41: -7240859799772315036
+      enemy-skin-atlas_42: 8478413686132483970
+      enemy-skin-atlas_43: 8131133984704655272
+      enemy-skin-atlas_44: 4092680340196054048
+      enemy-skin-atlas_45: -4494101549639820473
+      enemy-skin-atlas_46: 6726891559304716103
+      enemy-skin-atlas_47: 7171399555397452282
+      enemy-skin-atlas_48: 8310940604324533108
+      enemy-skin-atlas_49: -5424429399678583150
+      enemy-skin-atlas_5: 6635264774758477998
+      enemy-skin-atlas_50: -8617114803563746394
+      enemy-skin-atlas_51: -799020321071328626
+      enemy-skin-atlas_52: 12825681757955622
+      enemy-skin-atlas_53: -2139345210212071347
+      enemy-skin-atlas_54: -1400261734907727024
+      enemy-skin-atlas_55: -1846923096593225209
+      enemy-skin-atlas_56: 7001180740403032479
+      enemy-skin-atlas_57: -817301402157628723
+      enemy-skin-atlas_58: 4448636962247098777
+      enemy-skin-atlas_59: 1041043255569683486
+      enemy-skin-atlas_6: 7813421945495761884
+      enemy-skin-atlas_60: -3104274603453044658
+      enemy-skin-atlas_61: -4250660157324907311
+      enemy-skin-atlas_62: -820485690429785872
+      enemy-skin-atlas_63: 4618167120226146983
+      enemy-skin-atlas_64: -2852668152445214457
+      enemy-skin-atlas_65: -1352093835976292386
+      enemy-skin-atlas_66: 424356643760574401
+      enemy-skin-atlas_67: -4385810430479596093
+      enemy-skin-atlas_68: 8974739587185295878
+      enemy-skin-atlas_69: 3918145888703120666
+      enemy-skin-atlas_7: 5131634622403477933
+      enemy-skin-atlas_70: 6998284536372100997
+      enemy-skin-atlas_71: 4195255773358014679
+      enemy-skin-atlas_72: -8121184342277574118
+      enemy-skin-atlas_73: -8579046914151816078
+      enemy-skin-atlas_74: 2107330396106481486
+      enemy-skin-atlas_75: 7689530220186843948
+      enemy-skin-atlas_76: 5938967755930470176
+      enemy-skin-atlas_77: 1582683381208724595
+      enemy-skin-atlas_78: -5808324676884905074
+      enemy-skin-atlas_79: -730080876827602838
+      enemy-skin-atlas_8: -3995713605564488931
+      enemy-skin-atlas_80: 5140165280509854750
+      enemy-skin-atlas_81: 8362904427266419797
+      enemy-skin-atlas_82: 7592743169992588733
+      enemy-skin-atlas_83: 2370609348278293806
+      enemy-skin-atlas_84: 11241228569352727
+      enemy-skin-atlas_85: 7113067460711963092
+      enemy-skin-atlas_86: 4488520346962429768
+      enemy-skin-atlas_87: -3505732580154902166
+      enemy-skin-atlas_88: 4337210186984266622
+      enemy-skin-atlas_9: -2105633837048205434
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

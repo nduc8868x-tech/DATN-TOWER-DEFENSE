@@ -33,7 +33,7 @@ public sealed class BarracksCombat : MonoBehaviour
     {
         Cleanup();tower=source;registry=enemies;level=initialLevel;ChooseRally();
         var labelObject=new GameObject("Squad Status");labelObject.transform.SetParent(transform,false);
-        labelObject.transform.position=transform.position+Vector3.up*.9f;timerLabel=labelObject.AddComponent<TextMesh>();
+        labelObject.transform.position=transform.position+Vector3.up*.9f;timerLabel=labelObject.AddComponent<TextMesh>();labelObject.AddComponent<GameTypography>().role=GameTypography.Role.Body;
         timerLabel.fontSize=40;timerLabel.characterSize=.05f;timerLabel.anchor=TextAnchor.MiddleCenter;timerLabel.color=new Color(.6f,1,.7f);
         ApplyAppearance();
     }

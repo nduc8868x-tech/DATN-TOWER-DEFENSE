@@ -67,7 +67,7 @@ namespace TowerDefense.Ranked
                 () => GuiNavigation.Go("RankedOverview", showLoadingOverlay: false));
 
             var header = FullRect(transform, "Header");
-            Header(header, "CHỌN CHẾ ĐỘ", "MainMenu");
+            Header(header, "CHỌN CHẾ ĐỘ", GuiNavigation.MenuHome);
             // The header arrives at the impact after the two rigid panels meet.
             header.gameObject.SetActive(false);
 
@@ -117,6 +117,7 @@ namespace TowerDefense.Ranked
             if (!GuiNavigation.Go("Difficulty", showLoadingOverlay: false)) return;
             GuiNavigation.PendingLevel = CampaignMapProgress.SceneName;
             GuiNavigation.ReturnScene = "ModeSelect";
+            GuiNavigation.CampaignReturnScene = "ModeSelect";
         }
 
         private void BuildOverview()

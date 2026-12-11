@@ -3122,6 +3122,9 @@ MonoBehaviour:
     container: {fileID: 1370795671}
   initialPreparation: 15
   interWavePreparation: 15
+  maximumPackSize: 5
+  packMemberInterval: 0.12
+  delayBetweenPacks: 1.2
 --- !u!114 &1768148033
 MonoBehaviour:
   m_ObjectHideFlags: 0

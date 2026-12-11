@@ -8,12 +8,15 @@ public sealed class GuiNavigation : MonoBehaviour
     private static GuiNavigation instance;
     public static string PendingLevel="Level01";
     public static string ReturnScene="MainMenu";
+    public static string MenuHome="MainMenu";
+    public static string CampaignReturnScene="ModeSelect";
     public static bool Loading=>instance!=null;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics(){instance=null;PendingLevel="Level01";ReturnScene="MainMenu";}
+    private static void ResetStatics(){instance=null;PendingLevel="Level01";ReturnScene="MainMenu";MenuHome="MainMenu";CampaignReturnScene="ModeSelect";}
     public static bool Go(string scene,TdGuiTheme theme=null, bool useCampaignGate=false, bool showLoadingOverlay=true)
     {
         if(Loading||string.IsNullOrWhiteSpace(scene)||!Application.CanStreamedLevelBeLoaded(scene))return false;
+        if(scene=="MainMenu"||scene==CommandCampUi.SceneName)MenuHome=scene;
         var go=new GameObject("Scene Loading");DontDestroyOnLoad(go);instance=go.AddComponent<GuiNavigation>();instance.StartCoroutine(instance.Load(scene,useCampaignGate,showLoadingOverlay));return true;
     }
     private IEnumerator Load(string scene, bool useCampaignGate, bool showLoadingOverlay)

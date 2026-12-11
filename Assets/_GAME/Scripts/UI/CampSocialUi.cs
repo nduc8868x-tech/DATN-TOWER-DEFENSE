@@ -1,0 +1,154 @@
+using System;
+using System.Collections.Generic;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+public sealed class CampSocialUi : MonoBehaviour
+{
+    [Serializable] public class Friend
+    {public string id,displayName;public bool online;public Texture2D avatar;public Rect uv;}
+    public Friend[] friends;
+    public Button compactChat,compactFriends,outside,friendClose,chatClose,send;
+    public Button[] avatarButtons,tabs;
+    public GameObject friendsPanel,chatPanel,friendsChatPage,messagePage;
+    public InputField search,messageInput;
+    public Text compactLine,chatTitle,status,friendCount;
+    public RectTransform friendContent,chatFriendContent,messageContent;
+    public ScrollRect messageScroll;
+    public GameObject friendRowPrefab;
+    public Font font;
+    string channel="world",recipient;
+    Vector3 friendsScale,chatScale;
+    Coroutine opening;
+    readonly Dictionary<string,List<string>> conversations=new Dictionary<string,List<string>>();
+    public bool FriendsOpen=>friendsPanel.activeSelf;
+    public bool ChatOpen=>chatPanel.activeSelf;
+    public string Recipient=>recipient;
+    public string Channel=>channel;
+    void Start()
+    {
+        friendsScale=friendsPanel.transform.localScale;chatScale=chatPanel.transform.localScale;
+        compactChat.onClick.AddListener(OpenChat);
+        compactFriends.onClick.AddListener(OpenFriends);
+        foreach(var button in avatarButtons)if(button!=null)button.onClick.AddListener(OpenFriends);
+        outside.onClick.AddListener(Collapse);
+        friendClose.onClick.AddListener(Collapse);chatClose.onClick.AddListener(Collapse);
+        tabs[0].onClick.AddListener(()=>SelectChannel("world"));
+        tabs[1].onClick.AddListener(()=>SelectChannel("friends"));
+        tabs[2].onClick.AddListener(()=>SelectChannel("direct"));
+        if(search!=null)search.onValueChanged.AddListener(_=>RenderFriends(friendContent,search.text));
+        messageInput.onSubmit.AddListener(_=>SendDraft());send.onClick.AddListener(SendDraft);
+        RenderFriends(friendContent,"");RenderFriends(chatFriendContent,"");
+        int online=0;foreach(var friend in friends)if(friend.online)online++;
+        friendCount.text=online+" / "+friends.Length+" trực tuyến";
+        compactLine.font=GameTypography.Body;
+        compactLine.resizeTextForBestFit=false;compactLine.fontSize=22;
+        compactLine.verticalOverflow=VerticalWrapMode.Overflow;compactLine.horizontalOverflow=HorizontalWrapMode.Overflow;
+        compactLine.text="Chạm để trò chuyện";
+        SelectChannel("world");Collapse();
+    }
+    public void OpenFriends()
+    {
+        GuiAudio.Click();friendsPanel.SetActive(true);chatPanel.SetActive(false);outside.gameObject.SetActive(true);
+        compactFriends.gameObject.SetActive(false);compactChat.gameObject.SetActive(false);
+        RenderFriends(friendContent,search!=null?search.text:"");
+        AnimateOpen(friendsPanel,friendsScale);
+    }
+    public void OpenChat()
+    {GuiAudio.Click();friendsPanel.SetActive(false);chatPanel.SetActive(true);outside.gameObject.SetActive(true);compactFriends.gameObject.SetActive(false);compactChat.gameObject.SetActive(false);RefreshChat();AnimateOpen(chatPanel,chatScale);}
+    public void Collapse()
+    {if(opening!=null){StopCoroutine(opening);opening=null;}friendsPanel.transform.localScale=friendsScale;chatPanel.transform.localScale=chatScale;friendsPanel.SetActive(false);chatPanel.SetActive(false);outside.gameObject.SetActive(false);compactFriends.gameObject.SetActive(true);compactChat.gameObject.SetActive(true);}
+    void AnimateOpen(GameObject panel,Vector3 scale)
+    {if(opening!=null)StopCoroutine(opening);friendsPanel.transform.localScale=friendsScale;chatPanel.transform.localScale=chatScale;opening=StartCoroutine(Expand(panel.transform,scale));}
+    IEnumerator Expand(Transform panel,Vector3 scale)
+    {float elapsed=0;while(elapsed<.16f){elapsed+=Time.unscaledDeltaTime;panel.localScale=scale*Mathf.Lerp(.67f,1,Mathf.SmoothStep(0,1,elapsed/.16f));yield return null;}panel.localScale=scale;opening=null;}
+    public void OpenDirect(string id)
+    {
+        var friend=Array.Find(friends,f=>f.id==id);if(friend==null)return;
+        recipient=id;channel="direct";OpenChat();
+        compactLine.text="[Tin riêng]  "+friend.displayName;
+        messageInput.ActivateInputField();
+    }
+    public void SelectChannel(string value)
+    {channel=value;RefreshChat();}
+    void RefreshChat()
+    {
+        bool list=channel=="friends";friendsChatPage.SetActive(list);messagePage.SetActive(!list);
+        messageInput.gameObject.SetActive(!list);send.gameObject.SetActive(!list);
+        var friend=Array.Find(friends,f=>f.id==recipient);
+        chatTitle.text=list?"BẠN BÈ":channel=="world"?"THẾ GIỚI":friend!=null?"NHẮN RIÊNG · "+friend.displayName:"TIN NHẮN RIÊNG";
+        status.text=list?"Chọn icon chat cạnh người bạn muốn nhắn.":"Giao diện thử · tin nhắn chỉ hiển thị trên máy này";
+        for(int i=0;i<tabs.Length;i++)
+        {
+            bool selected=i==(channel=="world"?0:list?1:2);
+            tabs[i].GetComponent<Image>().color=selected?new Color(.65f,.72f,.54f,.25f):new Color(21/255f,35/255f,28/255f,.22f);
+        }
+        bool canSend=channel=="world"||(channel=="direct"&&friend!=null);
+        messageInput.interactable=send.interactable=canSend;
+        if(!list)RenderMessages();
+    }
+    string Key=>channel=="direct"?"direct:"+recipient:"world";
+    void SendDraft()
+    {
+        if(!send.interactable)return;
+        string body=messageInput.text.Trim();if(body.Length==0){status.text="Nhập nội dung trước khi gửi.";return;}
+        if(!conversations.TryGetValue(Key,out var messages)){messages=new List<string>();conversations[Key]=messages;}
+        messages.Add(PlayerProgress.DisplayName+": "+body);if(messages.Count>100)messages.RemoveAt(0);
+        messageInput.text="";RenderMessages();
+        compactLine.text=(channel=="world"?"[Thế giới]  ":"[Tin riêng]  ")+body;
+        status.text="Đã gửi thử · chưa kết nối máy chủ chat";
+    }
+    void RenderMessages()
+    {
+        Clear(messageContent);float y=12;
+        bool has=conversations.TryGetValue(Key,out var messages)&&messages.Count>0;
+        if(has)
+        {
+            foreach(var body in messages)
+            {
+                var text=CreateText(messageContent,body,22);var rect=text.rectTransform;
+                rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);
+                rect.sizeDelta=new Vector2(messageContent.rect.width-24,60);
+                float height=Mathf.Max(36,text.preferredHeight+10);rect.sizeDelta=new Vector2(rect.sizeDelta.x,height);rect.anchoredPosition=new Vector2(12,-y);y+=height+8;
+            }
+        }
+        else
+        {
+            var text=CreateText(messageContent,channel=="direct"&&recipient==null?"Mở tab Bạn bè, chọn icon chat để nhắn riêng.":"Chưa có tin nhắn. Bắt đầu cuộc trò chuyện nhé.",22);
+            text.rectTransform.anchorMin=text.rectTransform.anchorMax=new Vector2(0,1);text.rectTransform.pivot=new Vector2(0,1);
+            text.rectTransform.sizeDelta=new Vector2(messageContent.rect.width-24,70);text.rectTransform.anchoredPosition=new Vector2(12,-12);y=90;
+        }
+        messageContent.sizeDelta=new Vector2(messageContent.sizeDelta.x,Mathf.Max(messageScroll.viewport.rect.height,y));
+        Canvas.ForceUpdateCanvases();messageScroll.verticalNormalizedPosition=0;
+    }
+    void RenderFriends(RectTransform content,string filter)
+    {
+        Clear(content);int row=0;
+        foreach(var friend in friends)
+        {
+            if(!string.IsNullOrWhiteSpace(filter)&&friend.displayName.IndexOf(filter,StringComparison.OrdinalIgnoreCase)<0)continue;
+            var go=Instantiate(friendRowPrefab,content,false);go.name="Friend "+friend.id;go.SetActive(true);
+            var rect=(RectTransform)go.transform;rect.anchorMin=rect.anchorMax=new Vector2(.5f,1);rect.pivot=new Vector2(.5f,1);
+            rect.sizeDelta=new Vector2(content.rect.width-12,88);rect.anchoredPosition=new Vector2(0,-row*96-6);
+            var avatar=go.transform.Find("Avatar").GetComponent<RawImage>();avatar.texture=friend.avatar;avatar.uvRect=friend.uv;
+            go.transform.Find("Name").GetComponent<Text>().text=friend.displayName;
+            var state=go.transform.Find("Status").GetComponent<Text>();state.text=friend.online?"● Trực tuyến":"● Ngoại tuyến";
+            state.color=friend.online?new Color32(151,203,92,255):new Color32(181,170,145,255);
+            string id=friend.id;var button=go.transform.Find("Chat").GetComponent<Button>();button.name="Chat";button.onClick.AddListener(()=>OpenDirect(id));row++;
+        }
+        if(row==0)
+        {
+            var text=CreateText(content,"Không tìm thấy bạn bè phù hợp.",22);text.rectTransform.sizeDelta=new Vector2(content.rect.width-24,60);text.rectTransform.anchoredPosition=new Vector2(0,-36);
+        }
+        content.sizeDelta=new Vector2(content.sizeDelta.x,Mathf.Max(96,row*96+12));
+    }
+    Text CreateText(Transform parent,string value,int size)
+    {
+        var text=TdGuiScreen.Label(parent,"Message",value,Vector2.zero,Vector2.zero,size);if(font!=null)text.font=font;
+        text.alignment=TextAnchor.UpperLeft;text.horizontalOverflow=HorizontalWrapMode.Wrap;text.verticalOverflow=VerticalWrapMode.Overflow;text.supportRichText=false;
+        text.color=new Color32(247,226,181,255);return text;
+    }
+    static void Clear(Transform parent)
+    {foreach(Transform child in parent){child.gameObject.SetActive(false);Destroy(child.gameObject);}}
+}

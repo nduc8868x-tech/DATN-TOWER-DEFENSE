@@ -67,7 +67,7 @@ public sealed class LevelsMenu : MonoBehaviour
         if (index < 0 || index >= levels.Length || !(levels[index].unlocked || PlayerProgress.IsUnlocked(index + 1))) return;
         GuiNavigation.PendingLevel=levels[index].sceneName;GuiNavigation.ReturnScene="Levels";Open("Difficulty");
     }
-    private void Close() => Open(mainMenuScene);
+    private void Close() => Open(mainMenuScene=="MainMenu"?GuiNavigation.MenuHome:mainMenuScene);
     private void Open(string sceneName)
     {
         if (loading || string.IsNullOrWhiteSpace(sceneName) || !Application.CanStreamedLevelBeLoaded(sceneName)) return;

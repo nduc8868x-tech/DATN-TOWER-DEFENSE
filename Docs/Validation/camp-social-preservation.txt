@@ -1,0 +1,1 @@
+PASS: 217 existing unrelated components serialized identically before/after. Only Welcome and old Friends 0/1/2 hidden; new social prefab added.

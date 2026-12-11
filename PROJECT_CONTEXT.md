@@ -2,6 +2,46 @@
 
 Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
+## Shop trong Unity — 10/12/2026
+ 
+## Doanh trại chỉ huy — 10/12/2026
+
+11/12: tích hợp chat/Bạn bè mờ đã duyệt bằng CampSocial.prefab, chỉ tắt Welcome và Friends0/1/2 cũ. Đối chiếu217component khác trước/sau giống hệt serialized; giữ ảnh/màu/vị trí/kích thước cụm phải, tiền tệ, Tấn công và nền. Bảng bạn bè nhỏ mở rộng và ẩn cả hai thanh thu gọn, clickngoài/X thu lại. 8bạn mẫu từ avatar assetgame, danh sách cuộn;3tab Thế giới/Bạn bè/Tin riêng, iconchat chọn đúngngười. Tin gửi thử tách theoWorld/người nhận, chỉtrongphiên; chưa cóbackend. Start khôngbuildlayout. CampChatGlyph cầnCanvasRenderer; prefab đã bổ sung và RequireComponent bảo vệ. CampSocialAcceptance kiểmtra pointerraycast, mở/đóng/cuộn/chuyểnngười/gửithử/táchtin và giữRectTransform phầnkhác. Xem Docs/CAMP_SOCIAL_UI.md và Docs/Validation/camp-social-preservation.txt.
+
+Prototype menu Unity: DATN/Prototype/Menu scenes mở MenuPrototypeWindow chạy toàn luồng hoặc16scene menu sẵn có. Dùng playModeStartScene tạm, khôi phục sauStop, không lưu scene đang chỉnh. MenuPrototypeContext chỉ editor đặt ngữ cảnh khi mở riêng màn. MainMenu Play (MenuSceneLink targetModeSelect) vàoCommandCamp; Attack vàoModeSelect. GuiNavigation.MenuHome giữ sảnh gốc quaDifficulty, CampaignReturnScene giữ đườngBack từCampaignMap. News/AboutUs vàShop/Profile dùng đúng nguồn mở, ModeSelect Back vềsảnh gốc. Không chỉnh layout/asset/scene. Kiểm thử43actions PASS, khôi phụcPlayerPrefs người chơi/shop/tên, giữ MainMenu unsaved và hashscene. Chi tiết Docs/MENU_PROTOTYPE.md, Docs/Validation/menu-prototype-tests.txt. Chưa giả lập thư/bạn bè/nhiệm vụ hoặc thanh toán/ghép trận; dùng chức năng sẵn có.
+
+Nền doanh trại chuyển sang prefab môi trường tách lớp: `Camp Layout/Camp Environment`, prefab tổng tại `Assets/_GAME/Prefabs/UI/CommandCamp/CampEnvironment.prefab`. Lều, tháp canh, bàn bản đồ, thùng gỗ, thùng tròn, bếp lửa, cờ, cây và ba đoạn hàng rào là các nested prefab riêng; Image tắt raycast, pivot chân dưới giữa. Terrain sạch không có đồ vật in sẵn; ảnh Background cũ tắt trong scene, vẫn giữ file. Source PNG/atlas alpha trong Art/UI/CommandCamp/Modular, CampSprites.asset giữ các slice; atlas chia theo gutter thực, không chia đều ba cột vì dây lều vượt mốc1/3. HUD đã kiểm tra không đổi transform khi lắp nền mới. Xem Docs/COMMAND_CAMP_PREFABS.md và ảnh command-camp-modular.png.
+
+Hậu kiểm kéo prefab: CommandCampPrefabAcceptance đã dịch riêng21instance trên bản sao preview, chụp từng lượt và xác minh ảnh render thay đổi; ảnh99-all-props-moved-away cho thấy nền đất/cỏ sạch, không hình đồ vật cũ. Play thật đối chiếu tất cả RectTransform dưới Camp Layout (position/sizeDelta/localScale/rotation/anchors/pivot) với scene trước Play: PASS. Clone trước Start được đổi vị trí/kích thước/tỉ lệ toàn bộ21props: PASS sau5frame. Stop khôi phục nguyên bố cục; SHA256CommandCamp vẫn CEE4D1605634F9B1E9DEF884E625564F7F618DD5E9D591F83AE901F0A9423760. Test không lưu scene/prefab và trả về MainMenu đang mở có chỉnh sửa chưa lưu. Ảnh/report: Docs/Validation/CampPrefabDrag/.
+
+Cụm phải đã căn trên scene đang mở, giữ các sửa đổi người dùng: News 300×76, Shop 300×120; Quests/Inventory 144×72, khe ngang/dọc 12, mép phải x770 trên layout1600×900. Shop chữ44, Tin tức34, hai nút phụ26; Tấn công giữ nguyên. Ảnh Unity: Docs/Validation/command-camp-corner.png. Editor CommandCampCornerLayout chỉ chạy theo request hoặc executeMethod, không tự áp layout khi Play.
+
+CommandCampUi.Start chỉ nối hành vi và cập nhật tên/số dư, không gọi Build/Polish khi Play. Polish chỉ dùng lúc authoring trong Editor; không ghi đè kích thước nút, icon, vị trí hay bố cục người dùng đã chỉnh trong scene/prefab.
+
+Sửa NullReference Start do scene đã bỏ Player Name: nhãn tên là tùy chọn, cập nhật số dư độc lập. Avatar mới tên Profile Button được nối vào CommanderProfile (prefab cũ dùng Profile). Thiếu nút báo đúng đường dẫn thay vì làm dừng toàn bộ binding. CommandCampBindingCheck chạy batch Play Mode trên scene thật, kiểm tra Start, Mail/Close và giữ nguyên RectTransform Attack; không lưu scene.
+
+Các nút có scene đích mở trực tiếp: Tấn công→ModeSelect, Hồ sơ→CommanderProfile, Tin tức→News, Cài đặt→Settings, Shop→Shop. Túi đồ/Tháp/Quái mở thẳng Shop ở tab 2/1/0; dấu + mở Shop kèm popup nạp thử. Không còn bước xác nhận trung gian cho các mục này. Hồ sơ và Shop quay về CommandCamp khi vào từ sảnh này. Thư/Sự kiện/Bạn bè/Nhiệm vụ chưa có scene riêng nên giữ thông báo.
+
+Scene mới CommandCamp.unity và prefab CommandCampScreen.prefab theo bố cục doanh trại đã duyệt. Không có nút Chế độ; TẤN CÔNG kích thước 540×108 mở ModeSelect. Shop/Hồ sơ/Tin tức nối scene hiện có; Settings mở overlay; mục chưa có chức năng hiện thông báo. Túi đồ/Tháp/Quái dẫn vào danh mục tương ứng trong Shop. Đây là scene riêng, chưa thay MainMenu mặc định. Background PNG sạch không có chữ/nút ở Art/UI/CommandCamp/background.png, tạo từ ảnh concept bằng imagegen với prompt bỏ toàn bộ HUD, giữ sân đất/lều/hàng rào/cờ/bàn bản đồ/tháp canh/thùng gỗ/bếp lửa và nét 2D phẳng. Các nút là UGUI độc lập, dấu + không có khung.
+
+Popup xác nhận/thông báo dùng khung 500×300, tiêu đề/nội dung/hàng nút căn theo khung nhỏ. Riêng màn chọn ba gói nạp giữ 900×550 để đủ chỗ. ShowModal chọn layout mỗi lần mở, tránh giữ kích thước màn gói nạp khi trở về xác nhận.
+
+Nút nạp ở cạnh số kim cương chỉ hiển thị dấu +, không có khung. Giữ vùng bấm trong suốt 40×43 và callback nạp thử; ApplyArtSet bỏ qua nút này để không gắn lại nền.
+
+Sửa StyleTopup lấy Image qua GetComponent<Image>() thay vì Button.image: targetGraphic của nút + là Text nên Button.image trả null. Kiểm tra hồi quy gọi StyleTopup hai lần và bấm nút + mở popup nạp.
+
+Đã tạo scene riêng Assets/_GAME/Scenes/Shop.unity và prefab chỉnh sửa được Assets/_GAME/Prefabs/UI/Screens/ShopScreen.prefab. Nút SHOP thêm vào MainMenu ở dưới Hồ sơ, không đổi các nút cũ. Shop có ba tab, 18 món, nút giá, xác nhận mua, thiếu tiền, trang bị theo slot, số lượng/dùng vật phẩm, nạp thử ba gói và trở về MainMenu. ShopProgress lưu khóa PlayerPrefs DATN.Shop.v1 riêng với vàng trong trận và PlayerProgress.
+
+Theo yêu cầu làm giống ảnh concept, đã tạo thêm asset bằng imagegen ở Assets/_GAME/Art/UI/ShopCustom: bảng gỗ viền đinh tán, title SHOP, atlas UI trống chữ/giá, tiền tệ, điều hướng và sáu sprite skin tháp mới. ShopArtSet.asset lưu các sprite sub-asset cắt theo alpha từ atlas. ShopCatalog.asset chỉnh tên/giá/mô tả/sprite/slot trong Inspector. Người dùng đã yêu cầu đổi tab đầu từ tháp gốc thành SKIN QUÁI và tự tạo art quái mới. Atlas enemy-skin-atlas.png có sáu biến thể Rừng, Đồng, Lửa, Băng, Sét, Độc, tham chiếu phong cách quái hình đầu trụ/chân nhỏ/chĩa của game. ID enemy-skin-01..06 không chuyển quyền sở hữu tháp cũ; dùng chung slot enemy-appearance-default để chỉ trang bị một skin quái mỗi lần. Tab thứ hai là SKIN THÁP, giữ sáu art mới; tab cuối VẬT PHẨM. Font tiêu đề Oswald Bold và nội dung Roboto Bold có sẵn trong dự án. Không dùng ảnh toàn giao diện có chữ cũ làm nền.
+
+ShopAcceptance đã chạy Play Mode bằng pointer-click events: ba tab, chọn 18 món, mua/hủy đúng tiền, không mua lặp, trang bị, dùng, lưu/reload, thiếu tiền, ba gói nạp thử, Back → MainMenu → SHOP → Close, không có runtime error. Test sao lưu/khôi phục khóa Shop. Đã kiểm tra hai hàng thẻ ở trong viewport và chụp ảnh Unity ở Docs/Validation/shop-unity-*.png. Xem Docs/SHOP_UNITY.md về phạm vi và nguồn asset.
+
+Skin mới hiện là sprite trưng bày, chưa có animation/prefab/đạn gameplay. Dùng vật phẩm mới xử lý số lượng kho thử, chưa áp hiệu ứng trận. Nạp chỉ mô phỏng, tắt Allow Test Topup để vô hiệu hóa cấp tiền thử. Chưa build Windows hay nối backend/thanh toán.
+
+## Prototype Shop — 10/12/2026
+
+Giao diện thử ở Docs/shop-option2-interactive.html, chưa tích hợp Unity. Đã bỏ ảnh chụp toàn giao diện làm nền để tránh khung và chữ trùng phía sau. Nền rừng, bảng gỗ, dây treo và header lấy từ asset Shop. Khung thẻ và các nút là phần tử riêng, hình tháp tạm cắt từ ảnh concept. Prototype có ba tab, 18 món, mua bằng hai loại tiền, trang bị, số lượng vật phẩm, dùng, nạp thử, xác nhận, thiếu tiền và đặt lại dữ liệu. Đã dùng Edge headless điều khiển chuột để bấm 18 thẻ và 18 nút giá, trang bị tháp/skin, dùng vật phẩm, ba gói nạp, hủy mua, quay lại/đóng/mở Shop và đặt lại. Các kiểm tra hoàn tất, không có Runtime exception; đã xem ảnh các tab ở 1024 px và ảnh tổng thể ở 1672 px. Bản inline trong chat được tạo từ cùng nguồn qua Temp/build-shop-inline.cjs. Thiết kế vẫn chờ người dùng duyệt.
+
 ## Hồ sơ Chỉ huy — 10/12/2026
 
 `CommanderProfile.unity` mở từ icon hiệp sĩ ở góc trên trái của MainMenu. Scene MainMenu đặt News, Help và Settings thành hàng trên bên phải. About Us, Google Plus và VK nằm thẳng cột ở hàng dưới, còn Facebook và Twitter đối xứng ở góc dưới trái. Khoảng cách tâm của các nút liền nhau là 122 đơn vị canvas. Đã xem bố cục trong Game View 16:9.
@@ -391,3 +431,11 @@ Cảnh báo wave hậu kiểm9scene:16cụm cảnh báo. Đã chuẩn hóa góc 
 
 Level07 cảnh báo cửa vào hậu kiểm: SplineA bắt đầu cửa dưới, SplineB bắt đầu trên phải. Scene người dùng đặt marker *_A ởtrên phải và *_B ởdưới, nên đã đổi LevelFeedback.routeWarningOffsets: SplineA→marker dưới (*_B), SplineB→marker trên (*_A). Giữ nguyên vịtrí/góc marker, không đổi spline/wave. TênGameObject cũkhông quyếtđịnh tuyến; thamchiếu routeWarningOffsets mới là binding. Bấm icon gọi cảwave; từwave2 cóA+B thì cảhai đường sẽ sinh theo lịch wave.
 
+
+## Typography toàn dự án — 11/12/2026
+
+Người dùng yêu cầu thống nhất font và chú ý phân cấp thông tin. GameTypography dùng Roboto Bold (Display: tiêu đề/nút), Liberation Sans (Body: nội dung/chat/tên/input) và Liberation Sans Bold (Number: số liệu). Font lấy từ asset có sẵn, sao chép vào Resources/Typography cùng giấy phép. Oswald cũ thiếu nhiều glyph tiếng Việt; kiểm tra bằng FontEngine trực tiếp thay vì Font.HasCharacter (có thể tính fallback). TMP dynamic atlas chứa sẵn bộ dấu tiếng Việt. TdGuiScreen.Label tự gắn style, hai nơi tạo TextMesh trong trận cũng dùng bộ chung. Style không chỉnh RectTransform/màu/alignment; outline nội dung giảm còn 0,35 px và số liệu 0,5 px để chữ nhỏ không bết, tiêu đề Camp tối đa 44 để cách thanh tiền; nút/tiêu đề có Best Fit khi cần để vừa khung, cỡ tối đa giữ theo scene.
+
+GameTypographySetup quét 31 scene, 993 thành phần chữ (tính cả prefab/instance), lưu 46 asset và xác nhận toàn bộ RectTransform trước/sau giống nhau. Không chạy các tool dựng lại Camp/Shop, không reset bố cục. Đọc Docs/TYPOGRAPHY.md và Docs/Validation/typography.txt. Kết quả Play kiểm tra riêng trong Docs/Validation/typography-runtime.txt.
+
+Hậu kiểm typography: lượt Play 17 màn menu/Level01 có báo cáo PASS. Lượt mở rộng Level02–09 có ảnh tới Level06 nhưng bị gián đoạn khi Unity mở lại; không coi là PASS đầy đủ. Lượt CampSocialAcceptance sau đổi font dừng ở raycast Close Chat (chưa xác định lỗi UI hay fixture); cần chạy lại bản harness mới có tên đối tượng chặn. Điều khiển cửa sổ Unity hiện timeout, batch không mở được project đang khóa bởi Editor. Đã xóa các request của tác vụ để không tự chạy khi người dùng mở Unity; chưa commit/push.

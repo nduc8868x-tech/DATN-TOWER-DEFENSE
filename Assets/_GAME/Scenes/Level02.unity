@@ -315,7 +315,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
   m_Name: 
-  m_EditorClassIdentifier:
+  m_EditorClassIdentifier: 
   m_ComponentVersion: 2
   m_LightType: 4
   m_BlendStyleIndex: 0
@@ -711,6 +711,9 @@ MonoBehaviour:
     container: {fileID: 1896297321}
   initialPreparation: 15
   interWavePreparation: 15
+  maximumPackSize: 5
+  packMemberInterval: 0.12
+  delayBetweenPacks: 1.2
 --- !u!114 &1768148033
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2403,23 +2406,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2643348043282106728, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: flow
-      value:
+      value: 
       objectReference: {fileID: 1768148031}
     - target: {fileID: 2643348043282106728, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: input
-      value:
+      value: 
       objectReference: {fileID: 1768148039}
     - target: {fileID: 2643348043282106728, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: waves
-      value:
+      value: 
       objectReference: {fileID: 1768148032}
     - target: {fileID: 2643348043282106728, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: builds
-      value:
+      value: 
       objectReference: {fileID: 1768148040}
     - target: {fileID: 2643348043282106728, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: worldCamera
-      value:
+      value: 
       objectReference: {fileID: 546714650}
     - target: {fileID: 3730212386921806972, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: m_Pivot.x
@@ -2503,15 +2506,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4337063334601544513, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: worldCamera
-      value:
+      value: 
       objectReference: {fileID: 546714650}
     - target: {fileID: 4337063334601544513, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: routeWarningOffsets.Array.data[0].route
-      value:
+      value: 
       objectReference: {fileID: 1785031706}
     - target: {fileID: 4337063334601544513, guid: 9616e75b0e252f045a787327c0099a34, type: 3}
       propertyPath: routeWarningOffsets.Array.data[1].route
-      value:
+      value: 
       objectReference: {fileID: 1896297321}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

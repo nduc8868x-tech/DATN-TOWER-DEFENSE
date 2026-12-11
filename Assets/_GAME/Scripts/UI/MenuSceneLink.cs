@@ -16,15 +16,23 @@ public sealed class MenuSceneLink : MonoBehaviour
     private void Open()
     {
         if (loading) return;
-        loading = GuiNavigation.Go(targetScene, showLoadingOverlay: !skipLoadingOverlay);
+        string origin=gameObject.scene.name;
+        string destination=targetScene;
+        // The main menu Play button enters the camp; Attack opens the mode picker.
+        if(origin=="MainMenu"&&targetScene=="ModeSelect")destination=CommandCampUi.SceneName;
+        if(origin=="MainMenu")GuiNavigation.MenuHome="MainMenu";
+        if(targetScene=="MainMenu"&&(origin=="News"||origin=="AboutUs"))
+            destination=GuiNavigation.ReturnScene!=origin?GuiNavigation.ReturnScene:GuiNavigation.MenuHome;
+        loading = GuiNavigation.Go(destination, showLoadingOverlay: !skipLoadingOverlay);
         if (!loading) return;
 
         if (targetScene == "Difficulty" && !string.IsNullOrWhiteSpace(difficultyDestination))
         {
             GuiNavigation.PendingLevel = difficultyDestination;
             GuiNavigation.ReturnScene = gameObject.scene.name;
+            if(difficultyDestination==CampaignMapProgress.SceneName)GuiNavigation.CampaignReturnScene=origin;
         }
-        else if (targetScene == "Settings" || targetScene == "Help")
+        else if (targetScene == "Settings" || targetScene == "Help" || targetScene == "News" || targetScene == "AboutUs" || targetScene == "Shop" || targetScene == "CommanderProfile")
         {
             GuiNavigation.ReturnScene = gameObject.scene.name;
         }

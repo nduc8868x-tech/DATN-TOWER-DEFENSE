@@ -36,8 +36,8 @@ public sealed class TdGuiScreen : MonoBehaviour
     }
     public static Text Label(Transform parent,string name,string text,Vector2 size,Vector2 position,int fontSize=28)
     {
-        var r=Rect(parent,name,size,position);var t=r.gameObject.AddComponent<Text>();t.font=Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");t.text=text;t.fontSize=fontSize;t.color=new Color(1,.88f,.55f);t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
-        var outline=r.gameObject.AddComponent<Outline>();outline.effectColor=new Color(.12f,.05f,0,.8f);outline.effectDistance=new Vector2(1,-1);return t;
+        var r=Rect(parent,name,size,position);var t=r.gameObject.AddComponent<Text>();t.font=GameTypography.Body;t.text=text;t.fontSize=fontSize;t.color=new Color(1,.88f,.55f);t.alignment=TextAnchor.MiddleCenter;t.raycastTarget=false;
+        var outline=r.gameObject.AddComponent<Outline>();outline.effectColor=new Color(.12f,.05f,0,.8f);outline.effectDistance=new Vector2(1,-1);GameTypography.Attach(t);return t;
     }
     public static Button Button(Transform parent,string name,Sprite sprite,Vector2 size,Vector2 position,string caption="")
     {

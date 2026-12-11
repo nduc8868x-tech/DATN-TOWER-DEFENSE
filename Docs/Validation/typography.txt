@@ -1,0 +1,34 @@
+PASS Vietnamese glyphs: Display
+PASS Vietnamese glyphs: Body
+Checked scene: Assets/_GAME/Scenes/AboutUs.unity
+Checked scene: Assets/_GAME/Scenes/CampaignMap.unity
+Checked scene: Assets/_GAME/Scenes/CampaignStageDetails.unity
+Checked scene: Assets/_GAME/Scenes/CombatSandbox.unity
+Checked scene: Assets/_GAME/Scenes/CommandCamp.unity
+Checked scene: Assets/_GAME/Scenes/CommanderProfile.unity
+Checked scene: Assets/_GAME/Scenes/Difficulty.unity
+Checked scene: Assets/_GAME/Scenes/Help.unity
+Checked scene: Assets/_GAME/Scenes/Level01.unity
+Checked scene: Assets/_GAME/Scenes/Level02.unity
+Checked scene: Assets/_GAME/Scenes/Level03.unity
+Checked scene: Assets/_GAME/Scenes/Level04.unity
+Checked scene: Assets/_GAME/Scenes/Level05.unity
+Checked scene: Assets/_GAME/Scenes/Level06.unity
+Checked scene: Assets/_GAME/Scenes/Level07.unity
+Checked scene: Assets/_GAME/Scenes/Level08.unity
+Checked scene: Assets/_GAME/Scenes/Level09.unity
+Checked scene: Assets/_GAME/Scenes/Levels.unity
+Checked scene: Assets/_GAME/Scenes/MainMenu.unity
+Checked scene: Assets/_GAME/Scenes/ModeSelect.unity
+Checked scene: Assets/_GAME/Scenes/New Scene.unity
+Checked scene: Assets/_GAME/Scenes/News.unity
+Checked scene: Assets/_GAME/Scenes/RankedBattle.unity
+Checked scene: Assets/_GAME/Scenes/RankedLeaderboard.unity
+Checked scene: Assets/_GAME/Scenes/RankedLobby.unity
+Checked scene: Assets/_GAME/Scenes/RankedOverview.unity
+Checked scene: Assets/_GAME/Scenes/Registration.unity
+Checked scene: Assets/_GAME/Scenes/SampleScene.unity
+Checked scene: Assets/_GAME/Scenes/Settings.unity
+Checked scene: Assets/_GAME/Scenes/Shop.unity
+Checked scene: Assets/_GAME/Tests/FlowSandbox/FlowSandbox.unity
+PASS: 993 text components; 46 assets saved; every RectTransform unchanged.

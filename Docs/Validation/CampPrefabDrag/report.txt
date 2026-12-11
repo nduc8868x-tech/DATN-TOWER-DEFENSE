@@ -1,0 +1,26 @@
+CommandCamp independent prop drag and runtime layout verification
+PASS drag 1: PalisadeLeft; changed pixels=42150; original transform restored.
+PASS drag 2: PalisadeBack; changed pixels=107097; original transform restored.
+PASS drag 3: PalisadeRight; changed pixels=49295; original transform restored.
+PASS drag 4: Banner; changed pixels=22232; original transform restored.
+PASS drag 5: Banner; changed pixels=20019; original transform restored.
+PASS drag 6: CommanderTent; changed pixels=102468; original transform restored.
+PASS drag 7: Barrels; changed pixels=9145; original transform restored.
+PASS drag 8: MapTable; changed pixels=32840; original transform restored.
+PASS drag 9: Watchtower; changed pixels=55735; original transform restored.
+PASS drag 10: CrateStack; changed pixels=35744; original transform restored.
+PASS drag 11: Barrels; changed pixels=12792; original transform restored.
+PASS drag 12: Campfire; changed pixels=11588; original transform restored.
+PASS drag 13: Tree; changed pixels=12835; original transform restored.
+PASS drag 14: Tree; changed pixels=16900; original transform restored.
+PASS drag 15: Tree; changed pixels=14145; original transform restored.
+PASS drag 16: Tree; changed pixels=27266; original transform restored.
+PASS drag 17: Tree; changed pixels=9657; original transform restored.
+PASS drag 18: Tree; changed pixels=13778; original transform restored.
+PASS drag 19: Tree; changed pixels=19348; original transform restored.
+PASS drag 20: Tree; changed pixels=16739; original transform restored.
+PASS drag 21: Tree; changed pixels=16540; original transform restored.
+PASS: individually moved all 21 instances; captured original terrain after moving every prop offscreen.
+PASS: all authored scene RectTransforms retained after real Play startup.
+PASS: changed positions, sizeDelta and scale of all 21 prop instances retained after cloned screen Start.
+PASS: original scene restored after Stop; no scene/prefab assets saved by acceptance test.

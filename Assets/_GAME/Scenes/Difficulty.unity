@@ -1062,6 +1062,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: Difficulty Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 5905379670758435100, guid: c96e3baae3b87d049b5ce81af210b9cc, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5905379670758435100, guid: c96e3baae3b87d049b5ce81af210b9cc, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7318359851191728349, guid: c96e3baae3b87d049b5ce81af210b9cc, type: 3}
       propertyPath: m_Pivot.x
       value: 0

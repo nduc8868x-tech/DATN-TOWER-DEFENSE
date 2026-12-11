@@ -53,7 +53,8 @@ namespace TowerDefense.Ranked
             var header = Plate(transform, "Header", new Vector2(1504, 82), new Vector2(0, 383), Panel);
             var back = TdGuiScreen.Button(header.transform, "Quay lại", Theme.Get("levels/button_left"),
                 new Vector2(58, 58), new Vector2(-707, 0));
-            back.onClick.AddListener(() => { GuiAudio.Click(); GuiNavigation.Go("MainMenu"); });
+            string returnTo=GuiNavigation.ReturnScene==CommandCampUi.SceneName?CommandCampUi.SceneName:"MainMenu";
+            back.onClick.AddListener(() => { GuiAudio.Click(); GuiNavigation.Go(returnTo); });
             Left(header.transform, "Hồ sơ Chỉ huy", 475, 63, -421, 0, 42, Cream);
 
             var side = TdGuiScreen.Rect(transform, "Profile and navigation", new Vector2(356, 706), new Vector2(-574, -28));

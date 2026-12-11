@@ -1,0 +1,32 @@
+FAIL: System.Exception: unblocked click Close Chat
+  at CampSocialAcceptance.Check (System.Boolean ok, System.String label) [0x00024] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\CampSocialAcceptance.cs:38 
+  at CampSocialAcceptance.Click (UnityEngine.UI.Button button) [0x000b5] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\CampSocialAcceptance.cs:47 
+  at CampSocialAcceptance+<Run>d__13.MoveNext () [0x0054e] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\CampSocialAcceptance.cs:68 
+  at CampSocialAcceptance.Tick () [0x000b2] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\CampSocialAcceptance.cs:34 
+PASS social scene loaded
+PASS collapsed initially
+PASS active button Friends Compact
+PASS unblocked click Friends Compact
+PASS expanded friends replaces compact controls
+PASS active button Chat
+PASS unblocked click Chat
+PASS friend chat icon opens correct recipient
+PASS active button Send
+PASS unblocked click Send
+PASS send private draft
+PASS active button Channel 0
+PASS unblocked click Channel 0
+PASS private message isolated from world
+PASS active button Send
+PASS unblocked click Send
+PASS active button Channel 1
+PASS unblocked click Channel 1
+PASS friends tab shows friend list
+PASS active button Chat
+PASS unblocked click Chat
+PASS second friend opens separate conversation
+PASS friend conversations isolated
+PASS active button Channel 2
+PASS unblocked click Channel 2
+PASS direct tab retains selected friend
+PASS active button Close Chat

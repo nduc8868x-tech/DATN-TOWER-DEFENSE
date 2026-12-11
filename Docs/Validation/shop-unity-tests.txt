@@ -1,0 +1,369 @@
+PASS Shop loaded
+PASS button Tab 0
+PASS category 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS button Viewport/Content/Card 0
+PASS select arrow
+PASS button Viewport/Content/Card 0/Buy
+PASS purchase confirmation arrow
+PASS button Modal/Box/Actions/Action 0
+PASS cancel arrow
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own arrow
+PASS correct currency arrow
+PASS button Detail/Primary
+PASS equip arrow
+PASS button Detail/Primary
+PASS no duplicate arrow
+PASS persist arrow
+PASS button Viewport/Content/Card 1
+PASS select cannon
+PASS button Viewport/Content/Card 1/Buy
+PASS purchase confirmation cannon
+PASS button Modal/Box/Actions/Action 0
+PASS cancel cannon
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own cannon
+PASS correct currency cannon
+PASS button Detail/Primary
+PASS equip cannon
+PASS button Detail/Primary
+PASS no duplicate cannon
+PASS persist cannon
+PASS button Viewport/Content/Card 2
+PASS select magic
+PASS button Viewport/Content/Card 2/Buy
+PASS purchase confirmation magic
+PASS button Modal/Box/Actions/Action 0
+PASS cancel magic
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own magic
+PASS correct currency magic
+PASS button Detail/Primary
+PASS equip magic
+PASS button Detail/Primary
+PASS no duplicate magic
+PASS persist magic
+PASS button Viewport/Content/Card 3
+PASS select frost
+PASS button Viewport/Content/Card 3/Buy
+PASS purchase confirmation frost
+PASS button Modal/Box/Actions/Action 0
+PASS cancel frost
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own frost
+PASS correct currency frost
+PASS button Detail/Primary
+PASS equip frost
+PASS button Detail/Primary
+PASS no duplicate frost
+PASS persist frost
+PASS button Viewport/Content/Card 4
+PASS select lightning
+PASS button Viewport/Content/Card 4/Buy
+PASS purchase confirmation lightning
+PASS button Modal/Box/Actions/Action 0
+PASS cancel lightning
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own lightning
+PASS correct currency lightning
+PASS button Detail/Primary
+PASS equip lightning
+PASS button Detail/Primary
+PASS no duplicate lightning
+PASS persist lightning
+PASS button Viewport/Content/Card 5
+PASS select poison
+PASS button Viewport/Content/Card 5/Buy
+PASS purchase confirmation poison
+PASS button Modal/Box/Actions/Action 0
+PASS cancel poison
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own poison
+PASS correct currency poison
+PASS button Detail/Primary
+PASS equip poison
+PASS button Detail/Primary
+PASS no duplicate poison
+PASS persist poison
+PASS button Tab 1
+PASS category 1
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS button Viewport/Content/Card 0
+PASS select forest
+PASS button Viewport/Content/Card 0/Buy
+PASS purchase confirmation forest
+PASS button Modal/Box/Actions/Action 0
+PASS cancel forest
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own forest
+PASS correct currency forest
+PASS button Detail/Primary
+PASS equip forest
+PASS button Detail/Primary
+PASS no duplicate forest
+PASS persist forest
+PASS button Viewport/Content/Card 1
+PASS select fire
+PASS button Viewport/Content/Card 1/Buy
+PASS purchase confirmation fire
+PASS button Modal/Box/Actions/Action 0
+PASS cancel fire
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own fire
+PASS correct currency fire
+PASS button Detail/Primary
+PASS equip fire
+PASS button Detail/Primary
+PASS no duplicate fire
+PASS persist fire
+PASS button Viewport/Content/Card 2
+PASS select ice
+PASS button Viewport/Content/Card 2/Buy
+PASS purchase confirmation ice
+PASS button Modal/Box/Actions/Action 0
+PASS cancel ice
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own ice
+PASS correct currency ice
+PASS button Detail/Primary
+PASS equip ice
+PASS button Detail/Primary
+PASS no duplicate ice
+PASS persist ice
+PASS button Viewport/Content/Card 3
+PASS select ancient
+PASS button Viewport/Content/Card 3/Buy
+PASS purchase confirmation ancient
+PASS button Modal/Box/Actions/Action 0
+PASS cancel ancient
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own ancient
+PASS correct currency ancient
+PASS button Detail/Primary
+PASS equip ancient
+PASS button Detail/Primary
+PASS no duplicate ancient
+PASS persist ancient
+PASS button Viewport/Content/Card 4
+PASS select venom
+PASS button Viewport/Content/Card 4/Buy
+PASS purchase confirmation venom
+PASS button Modal/Box/Actions/Action 0
+PASS cancel venom
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own venom
+PASS correct currency venom
+PASS button Detail/Primary
+PASS equip venom
+PASS button Detail/Primary
+PASS no duplicate venom
+PASS persist venom
+PASS button Viewport/Content/Card 5
+PASS select steel
+PASS button Viewport/Content/Card 5/Buy
+PASS purchase confirmation steel
+PASS button Modal/Box/Actions/Action 0
+PASS cancel steel
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own steel
+PASS correct currency steel
+PASS button Detail/Primary
+PASS equip steel
+PASS button Detail/Primary
+PASS no duplicate steel
+PASS persist steel
+PASS button Tab 2
+PASS category 2
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 0
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 1
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 2
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 3
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 4
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS card inside viewport Card 5
+PASS button Viewport/Content/Card 0
+PASS select energy
+PASS button Viewport/Content/Card 0/Buy
+PASS purchase confirmation energy
+PASS button Modal/Box/Actions/Action 0
+PASS cancel energy
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own energy
+PASS correct currency energy
+PASS button Detail/Use
+PASS use energy
+PASS persist energy
+PASS button Viewport/Content/Card 1
+PASS select crystal
+PASS button Viewport/Content/Card 1/Buy
+PASS purchase confirmation crystal
+PASS button Modal/Box/Actions/Action 0
+PASS cancel crystal
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own crystal
+PASS correct currency crystal
+PASS button Detail/Use
+PASS use crystal
+PASS persist crystal
+PASS button Viewport/Content/Card 2
+PASS select starter
+PASS button Viewport/Content/Card 2/Buy
+PASS purchase confirmation starter
+PASS button Modal/Box/Actions/Action 0
+PASS cancel starter
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own starter
+PASS correct currency starter
+PASS button Detail/Use
+PASS use starter
+PASS persist starter
+PASS button Viewport/Content/Card 3
+PASS select heal
+PASS button Viewport/Content/Card 3/Buy
+PASS purchase confirmation heal
+PASS button Modal/Box/Actions/Action 0
+PASS cancel heal
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own heal
+PASS correct currency heal
+PASS button Detail/Use
+PASS use heal
+PASS persist heal
+PASS button Viewport/Content/Card 4
+PASS select star
+PASS button Viewport/Content/Card 4/Buy
+PASS purchase confirmation star
+PASS button Modal/Box/Actions/Action 0
+PASS cancel star
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own star
+PASS correct currency star
+PASS button Detail/Use
+PASS use star
+PASS persist star
+PASS button Viewport/Content/Card 5
+PASS select boost
+PASS button Viewport/Content/Card 5/Buy
+PASS purchase confirmation boost
+PASS button Modal/Box/Actions/Action 0
+PASS cancel boost
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS own boost
+PASS correct currency boost
+PASS button Detail/Use
+PASS use boost
+PASS persist boost
+PASS button Detail/Primary
+PASS button Modal/Box/Actions/Action 1
+PASS insufficient balance
+PASS button Modal/Box/Actions/Action 1
+PASS button Modal/Box/Packs/Pack 100
+PASS button Modal/Box/Actions/Action 0
+PASS cancel topup 100
+PASS button Modal/Box/Packs/Pack 100
+PASS button Modal/Box/Actions/Action 1
+PASS topup 100
+PASS button Modal/Box/Packs/Pack 500
+PASS button Modal/Box/Actions/Action 0
+PASS cancel topup 500
+PASS button Modal/Box/Packs/Pack 500
+PASS button Modal/Box/Actions/Action 1
+PASS topup 500
+PASS button Modal/Box/Packs/Pack 1200
+PASS button Modal/Box/Actions/Action 0
+PASS cancel topup 1200
+PASS button Modal/Box/Packs/Pack 1200
+PASS button Modal/Box/Actions/Action 1
+PASS topup 1200
+PASS reject negative topup
+PASS navigation scenes registered
+PASS button Back
+PASS back to MainMenu
+PASS MainMenu Shop button
+PASS MainMenu opens Shop
+PASS button Close
+PASS close to MainMenu
+COMPLETE: 18 items, 3 tabs, buy/cancel/equip/use/reload, insufficient funds, all test packs, real back/open/close navigation. Shop save restored.
+PASS runtime errors = 0
