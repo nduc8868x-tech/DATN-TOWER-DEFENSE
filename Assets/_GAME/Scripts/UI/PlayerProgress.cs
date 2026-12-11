@@ -113,6 +113,7 @@ public static class PlayerProgress
 
     public static void SignOut()
     {
+        MainMenuAuthUi.ClearSession();
         PlayerPrefs.DeleteKey(InGameNameKey);
         Data.signedOut = true;
         Store();

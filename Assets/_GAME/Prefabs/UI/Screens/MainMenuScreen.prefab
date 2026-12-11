@@ -1685,7 +1685,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: admim123
+  m_Text: Đăng nhập
 --- !u!114 &6304000000000000005
 MonoBehaviour:
   m_ObjectHideFlags: 0

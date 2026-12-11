@@ -20,6 +20,7 @@ public sealed class CampSocialUi : MonoBehaviour
     public Font font;
     string channel="world",recipient;
     Vector3 friendsScale,chatScale;
+    Vector2 chatPosition;
     Coroutine opening;
     readonly Dictionary<string,List<string>> conversations=new Dictionary<string,List<string>>();
     public bool FriendsOpen=>friendsPanel.activeSelf;
@@ -29,6 +30,11 @@ public sealed class CampSocialUi : MonoBehaviour
     void Start()
     {
         friendsScale=friendsPanel.transform.localScale;chatScale=chatPanel.transform.localScale;
+        chatPosition=((RectTransform)chatPanel.transform).anchoredPosition;
+        var chatImage=chatPanel.GetComponent<Image>();
+        chatImage.color=new Color(chatImage.color.r,chatImage.color.g,chatImage.color.b,.78f);
+        var border=chatPanel.GetComponent<Outline>()??chatPanel.AddComponent<Outline>();
+        border.effectColor=new Color(1f,.84f,.55f,.95f);border.effectDistance=new Vector2(3,-3);
         compactChat.onClick.AddListener(OpenChat);
         compactFriends.onClick.AddListener(OpenFriends);
         foreach(var button in avatarButtons)if(button!=null)button.onClick.AddListener(OpenFriends);
@@ -50,15 +56,16 @@ public sealed class CampSocialUi : MonoBehaviour
     }
     public void OpenFriends()
     {
-        GuiAudio.Click();friendsPanel.SetActive(true);chatPanel.SetActive(false);outside.gameObject.SetActive(true);
-        compactFriends.gameObject.SetActive(false);compactChat.gameObject.SetActive(false);
+        GuiAudio.Click();((RectTransform)chatPanel.transform).anchoredPosition=chatPosition;friendsPanel.SetActive(true);chatPanel.SetActive(false);outside.gameObject.SetActive(true);
+        compactFriends.gameObject.SetActive(false);compactChat.gameObject.SetActive(true);
+        outside.transform.SetAsLastSibling();compactChat.transform.SetAsLastSibling();friendsPanel.transform.SetAsLastSibling();
         RenderFriends(friendContent,search!=null?search.text:"");
         AnimateOpen(friendsPanel,friendsScale);
     }
     public void OpenChat()
-    {GuiAudio.Click();friendsPanel.SetActive(false);chatPanel.SetActive(true);outside.gameObject.SetActive(true);compactFriends.gameObject.SetActive(false);compactChat.gameObject.SetActive(false);RefreshChat();AnimateOpen(chatPanel,chatScale);}
+    {GuiAudio.Click();friendsPanel.SetActive(false);chatPanel.SetActive(true);outside.gameObject.SetActive(true);compactFriends.gameObject.SetActive(true);compactChat.gameObject.SetActive(false);var friendRect=(RectTransform)compactFriends.transform;var chatRect=(RectTransform)chatPanel.transform;float scale=.75f;float left=friendRect.anchoredPosition.x-friendRect.rect.width*.5f;float top=friendRect.anchoredPosition.y-friendRect.rect.height*.5f-20;chatRect.anchoredPosition=new Vector2(left+chatRect.rect.width*scale*.5f,top-chatRect.rect.height*scale*.5f);outside.transform.SetAsLastSibling();compactFriends.transform.SetAsLastSibling();chatPanel.transform.SetAsLastSibling();RefreshChat();AnimateOpen(chatPanel,chatScale*scale);}
     public void Collapse()
-    {if(opening!=null){StopCoroutine(opening);opening=null;}friendsPanel.transform.localScale=friendsScale;chatPanel.transform.localScale=chatScale;friendsPanel.SetActive(false);chatPanel.SetActive(false);outside.gameObject.SetActive(false);compactFriends.gameObject.SetActive(true);compactChat.gameObject.SetActive(true);}
+    {if(opening!=null){StopCoroutine(opening);opening=null;}friendsPanel.transform.localScale=friendsScale;chatPanel.transform.localScale=chatScale;((RectTransform)chatPanel.transform).anchoredPosition=chatPosition;friendsPanel.SetActive(false);chatPanel.SetActive(false);outside.gameObject.SetActive(false);compactFriends.gameObject.SetActive(true);compactChat.gameObject.SetActive(true);}
     void AnimateOpen(GameObject panel,Vector3 scale)
     {if(opening!=null)StopCoroutine(opening);friendsPanel.transform.localScale=friendsScale;chatPanel.transform.localScale=chatScale;opening=StartCoroutine(Expand(panel.transform,scale));}
     IEnumerator Expand(Transform panel,Vector3 scale)

@@ -1,5 +1,9 @@
 # DATN Tower Defense — ngữ cảnh dự án và hướng dẫn làm level tiếp theo
 
+## MainMenu authentication UI — 11/12/2026
+
+MainMenu dùng bảng tên gỗ hiện có làm nút Đăng nhập khi chưa có phiên auth thử; sau đăng nhập hiện tên chỉ huy. `MainMenuAuthUi` tạo overlay trên Canvas lúc chạy, không chỉnh RectTransform/nền/các nút đã căn. Có Đăng nhập, Đăng ký email, xác minh mã, quên mật khẩu, mật khẩu mới, đăng nhập lại, tài khoản và đăng xuất. Ở giai đoạn giao diện, các nút xác nhận cho đi tiếp với dữ liệu thử; không gửi email, không xác minh mã, không lưu mật khẩu hay kết nối database. `PlayerProgress` lưu tên/email đã nhập và trạng thái đăng xuất để các scene khác hiển thị; cờ phiên thử nằm ở PlayerPrefs. Play vẫn vào CommandCamp như trước. Build C# qua csproj tạm với .NET Framework 4.8: 0 errors; Unity batchmode thoát mã 1 ở Licensing Client nên chưa kiểm tra Play trực tiếp. Không chỉnh MainMenu.unity.
+
 Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
 ## Shop trong Unity — 10/12/2026
