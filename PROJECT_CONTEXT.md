@@ -1,5 +1,13 @@
 # DATN Tower Defense — ngữ cảnh dự án và hướng dẫn làm level tiếp theo
 
+## Photon Fusion cho đấu hạng online — 11/12/2026
+
+`RankedSession` đã chuyển matchmaking và phòng riêng từ TCP Loopback sang Photon Fusion 2: tìm trận 1v1 dùng `AutoHostOrClient`, `PlayerCount=2` và session properties lọc theo nhóm Elo/phiên bản; phòng riêng dùng session ẩn có mã 5 số. JSON handshake/lệnh/state trận hiện được chuyển bằng Fusion Reliable Data. Giữ host mô phỏng `RankedRules` để hai bên dùng cùng trạng thái và không đổi scene/layout. Runner tồn tại qua Lobby → RankedBattle và shutdown khi hủy/rời trận. UI phòng đấu ghi rõ kết nối Photon. Biên dịch Assembly-CSharp bằng Roslyn với response file của Unity: 0 lỗi, 1 cảnh báo API `SimulationMessagePtr` obsolete do callback Fusion bắt buộc. Cần chạy Unity Play Mode với hai client/máy để xác nhận ghép trận, phòng mã, accept/decline, đồng bộ state, disconnect và back; chưa kiểm tra runtime trong lượt sửa này do Unity Editor chưa chạy. Xếp hạng và kết quả hiện vẫn lưu cục bộ, chưa có backend xác thực, chống gian lận hay lưu Elo server-side. App ID/Fusion Hub settings do người dùng import/tạo sẵn.
+
+## Kết quả online 1v1 — 11/12/2026
+
+`RankedBattleUi` dùng kết quả thắng/thua hai cột từ trận xếp hạng: tên và Elo mỗi bên, số tháp xây, máu nhà, thời lượng thực tế. Nền mờ là chính chiến trường lúc trận kết thúc (terrain/tower đang hiển thị), không dùng MainMenu. Khung gỗ, nút lấy từ `TdGuiTheme` (`win/table`, `failed/table`, `shop/button_empty`); chỉ một nút VỀ SẢNH gọi `RankedSession.ReturnToLobby`. Hộp xác nhận rời trận cũ giữ nguyên. Không thêm chỉ số quái hạ/sát thương vì `RankedState` chưa lưu các số đó. Kiểm tra biên dịch C# 0 lỗi bằng .NET Framework 4.8; chưa chạy Play Mode Unity trong tác vụ này.
+
 ## MainMenu authentication UI — 11/12/2026
 
 MainMenu dùng bảng tên gỗ hiện có làm nút Đăng nhập khi chưa có phiên auth thử; sau đăng nhập hiện tên chỉ huy. `MainMenuAuthUi` tạo overlay trên Canvas lúc chạy, không chỉnh RectTransform/nền/các nút đã căn. Có Đăng nhập, Đăng ký email, xác minh mã, quên mật khẩu, mật khẩu mới, đăng nhập lại, tài khoản và đăng xuất. Ở giai đoạn giao diện, các nút xác nhận cho đi tiếp với dữ liệu thử; không gửi email, không xác minh mã, không lưu mật khẩu hay kết nối database. `PlayerProgress` lưu tên/email đã nhập và trạng thái đăng xuất để các scene khác hiển thị; cờ phiên thử nằm ở PlayerPrefs. Play vẫn vào CommandCamp như trước. Build C# qua csproj tạm với .NET Framework 4.8: 0 errors; Unity batchmode thoát mã 1 ở Licensing Client nên chưa kiểm tra Play trực tiếp. Không chỉnh MainMenu.unity.

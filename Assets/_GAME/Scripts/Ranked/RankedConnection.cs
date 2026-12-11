@@ -1,83 +1,73 @@
 using System;
 using System.Collections.Concurrent;
-using System.IO;
-using System.Net.Sockets;
 using System.Text;
-using System.Threading;
+using Fusion;
+using Fusion.Sockets;
 
 namespace TowerDefense.Ranked
 {
+    /// <summary>Reliable JSON message channel carried by the current Photon Fusion session.</summary>
     internal sealed class RankedConnection : IDisposable
     {
         private const int MaxMessage = 131072;
         private const int MaxPending = 48;
         private static readonly Encoding Utf8 = new UTF8Encoding(false, true);
-        private readonly TcpClient client;
-        private readonly NetworkStream stream;
+        private static readonly ReliableKey MessageKey = ReliableKey.FromInts(0x445444, 1, 0, 0);
+        private readonly NetworkRunner runner;
         private readonly ConcurrentQueue<string> inbox = new ConcurrentQueue<string>();
+        private readonly ConcurrentQueue<byte[]> outgoing = new ConcurrentQueue<byte[]>();
+        private PlayerRef remote;
         private volatile bool closed;
         public bool Closed => closed;
 
-        public RankedConnection(TcpClient client)
+        public RankedConnection(NetworkRunner runner)
         {
-            this.client = client;
-            client.NoDelay = true;
-            client.SendTimeout = 150;
-            stream = client.GetStream();
-            new Thread(Read) { IsBackground = true, Name = "Ranked connection" }.Start();
+            this.runner = runner;
         }
 
         public bool TryRead(out string data) => inbox.TryDequeue(out data);
 
-        public void Send(string data)
+        public void SetRemote(PlayerRef player)
         {
-            if (closed) return;
-            try
-            {
-                var bytes = Utf8.GetBytes(data + "\n");
-                if (bytes.Length <= MaxMessage) stream.Write(bytes, 0, bytes.Length);
-            }
-            catch (Exception error) when (error is IOException || error is ObjectDisposedException || error is SocketException)
-            {
-                Dispose();
-            }
+            remote = player;
+            Flush();
         }
 
-        private void Read()
+        public void Receive(ReadOnlySpan<byte> data)
         {
-            try
-            {
-                using (var message = new MemoryStream())
-                {
-                    var buffer = new byte[4096];
-                    int size;
-                    while (!closed && (size = stream.Read(buffer, 0, buffer.Length)) > 0)
-                    {
-                        for (int i = 0; i < size; i++)
-                        {
-                            if (buffer[i] != '\n')
-                            {
-                                if (message.Length >= MaxMessage) return;
-                                message.WriteByte(buffer[i]);
-                                continue;
-                            }
+            if (closed || data.Length > MaxMessage || inbox.Count >= MaxPending) return;
+            try { inbox.Enqueue(Utf8.GetString(data.ToArray())); }
+            catch (DecoderFallbackException) { closed = true; }
+        }
 
-                            if (inbox.Count >= MaxPending) return;
-                            inbox.Enqueue(Utf8.GetString(message.GetBuffer(), 0, (int)message.Length));
-                            message.SetLength(0);
-                        }
-                    }
+        public void Send(string data)
+        {
+            if (closed || string.IsNullOrEmpty(data)) return;
+            byte[] bytes = Utf8.GetBytes(data);
+            if (bytes.Length > MaxMessage || outgoing.Count >= MaxPending) return;
+            outgoing.Enqueue(bytes);
+            Flush();
+        }
+
+        public void Flush()
+        {
+            if (closed || !runner || !runner.IsRunning || (runner.IsServer && !remote.IsRealPlayer)) return;
+            while (outgoing.TryDequeue(out var bytes))
+            {
+                try
+                {
+                    if (runner.IsServer) runner.SendReliableDataToPlayer(remote, MessageKey, bytes);
+                    else runner.SendReliableDataToServer(MessageKey, bytes);
                 }
+                catch (Exception) { closed = true; return; }
             }
-            catch (Exception error) when (error is IOException || error is ObjectDisposedException ||
-                                          error is SocketException || error is DecoderFallbackException) { }
-            finally { Dispose(); }
         }
 
         public void Dispose()
         {
             closed = true;
-            client.Close();
+            while (inbox.TryDequeue(out _)) { }
+            while (outgoing.TryDequeue(out _)) { }
         }
     }
 }

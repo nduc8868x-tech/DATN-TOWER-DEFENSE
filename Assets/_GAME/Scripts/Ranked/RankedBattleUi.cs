@@ -341,10 +341,7 @@ namespace TowerDefense.Ranked
             if (overlay == null)
             {
                 string title = state.winner == -1 ? "HÒA" : state.winner == session.Side ? "CHIẾN THẮNG" : "THẤT BẠI";
-                string summary = state.forfeited ? "Trận kết thúc vì một người chơi rời trận." : $"Máu nhà còn lại   {me.hp} – {opponent.hp}";
-                string delta = me.ratingChange > 0 ? "+" + me.ratingChange : me.ratingChange.ToString();
-                string standing = state.rated ? $"Điểm hạng  {delta}   ·   Tổng  {me.rating}" : "Trận qua ID phòng · Không tính Elo";
-                Dialog(title, $"{summary}\n{standing}", false);
+                ShowMatchResult(state, title);
             }
         }
 
@@ -538,6 +535,61 @@ namespace TowerDefense.Ranked
                 });
             }
             else Control(panel, "Return to Lobby", "VỀ SẢNH 1V1", new Vector2(254, 57), new Vector2(0, -104), session.ReturnToLobby);
+        }
+
+        private void ShowMatchResult(RankedState state, string title)
+        {
+            var root = TdGuiScreen.Rect(transform, "Online Match Result", ViewSize, Vector2.zero);
+            overlay = root;
+            // Keep the final battlefield visible behind the result, including the built towers.
+            Plate(root, "Battlefield Dim", new Vector2(5000, 3000), Vector2.zero,
+                new Color(.025f, .035f, .025f, .72f)).raycastTarget = true;
+            bool victory = state.winner == session.Side;
+            string art = victory ? "win/" : "failed/";
+            var frame = TdGuiScreen.Picture(root, "Wood Result Board", Theme.Get(art + "table"),
+                new Vector2(1230, 740), Vector2.zero);
+            frame.raycastTarget = true;
+            Caption(root, "Result Title", title, new Vector2(930, 94), new Vector2(0, 298), 69,
+                victory ? new Color32(255, 213, 112, 255) : new Color32(231, 188, 163, 255));
+            Caption(root, "Result Mode", state.rated ? "ĐẤU HẠNG 1V1" : "PHÒNG RIÊNG 1V1",
+                new Vector2(620, 42), new Vector2(0, 230), 25, Cream);
+
+            string duration = $"{state.tick / RankedRules.Rate / 60:00}:{state.tick / RankedRules.Rate % 60:00}";
+            ResultSide(root, state.players[session.Side], -286, state.rated, duration);
+            ResultSide(root, state.players[1 - session.Side], 286, state.rated, duration);
+            Caption(root, "Versus", "VS", new Vector2(108, 70), new Vector2(0, 0), 43, Cream);
+            if (state.forfeited)
+                Caption(root, "Forfeit Note", "TRẬN KẾT THÚC DO MỘT NGƯỜI RỜI TRẬN",
+                    new Vector2(840, 33), new Vector2(0, -258), 20, Cream);
+            var back = TdGuiScreen.Button(root, "Return to Lobby", Theme.Get("shop/button_empty"),
+                new Vector2(320, 76), new Vector2(0, -323));
+            Caption(back.transform, "Caption", "VỀ SẢNH", new Vector2(282, 63), Vector2.zero, 31, Cream);
+            back.onClick.AddListener(() => { GuiAudio.Click(); session.ReturnToLobby(); });
+        }
+
+        private static void ResultSide(Transform root, RankedPlayer player, float x, bool rated, string duration)
+        {
+            Plate(root, player.name + " Card Border", new Vector2(492, 390), new Vector2(x, -25),
+                new Color32(185, 149, 93, 255));
+            Plate(root, player.name + " Card", new Vector2(482, 380), new Vector2(x, -25),
+                new Color32(223, 188, 134, 250));
+            var dark = new Color32(66, 37, 20, 255);
+            Caption(root, player.name + " Name", player.name, new Vector2(440, 55),
+                new Vector2(x, 134), 36, dark);
+            string delta = player.ratingChange > 0 ? "+" + player.ratingChange : player.ratingChange.ToString();
+            string[] labels = { "Elo", "Tháp xây", "Máu nhà", "Thời gian" };
+            int towers = 0;
+            foreach (int level in player.levels) if (level > 0) towers++;
+            string[] values = { rated ? $"{player.rating}  ({delta})" : "Không tính Elo",
+                towers.ToString(), player.hp + "/20", duration };
+            for (int i = 0; i < labels.Length; i++)
+            {
+                float y = 63 - i * 76;
+                Caption(root, player.name + " " + labels[i], labels[i], new Vector2(190, 50),
+                    new Vector2(x - 129, y), 25, dark, TextAnchor.MiddleLeft);
+                Caption(root, player.name + " Value " + i, values[i], new Vector2(235, 50),
+                    new Vector2(x + 113, y), 26, dark, TextAnchor.MiddleRight);
+            }
         }
     }
 }

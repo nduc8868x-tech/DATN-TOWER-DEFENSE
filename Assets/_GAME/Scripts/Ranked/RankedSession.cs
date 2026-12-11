@@ -1,16 +1,17 @@
 using System;
-using System.Net;
-using System.Net.Sockets;
+using System.Collections.Generic;
+using Fusion;
+using Fusion.Sockets;
+using Photon.Realtime;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace TowerDefense.Ranked
 {
-    public sealed class RankedSession : MonoBehaviour
+    public sealed class RankedSession : MonoBehaviour, INetworkRunnerCallbacks
     {
-        public const int Port = 47829;
         private const int ProtocolVersion = 6;
-        private const int QueuePort = Port + 1, FirstRoomPort = 48000, LastRoomPort = 48999;
+        private const int FirstRoomCode = 10000, LastRoomCode = 99999;
         private const int RatingWindow = 200, ConfirmSeconds = 12;
         private const string Lobby = "RankedLobby", Battle = "RankedBattle";
         [Serializable]
@@ -25,7 +26,7 @@ namespace TowerDefense.Ranked
         public RankedState State { get; private set; }
         public int Side { get; private set; }
         public string Status { get; private set; }
-        public bool Busy => searching || listener != null || connection != null || pending != null || starting;
+        public bool Busy => searching || runner != null || starting || startTask != null || disconnecting;
         public bool Starting => starting;
         public bool Ready => State != null && localReady && remoteReady;
         public bool Searching => searching;
@@ -44,16 +45,19 @@ namespace TowerDefense.Ranked
             ? 1 + (int)(Time.realtimeSinceStartupAsDouble - roomReadyAt)
             : 0;
         public int ConfirmationSeconds => Mathf.Max(0, Mathf.CeilToInt(timeout - Time.realtimeSinceStartup));
-        private enum Admission { Legacy, Queue, Private }
+        private enum Admission { Queue, Private }
         private Admission admission;
         private bool searching, peerAccepted, pendingBattle;
         private string opponentName;
         private bool host, starting, localReady, remoteReady, resultSent;
+        private bool helloSent;
         private RankedRules rules;
         private RankedConnection connection;
-        private TcpListener listener;
-        private TcpClient pending;
-        private Task connecting;
+        private NetworkRunner runner;
+        private PlayerRef remotePlayer;
+        private Task<StartGameResult> startTask;
+        private Task shutdownTask;
+        private bool disconnecting;
         private float timeout, nextSnapshot, retryAt;
         private double lastTime, elapsed, roomReadyAt;
         private string playerName;
@@ -71,7 +75,12 @@ namespace TowerDefense.Ranked
             return Current;
         }
 
-        public bool Open(string name, bool asHost) => OpenRoom(name, asHost, Port, Admission.Legacy);
+        public bool Open(string name, bool asHost)
+        {
+            if (asHost) return CreateRoom(name);
+            Status = "Nhập mã phòng để tham gia.";
+            return false;
+        }
 
         public bool FindMatch(string name)
         {
@@ -79,23 +88,25 @@ namespace TowerDefense.Ranked
             admission = Admission.Queue;
             searching = true;
             retryAt = 0;
-            Status = $"Đang tìm đối thủ cùng máy (chênh tối đa {RatingWindow} Elo)…";
+            Status = $"Đang tìm đối thủ trên Photon (chênh tối đa {RatingWindow} Elo)…";
+            BeginRankedQueue();
             return true;
         }
 
         public bool CreateRoom(string name)
         {
             bool useDefault = string.IsNullOrWhiteSpace(name);
-            return OpenRoom(useDefault ? "Chủ phòng" : name, true, 0, Admission.Private, rememberName: !useDefault);
+            return OpenRoom(useDefault ? "Chủ phòng" : name, true, UnityEngine.Random.Range(FirstRoomCode, LastRoomCode + 1),
+                Admission.Private, rememberName: !useDefault);
         }
 
         public bool JoinRoom(string name, string code)
         {
             if (Busy) return false;
             if (code == null || code.Trim().Length != 5 || !int.TryParse(code.Trim(), out int room) ||
-                room < FirstRoomPort || room > LastRoomPort)
+                room < FirstRoomCode || room > LastRoomCode)
             {
-                Status = "Nhập ID 5 số do phòng trên máy này cấp.";
+                Status = "Nhập ID phòng 5 số do chủ phòng gửi.";
                 return false;
             }
             var profileName = NormalizeName(name);
@@ -157,75 +168,58 @@ namespace TowerDefense.Ranked
             if (!SetPlayer(name, rememberName)) return false;
             admission = mode;
             host = asHost;
-            Side = host ? 0 : 1;
+            Side = asHost ? 0 : 1;
+            RoomId = mode == Admission.Private ? port : 0;
+            string sessionName = mode == Admission.Private ? PrivateSessionName(port) : "";
+            BeginFusionStart(asHost ? GameMode.Host : GameMode.Client, sessionName,
+                mode == Admission.Private ? "Đang tạo phòng Photon…" : "Đang kết nối phòng Photon…");
+            return true;
+        }
+
+        private static string PrivateSessionName(int roomCode) => $"datn-private-{roomCode}";
+
+        private void BeginRankedQueue()
+        {
+            if (!searching || runner != null || startTask != null || disconnecting || Time.realtimeSinceStartup < retryAt) return;
+            BeginFusionStart(GameMode.AutoHostOrClient, null, "Đang kết nối máy chủ Photon…", matchmaking: true);
+        }
+
+        private void BeginFusionStart(GameMode mode, string sessionName, string connectingStatus, bool matchmaking = false)
+        {
+            if (runner != null || startTask != null || disconnecting)
+            {
+                Status = "Đang đóng kết nối Photon cũ…";
+                return;
+            }
             try
             {
-                if (host)
+                Application.runInBackground = true;
+                runner = new GameObject("Photon Ranked Runner").AddComponent<NetworkRunner>();
+                runner.ProvideInput = true;
+                runner.AddCallbacks(this);
+                var args = new StartGameArgs
                 {
-                    if (mode == Admission.Private)
+                    GameMode = mode,
+                    SessionName = sessionName,
+                    PlayerCount = 2,
+                    IsOpen = true,
+                    IsVisible = matchmaking,
+                    MatchmakingMode = MatchmakingMode.FillRoom,
+                    CustomLobbyName = matchmaking ? "DATN_Ranked_1v1" : null,
+                    SessionProperties = matchmaking ? new Dictionary<string, SessionProperty>
                     {
-                        for (int attempt = 0; attempt < 16 && listener == null; attempt++)
-                        {
-                            port = UnityEngine.Random.Range(FirstRoomPort, LastRoomPort + 1);
-                            try { StartListener(port); }
-                            catch (SocketException error) when (error.SocketErrorCode == SocketError.AddressAlreadyInUse) { }
-                        }
-                        if (listener == null)
-                        {
-                            Fail("Chưa tạo được ID phòng. Thử lại.");
-                            return false;
-                        }
-                        RoomId = port;
-                    }
-                    else StartListener(port);
-                    Status = "Đang chờ người chơi thứ hai trên máy này…";
-                }
-                else
-                {
-                    Connect(port);
-                    if (mode == Admission.Private) RoomId = port;
-                    Status = "Đang kết nối đến phòng…";
-                }
-                return true;
+                        { "ratingBand", (SessionProperty)Mathf.Max(0, Rating(playerName) / RatingWindow) },
+                        { "protocol", (SessionProperty)ProtocolVersion }
+                    } : null
+                };
+                startTask = runner.StartGame(args);
+                timeout = Time.realtimeSinceStartup + 30f;
+                Status = connectingStatus;
             }
-            catch (SocketException)
+            catch (Exception error)
             {
-                Fail("Không mở được cổng phòng. Kiểm tra phiên game còn lại.");
-                return false;
-            }
-        }
-
-        private void StartListener(int port)
-        {
-            var opening = new TcpListener(IPAddress.Loopback, port);
-            opening.ExclusiveAddressUse = true;
-            try { opening.Start(1); }
-            catch (SocketException) { opening.Stop(); throw; }
-            listener = opening;
-        }
-
-        private void Connect(int port)
-        {
-            pending = new TcpClient(AddressFamily.InterNetwork);
-            connecting = pending.ConnectAsync(IPAddress.Loopback, port);
-            timeout = Time.realtimeSinceStartup + 5;
-        }
-
-        private void SeekLocalPeer()
-        {
-            if (!searching || listener != null || pending != null || connection != null ||
-                Time.realtimeSinceStartup < retryAt) return;
-            try
-            {
-                StartListener(QueuePort);
-                host = true;
-                Side = 0;
-            }
-            catch (SocketException error) when (error.SocketErrorCode == SocketError.AddressAlreadyInUse)
-            {
-                host = false;
-                Side = 1;
-                Connect(QueuePort);
+                Debug.LogWarning($"Photon ranked session could not start: {error.Message}");
+                Fail("Không kết nối được Photon. Kiểm tra App ID và mạng rồi thử lại.");
             }
         }
 
@@ -240,45 +234,53 @@ namespace TowerDefense.Ranked
 
         private void Update()
         {
+            if (disconnecting && shutdownTask != null && shutdownTask.IsCompleted)
+            {
+                shutdownTask = null;
+                disconnecting = false;
+            }
+
+            if (searching && runner == null && startTask == null && !disconnecting && Time.realtimeSinceStartup >= retryAt)
+                BeginRankedQueue();
+
+            if (startTask != null && startTask.IsCompleted)
+            {
+                var completed = startTask;
+                startTask = null;
+                if (completed.IsFaulted || completed.IsCanceled || !completed.Result.Ok)
+                {
+                    string reason = completed.IsFaulted ? completed.Exception?.GetBaseException().Message
+                        : completed.IsCanceled ? "Kết nối bị hủy." : completed.Result.ErrorMessage;
+                    Debug.LogWarning($"Photon ranked session failed: {reason}");
+                    if (searching) Requeue("Đang tìm kết nối Photon khác…");
+                    else Fail("Không vào được phòng Photon. Kiểm tra ID phòng và mạng.");
+                    return;
+                }
+
+                host = runner != null && runner.IsServer;
+                Side = host ? 0 : 1;
+                if (connection == null || connection.Closed) connection = new RankedConnection(runner);
+                if (remotePlayer.IsRealPlayer) connection.SetRemote(remotePlayer);
+                timeout = Time.realtimeSinceStartup + (searching ? 60f : 10f);
+                Status = searching ? "Đã kết nối Photon. Đang tìm người chơi…"
+                    : host ? "Đang chờ người chơi thứ hai…" : "Đang kết nối đến phòng…";
+                TrySendHello();
+            }
+            else if (startTask != null && Time.realtimeSinceStartup >= timeout)
+            {
+                if (searching) Requeue("Máy chủ Photon phản hồi chậm. Đang kết nối lại…");
+                else Fail("Kết nối phòng Photon quá thời gian chờ.");
+                return;
+            }
+
             if (pendingBattle && !GuiNavigation.Loading)
             {
                 pendingBattle = false;
                 if (!GuiNavigation.Go(Battle, useCampaignGate: true)) Fail("Không mở được đấu trường.");
             }
-            try
-            {
-                SeekLocalPeer();
-                if (!starting && connection == null && listener != null && listener.Pending())
-                {
-                    var peer = listener.AcceptTcpClient();
-                    connection = new RankedConnection(peer);
-                    timeout = Time.realtimeSinceStartup + 10;
-                }
-
-                if (pending != null && (connecting.IsCompleted || Time.realtimeSinceStartup >= timeout))
-                {
-                    if (connecting.Status != TaskStatus.RanToCompletion)
-                    {
-                        _ = connecting.Exception;
-                        if (searching) Requeue("Đang tìm đối thủ cùng máy…");
-                        else Fail("Không tìm thấy phòng đang chờ với ID này.");
-                        return;
-                    }
-
-                    connection = new RankedConnection(pending);
-                    pending = null;
-                    connecting = null;
-                    timeout = Time.realtimeSinceStartup + 10;
-                    Send("hello", value: (int)admission, text: playerName);
-                }
-            }
-            catch (SocketException)
-            {
-                Fail("Kết nối phòng bị gián đoạn.");
-                return;
-            }
-
+            TrySendHello();
             if (connection == null) return;
+            connection.Flush();
             for (int i = 0; i < 48 && connection != null && connection.TryRead(out var data); i++)
             {
                 Message message;
@@ -369,7 +371,7 @@ namespace TowerDefense.Ranked
                 if (message.value != (int)admission)
                 {
                     Send("error", text: "ID này không thuộc loại phòng đã chọn.");
-                    if (searching) Requeue("Đang tìm đối thủ cùng máy…");
+                    if (searching) Requeue("Đang tìm đối thủ trên Photon…");
                     else if (IsPrivateHost) ResetPrivateOpponent("Đang chờ đối thủ…");
                     else Fail("Loại phòng không khớp.");
                     return;
@@ -483,6 +485,7 @@ namespace TowerDefense.Ranked
             if (opponentName != null) RoomReady = false;
             opponentName = null;
             OpponentRoomReady = false;
+            timeout = Time.realtimeSinceStartup + 60f;
             Status = message;
         }
 
@@ -497,8 +500,10 @@ namespace TowerDefense.Ranked
         private void Requeue(string message)
         {
             ClosePeer();
+            ShutdownRunner();
             opponentName = null;
             Accepted = peerAccepted = false;
+            helloSent = false;
             retryAt = Time.realtimeSinceStartup + 2f;
             Status = message;
         }
@@ -506,11 +511,6 @@ namespace TowerDefense.Ranked
         private void GoToBattle()
         {
             searching = false;
-            if (admission != Admission.Queue)
-            {
-                listener?.Stop();
-                listener = null;
-            }
             starting = true;
             pendingBattle = true;
             timeout = Time.realtimeSinceStartup + 20;
@@ -565,6 +565,7 @@ namespace TowerDefense.Ranked
             RoomId = 0;
             RoomReady = OpponentRoomReady = false;
             opponentName = null;
+            helloSent = false;
             Status = "";
         }
 
@@ -585,20 +586,113 @@ namespace TowerDefense.Ranked
 
         private void StopConnection()
         {
-            listener?.Stop();
-            listener = null;
             ClosePeer();
+            ShutdownRunner();
         }
 
         private void ClosePeer()
         {
             connection?.Dispose();
             connection = null;
-            pending?.Close();
-            pending = null;
-            if (connecting != null)
-                _ = connecting.ContinueWith(failed => { _ = failed.Exception; }, TaskContinuationOptions.OnlyOnFaulted);
-            connecting = null;
+            remotePlayer = default;
+            helloSent = false;
+        }
+
+        private void ShutdownRunner()
+        {
+            var oldRunner = runner;
+            runner = null;
+            startTask = null;
+            if (!oldRunner) return;
+            oldRunner.RemoveCallbacks(this);
+            disconnecting = true;
+            shutdownTask = ShutdownAndDestroy(oldRunner);
+        }
+
+        private static async Task ShutdownAndDestroy(NetworkRunner oldRunner)
+        {
+            try
+            {
+                if (oldRunner && oldRunner.IsRunning) await oldRunner.Shutdown();
+            }
+            catch (Exception error) { Debug.LogWarning($"Photon runner shutdown: {error.Message}"); }
+            finally
+            {
+                if (oldRunner) Destroy(oldRunner.gameObject);
+            }
+        }
+
+        private void TrySendHello()
+        {
+            if (helloSent || connection == null || connection.Closed || runner == null || !runner.IsRunning) return;
+            if (host && !remotePlayer.IsRealPlayer) return;
+            helloSent = true;
+            Send("hello", value: (int)admission, text: playerName);
+        }
+
+        public void OnPlayerJoined(NetworkRunner source, PlayerRef player)
+        {
+            if (source != runner || player == source.LocalPlayer) return;
+            remotePlayer = player;
+            if (connection == null || connection.Closed) connection = new RankedConnection(source);
+            connection.SetRemote(player);
+            TrySendHello();
+        }
+
+        public void OnPlayerLeft(NetworkRunner source, PlayerRef player)
+        {
+            if (source != runner || player != remotePlayer) return;
+            connection?.Dispose();
+            if (searching) return;
+            if (IsPrivateHost && !starting) ResetPrivateOpponent("Đối thủ đã rời phòng.");
+        }
+
+        public void OnReliableDataReceived(NetworkRunner source, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data)
+        {
+            if (source != runner || key != ReliableKey.FromInts(0x445444, 1, 0, 0)) return;
+            if (connection == null || connection.Closed) connection = new RankedConnection(source);
+            connection.Receive(data);
+        }
+
+        public void OnShutdown(NetworkRunner source, ShutdownReason reason)
+        {
+            if (source != runner || disconnecting) return;
+            if (searching) Requeue("Mất kết nối Photon. Đang thử kết nối lại…");
+            else Fail("Kết nối Photon đã đóng. Hãy thử lại.");
+        }
+
+        public void OnDisconnectedFromServer(NetworkRunner source, NetDisconnectReason reason)
+        {
+            if (source != runner) return;
+            connection?.Dispose();
+            if (searching) Requeue("Mất kết nối Photon. Đang thử kết nối lại…");
+            else Fail("Mất kết nối với phòng Photon.");
+        }
+
+        public void OnConnectFailed(NetworkRunner source, NetAddress remoteAddress, NetConnectFailedReason reason)
+        {
+            if (source != runner) return;
+            if (searching) Requeue("Không kết nối được. Đang tìm máy chủ Photon khác…");
+            else Fail("Không kết nối được phòng Photon. Kiểm tra mã phòng và mạng.");
+        }
+
+        public void OnSessionListUpdated(NetworkRunner source, List<SessionInfo> sessionList) { }
+        public void OnInput(NetworkRunner source, NetworkInput input) { }
+        public void OnInputMissing(NetworkRunner source, PlayerRef player, NetworkInput input) { }
+        public void OnConnectedToServer(NetworkRunner source) { if (source == runner) TrySendHello(); }
+        public void OnConnectRequest(NetworkRunner source, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+        public void OnUserSimulationMessage(NetworkRunner source, SimulationMessagePtr message) { }
+        public void OnReliableDataProgress(NetworkRunner source, PlayerRef player, ReliableKey key, float progress) { }
+        public void OnCustomAuthenticationResponse(NetworkRunner source, Dictionary<string, object> data) { }
+        public void OnHostMigration(NetworkRunner source, HostMigrationToken hostMigrationToken) { }
+        public void OnSceneLoadDone(NetworkRunner source) { }
+        public void OnSceneLoadStart(NetworkRunner source) { }
+        public void OnObjectExitAOI(NetworkRunner source, NetworkObject obj, PlayerRef player) { }
+        public void OnObjectEnterAOI(NetworkRunner source, NetworkObject obj, PlayerRef player) { }
+
+        private void OnApplicationQuit()
+        {
+            StopConnection();
         }
 
         private void OnDestroy()

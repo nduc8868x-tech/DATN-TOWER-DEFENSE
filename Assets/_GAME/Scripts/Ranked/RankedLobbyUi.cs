@@ -49,7 +49,7 @@ namespace TowerDefense.Ranked
             rightDoor.uvRect = new Rect(1, 0, -1, 1);
             rightDoor.color = leftDoor.color;
             Header(root, "PHÒNG ĐẤU HẠNG", "RankedOverview");
-            Caption(root, "Connection Mode", "Đầm Lầy Độc  ·  1v1 cùng máy", new Vector2(540, 40),
+            Caption(root, "Connection Mode", "Đầm Lầy Độc  ·  1v1 trực tuyến qua Photon", new Vector2(540, 40),
                 new Vector2(-395, 325), 23, Cream, TextAnchor.MiddleLeft);
 
             var ownBanner = new Vector2(-243, 59);
