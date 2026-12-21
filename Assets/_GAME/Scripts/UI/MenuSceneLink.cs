@@ -17,6 +17,13 @@ public sealed class MenuSceneLink : MonoBehaviour
     {
         if (loading) return;
         string origin=gameObject.scene.name;
+        if (origin == "MainMenu" && targetScene == "ModeSelect" && !MainMenuAuthUi.IsLoggedIn)
+        {
+            var auth = GetComponentInParent<MainMenuAuthUi>();
+            if (auth != null) auth.ShowLogin();
+            else Debug.LogError("MainMenu Play: authentication UI is missing.", this);
+            return;
+        }
         string destination=targetScene;
         // The main menu Play button enters the camp; Attack opens the mode picker.
         if(origin=="MainMenu"&&targetScene=="ModeSelect")destination=CommandCampUi.SceneName;

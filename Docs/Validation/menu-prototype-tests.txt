@@ -12,9 +12,42 @@ Unity menu prototype navigation acceptance
 11. MainMenu / link:CommanderProfile -> CommanderProfile
 12. CommanderProfile / Quay lại -> MainMenu
 13. MainMenu / link:Shop -> Shop
+14. Shop / Close -> MainMenu
+15. MainMenu / link:ModeSelect -> CommandCamp
+16. CommandCamp / Profile Button -> CommanderProfile
+17. CommanderProfile / Lịch sử đấu -> CommanderProfile
+18. CommanderProfile / Phó bản -> CommanderProfile
+19. CommanderProfile / Tổng quan -> CommanderProfile
+20. CommanderProfile / Quay lại -> CommandCamp
+21. CommandCamp / Shop -> Shop
+22. Shop / Tab 1 -> Shop
+23. Shop / Tab 2 -> Shop
+24. Shop / Tab 0 -> Shop
+25. Shop / Back -> CommandCamp
+26. CommandCamp / Inventory -> Shop
+27. Shop / Back -> CommandCamp
+28. CommandCamp / News -> News
+29. News / link:MainMenu -> CommandCamp
+30. CommandCamp / Settings -> Settings
+31. Settings / Close -> CommandCamp
+32. CommandCamp / Attack -> ModeSelect
+33. ModeSelect / Back -> CommandCamp
+34. CommandCamp / Attack -> ModeSelect
+35. ModeSelect / text:CHƠI PHÓ BẢN -> Difficulty
+36. Difficulty / Hard -> Difficulty
+37. Difficulty / Easy -> Difficulty
+38. Difficulty / Normal -> Difficulty
+39. Difficulty / Close -> ModeSelect
+40. ModeSelect / text:CHƠI PHÓ BẢN -> Difficulty
+41. Difficulty / Confirm -> CampaignMap
+42. CampaignMap / stage:0 -> CampaignStageDetails
+43. CampaignStageDetails / method:ReturnToMap -> CampaignMap
+44. CampaignMap / mapback -> ModeSelect
+45. ModeSelect / text:VÀO SẢNH ĐẤU HẠNG -> RankedOverview
+46. RankedOverview / Enter Ranked Room -> RankedLobby
 FAIL: System.Exception: Missing or disabled audit button 
   at MenuButtonAudit.Press (UnityEngine.UI.Button b) [0x00011] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:25 
   at MenuButtonAudit.P (System.String name) [0x00000] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:45 
-  at MenuButtonAudit+<Probe>d__11.MoveNext () [0x0106a] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:130 
+  at MenuButtonAudit+<Probe>d__12.MoveNext () [0x01783] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuButtonAudit.cs:171 
   at MenuPrototypeAcceptance.Tick () [0x001af] in E:\DATN-TOWER-DEFENSE-main\DATN-TOWER-DEFENSE-main\Assets\_GAME\Editor\MenuPrototypeAcceptance.cs:95 
 Restored local player/shop/name saves after test.

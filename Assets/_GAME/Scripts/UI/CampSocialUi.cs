@@ -6,6 +6,11 @@ using UnityEngine.UI;
 
 public sealed class CampSocialUi : MonoBehaviour
 {
+    [Serializable] sealed class FriendRow { public string user_id,display_name,presence; public int avatar_id; }
+    [Serializable] sealed class FriendRows { public FriendRow[] items; }
+    [Serializable] sealed class MessageRow { public string message_id,sender_id,body,created_at; }
+    [Serializable] sealed class MessageRows { public MessageRow[] items; }
+    const string WorldConversationId = "00000000-0000-4000-8000-000000000002";
     [Serializable] public class Friend
     {public string id,displayName;public bool online;public Texture2D avatar;public Rect uv;}
     public Friend[] friends;
@@ -23,6 +28,8 @@ public sealed class CampSocialUi : MonoBehaviour
     Vector2 chatPosition;
     Coroutine opening;
     readonly Dictionary<string,List<string>> conversations=new Dictionary<string,List<string>>();
+    readonly Dictionary<string,string> conversationIds=new Dictionary<string,string>();
+    readonly Dictionary<string,List<string>> cloudConversations=new Dictionary<string,List<string>>();
     public bool FriendsOpen=>friendsPanel.activeSelf;
     public bool ChatOpen=>chatPanel.activeSelf;
     public string Recipient=>recipient;
@@ -53,6 +60,7 @@ public sealed class CampSocialUi : MonoBehaviour
         compactLine.verticalOverflow=VerticalWrapMode.Overflow;compactLine.horizontalOverflow=HorizontalWrapMode.Overflow;
         compactLine.text="Chạm để trò chuyện";
         SelectChannel("world");Collapse();
+        if(SupabaseAuthClient.HasSession)LoadCloudFriends();
     }
     public void OpenFriends()
     {
@@ -76,6 +84,41 @@ public sealed class CampSocialUi : MonoBehaviour
         recipient=id;channel="direct";OpenChat();
         compactLine.text="[Tin riêng]  "+friend.displayName;
         messageInput.ActivateInputField();
+        if(SupabaseAuthClient.HasSession)
+        {
+            status.text="Đang mở hội thoại...";
+            SupabaseGameDataClient.OpenDirectConversation(id,(ok,result)=>
+            {
+                if(!ok){if(status)status.text=result;return;}
+                conversationIds[Key]=result.Trim('"');RefreshChat();
+            });
+        }
+    }
+
+    void LoadCloudFriends()
+    {
+        SupabaseGameDataClient.LoadFriends((ok,json)=>
+        {
+            if(!this)return;
+            if(!ok){if(status)status.text="Không tải được danh sách bạn bè: "+json;return;}
+            try
+            {
+                var rows=JsonUtility.FromJson<FriendRows>("{\"items\":"+json+"}");
+                var old=friends??Array.Empty<Friend>();
+                var loaded=new List<Friend>();
+                if(rows?.items!=null)foreach(var row in rows.items)
+                {
+                    var previous=Array.Find(old,f=>f.id==row.user_id);
+                    var fallback=previous??(old.Length>0?old[0]:null);
+                    loaded.Add(new Friend{id=row.user_id,displayName=row.display_name,online=row.presence=="online",avatar=fallback?.avatar,uv=fallback!=null?fallback.uv:new Rect(0,0,1,1)});
+                }
+                friends=loaded.ToArray();RenderFriends(friendContent,search!=null?search.text:"");RenderFriends(chatFriendContent,"");
+                int online=0;foreach(var friend in friends)if(friend.online)online++;
+                if(friendCount)friendCount.text=online+" / "+friends.Length+" trực tuyến";
+                RefreshChat();
+            }
+            catch(Exception error){Debug.LogWarning("Could not parse cloud friends: "+error.Message,this);}
+        });
     }
     public void SelectChannel(string value)
     {channel=value;RefreshChat();}
@@ -85,21 +128,70 @@ public sealed class CampSocialUi : MonoBehaviour
         messageInput.gameObject.SetActive(!list);send.gameObject.SetActive(!list);
         var friend=Array.Find(friends,f=>f.id==recipient);
         chatTitle.text=list?"BẠN BÈ":channel=="world"?"THẾ GIỚI":friend!=null?"NHẮN RIÊNG · "+friend.displayName:"TIN NHẮN RIÊNG";
-        status.text=list?"Chọn icon chat cạnh người bạn muốn nhắn.":"Giao diện thử · tin nhắn chỉ hiển thị trên máy này";
+        status.text=list?"Chọn icon chat cạnh người bạn muốn nhắn.":SupabaseAuthClient.HasSession?"Đang đồng bộ tin nhắn với tài khoản.":"Giao diện thử · tin nhắn chỉ hiển thị trên máy này";
         for(int i=0;i<tabs.Length;i++)
         {
             bool selected=i==(channel=="world"?0:list?1:2);
             tabs[i].GetComponent<Image>().color=selected?new Color(.65f,.72f,.54f,.25f):new Color(21/255f,35/255f,28/255f,.22f);
         }
         bool canSend=channel=="world"||(channel=="direct"&&friend!=null);
+        if(SupabaseAuthClient.HasSession&&channel=="direct"&&!conversationIds.ContainsKey(Key))canSend=false;
         messageInput.interactable=send.interactable=canSend;
-        if(!list)RenderMessages();
+        if(!list)
+        {
+            if(SupabaseAuthClient.HasSession)
+            {
+                string key=Key;
+                string id=channel=="world"?WorldConversationId:(conversationIds.TryGetValue(key,out var conversation)?conversation:"");
+                if(!string.IsNullOrEmpty(id))
+                {
+                    status.text="Đang tải tin nhắn...";
+                    SupabaseGameDataClient.GetMessages(id,60,(ok,json)=>
+                    {
+                        if(!this)return;
+                        if(key!=Key)return;
+                        if(!ok){status.text="Không tải được tin nhắn: "+json;RenderMessages();return;}
+                        try
+                        {
+                            var rows=JsonUtility.FromJson<MessageRows>("{\"items\":"+json+"}");
+                            var lines=new List<string>();
+                            if(rows?.items!=null)for(int i=rows.items.Length-1;i>=0;i--)
+                            {
+                                var item=rows.items[i];string name=item.sender_id==SupabaseAuthClient.CurrentUserId?PlayerProgress.DisplayName:Array.Find(friends,f=>f.id==item.sender_id)?.displayName??"Người chơi";
+                                lines.Add(name+": "+item.body);
+                            }
+                            cloudConversations[key]=lines;status.text="Tin nhắn đã đồng bộ.";RenderMessages();
+                            SupabaseGameDataClient.MarkConversationRead(id);
+                        }
+                        catch(Exception error){status.text="Không đọc được tin nhắn.";Debug.LogWarning(error.Message,this);}
+                    });
+                }
+                else RenderMessages();
+            }
+            else RenderMessages();
+        }
     }
     string Key=>channel=="direct"?"direct:"+recipient:"world";
     void SendDraft()
     {
         if(!send.interactable)return;
         string body=messageInput.text.Trim();if(body.Length==0){status.text="Nhập nội dung trước khi gửi.";return;}
+        if(SupabaseAuthClient.HasSession)
+        {
+            string key=Key;
+            string id=channel=="world"?WorldConversationId:(conversationIds.TryGetValue(key,out var conversation)?conversation:"");
+            if(string.IsNullOrEmpty(id)){status.text="Mở hội thoại trước khi gửi.";return;}
+            messageInput.interactable=send.interactable=false;status.text="Đang gửi...";
+            SupabaseGameDataClient.SendMessage(id,body,(ok,result)=>
+            {
+                if(!this)return;
+                if(key!=Key)return;
+                messageInput.interactable=send.interactable=true;
+                if(!ok){status.text="Gửi thất bại: "+result;return;}
+                messageInput.text="";status.text="Đã gửi";compactLine.text=(channel=="world"?"[Thế giới]  ":"[Tin riêng]  ")+body;RefreshChat();
+            });
+            return;
+        }
         if(!conversations.TryGetValue(Key,out var messages)){messages=new List<string>();conversations[Key]=messages;}
         messages.Add(PlayerProgress.DisplayName+": "+body);if(messages.Count>100)messages.RemoveAt(0);
         messageInput.text="";RenderMessages();
@@ -109,10 +201,13 @@ public sealed class CampSocialUi : MonoBehaviour
     void RenderMessages()
     {
         Clear(messageContent);float y=12;
-        bool has=conversations.TryGetValue(Key,out var messages)&&messages.Count>0;
+        bool has=SupabaseAuthClient.HasSession
+            ? cloudConversations.TryGetValue(Key,out var messagesCloud)&&messagesCloud.Count>0
+            : conversations.TryGetValue(Key,out var messagesLocal)&&messagesLocal.Count>0;
         if(has)
         {
-            foreach(var body in messages)
+            var displayMessages=SupabaseAuthClient.HasSession?cloudConversations[Key]:conversations[Key];
+            foreach(var body in displayMessages)
             {
                 var text=CreateText(messageContent,body,22);var rect=text.rectTransform;
                 rect.anchorMin=rect.anchorMax=new Vector2(0,1);rect.pivot=new Vector2(0,1);

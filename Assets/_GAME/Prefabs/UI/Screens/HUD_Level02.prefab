@@ -638,8 +638,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 315, y: -9.0975}
-  m_SizeDelta: {x: 83.6323, y: 80.059}
+  m_AnchoredPosition: {x: 313, y: -6}
+  m_SizeDelta: {x: 84, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4051810406317515372
 CanvasRenderer:
@@ -1891,8 +1891,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -2.2, y: -58.8}
-  m_SizeDelta: {x: 190, y: 52}
+  m_AnchoredPosition: {x: 0, y: -59}
+  m_SizeDelta: {x: 104, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4056173429300664633
 CanvasRenderer:
@@ -1935,7 +1935,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Pause
+  m_Text: "T\u1EA1m d\u1EEBng"
 --- !u!114 &2216610728266711252
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5797,8 +5797,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.70000076, y: -60.100002}
-  m_SizeDelta: {x: 190, y: 52}
+  m_AnchoredPosition: {x: 0, y: -59}
+  m_SizeDelta: {x: 104, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3949340297996078716
 CanvasRenderer:
@@ -5841,7 +5841,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Restart
+  m_Text: "Ch\u01A1i l\u1EA1i"
 --- !u!114 &7341581077407452063
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5890,8 +5890,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -0.70000076, y: -60.1}
-  m_SizeDelta: {x: 190, y: 52}
+  m_AnchoredPosition: {x: 0, y: -59}
+  m_SizeDelta: {x: 104, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3580434506566778813
 CanvasRenderer:
@@ -6169,8 +6169,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 105, y: -9.0975}
-  m_SizeDelta: {x: 83.6323, y: 80.059}
+  m_AnchoredPosition: {x: 101, y: -6}
+  m_SizeDelta: {x: 84, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &4012345796404656571
 CanvasRenderer:
@@ -6440,8 +6440,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 208.99988, y: -9.097507}
-  m_SizeDelta: {x: 83.6323, y: 80.059}
+  m_AnchoredPosition: {x: 207, y: -6}
+  m_SizeDelta: {x: 84, y: 80}
   m_Pivot: {x: 0, y: 1}
 --- !u!222 &2365547332130792744
 CanvasRenderer:
@@ -7689,27 +7689,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0.5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 1920
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 1080
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2219938009438670805, guid: c95568a999f46314093aa670e18e0eee, type: 3}
       propertyPath: m_LocalPosition.x

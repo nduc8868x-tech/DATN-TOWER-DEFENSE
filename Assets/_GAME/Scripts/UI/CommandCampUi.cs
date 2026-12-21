@@ -133,7 +133,7 @@ public sealed class CommandCampUi : MonoBehaviour
         Link(root,"Events",()=>Show("SỰ KIỆN","Chưa có sự kiện đang diễn ra."),true);
         if(root.GetComponentInChildren<CampSocialUi>(true)==null)
             for(int i=0;i<3;i++)Link(root,"Friends "+i,()=>Show("BẠN BÈ","Chưa có bạn bè trực tuyến."));
-        Link(root,"Inventory",()=>OpenShop("items"));
+        Link(root,"Inventory",()=>OpenShop("inventory"));
         Link(root,"Towers",()=>OpenShop("towers"),true);
         Link(root,"Monsters",()=>OpenShop("monsters"),true);
         Link(root,"Quests",()=>Show("NHIỆM VỤ","Hoàn thành chiến dịch và tham gia đấu hạng."));
@@ -141,6 +141,7 @@ public sealed class CommandCampUi : MonoBehaviour
         Link(modal,"Box/Close",()=>modal.gameObject.SetActive(false));
         Link(modal,"Box/Confirm",()=>{if(!string.IsNullOrEmpty(section))Go("Shop");});
         Refresh();
+        if(SupabaseAuthClient.HasSession)ShopProgress.RefreshCloud((ok,_)=>{if(ok&&this)Refresh();});
     }
     void Link(Transform root,string name,UnityEngine.Events.UnityAction action,bool optional=false)
     {
@@ -154,8 +155,8 @@ public sealed class CommandCampUi : MonoBehaviour
     void Refresh()
     {
         if(nameLabel!=null)nameLabel.text=PlayerProgress.DisplayName;
-        if(crystals!=null)crystals.text=ShopProgress.Data.crystals.ToString("N0");
-        if(gems!=null)gems.text=ShopProgress.Data.gems.ToString("N0");
+        if(crystals!=null)crystals.text=ShopProgress.Crystals.ToString("N0");
+        if(gems!=null)gems.text=ShopProgress.Gems.ToString("N0");
     }
     void Show(string title,string message,string target=null)
     {
@@ -167,7 +168,12 @@ public sealed class CommandCampUi : MonoBehaviour
     void Go(string scene)
     {
         GuiNavigation.ReturnScene=SceneName;
-        if(scene=="Shop"){ShopScreenUi.EntryCategory=section=="towers"?1:section=="items"?2:0;ShopScreenUi.OpenTopupOnEntry=section=="topup";}
+        if(scene=="Shop")
+        {
+            ShopScreenUi.EntryCategory=section=="towers"?1:section=="items"||section=="inventory"?2:0;
+            ShopScreenUi.InventoryOnEntry=section=="inventory";
+            ShopScreenUi.OpenTopupOnEntry=section=="topup";
+        }
         GuiNavigation.Go(scene);
     }
     void OpenShop(string target){section=target;Go("Shop");}

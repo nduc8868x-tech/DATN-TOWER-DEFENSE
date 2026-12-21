@@ -6,6 +6,10 @@ using UnityEngine;
 
 public static class PlayerProgress
 {
+    [Serializable] private sealed class CloudProgressRow { public string level_id; public int difficulty,best_stars,best_lives; }
+    [Serializable] private sealed class CloudProgressRows { public CloudProgressRow[] items; }
+    [Serializable] private sealed class CloudRunRow { public string level_id,outcome,ended_at; public int difficulty,stars,lives_remaining; }
+    [Serializable] private sealed class CloudRunRows { public CloudRunRow[] items; }
     public const string SaveKey="DATN.PlayerProgress.v1";
     private const string InGameNameKey = "RankedLocal.LastName";
     public const string GuestName = "admim123";
@@ -102,6 +106,12 @@ public static class PlayerProgress
         });
         if (Data.campaignRuns.Count > 40) Data.campaignRuns.RemoveRange(40, Data.campaignRuns.Count - 40);
         Store();
+        if (SupabaseAuthClient.HasSession)
+        {
+            int runStars = won ? StarsForLives(lives) : 0;
+            SupabaseGameDataClient.SaveCampaignRun(scene, GuiRunRules.Difficulty, won, runStars, lives,
+                (ok, message) => { if (!ok) Debug.LogWarning("Cloud campaign save failed: " + message); });
+        }
     }
 
     public static void RememberInGameName(string name)
@@ -109,6 +119,53 @@ public static class PlayerProgress
         PlayerPrefs.SetString(InGameNameKey, name);
         Data.signedOut = false;
         Store();
+    }
+
+    /// <summary>Updates the local cache after the authenticated rename RPC succeeds.</summary>
+    public static void ApplyCloudRename(string name)
+    {
+        Data.profileName = name;
+        Data.renamedAt = DateTime.UtcNow.Ticks;
+        RememberInGameName(name);
+    }
+
+    public static void ApplyCloudProfile(string name, int avatar, string renameAvailableAt)
+    {
+        if (!string.IsNullOrWhiteSpace(name)) Data.profileName = name;
+        if (avatar >= 0 && avatar <= 9) Data.avatar = avatar;
+        if (DateTime.TryParse(renameAvailableAt, null, System.Globalization.DateTimeStyles.AdjustToUniversal, out DateTime available))
+        {
+            long previous = available.ToUniversalTime().Ticks - RenameInterval;
+            Data.renamedAt = Math.Max(0, previous);
+        }
+        PlayerPrefs.SetString(InGameNameKey, Data.profileName);
+        Store();
+    }
+
+    public static void MergeCloudCampaign(string progressJson, string runsJson)
+    {
+        try
+        {
+            var progress=JsonUtility.FromJson<CloudProgressRows>("{\"items\":"+progressJson+"}");
+            if(progress?.items!=null)foreach(var row in progress.items)
+            {
+                var existing=Data.results.Find(r=>r.scene==row.level_id);
+                if(existing==null)Data.results.Add(new Result{scene=row.level_id,stars=Mathf.Clamp(row.best_stars,0,3)});
+                else existing.stars=Mathf.Max(existing.stars,Mathf.Clamp(row.best_stars,0,3));
+            }
+            var runs=JsonUtility.FromJson<CloudRunRows>("{\"items\":"+runsJson+"}");
+            if(runs?.items!=null)foreach(var row in runs.items)
+            {
+                if(!DateTime.TryParse(row.ended_at,null,System.Globalization.DateTimeStyles.AdjustToUniversal,out DateTime ended))continue;
+                long ticks=ended.ToUniversalTime().Ticks;
+                bool duplicate=Data.campaignRuns.Exists(r=>r.scene==row.level_id&&r.difficulty==row.difficulty&&r.endedAt==ticks);
+                if(!duplicate)Data.campaignRuns.Add(new CampaignRun{scene=row.level_id,difficulty=row.difficulty,stars=row.stars,lives=row.lives_remaining,endedAt=ticks});
+            }
+            Data.campaignRuns.Sort((a,b)=>b.endedAt.CompareTo(a.endedAt));
+            if(Data.campaignRuns.Count>40)Data.campaignRuns.RemoveRange(40,Data.campaignRuns.Count-40);
+            Store();
+        }
+        catch(Exception error){Debug.LogWarning("Could not merge cloud campaign save: "+error.Message);}
     }
 
     public static void SignOut()

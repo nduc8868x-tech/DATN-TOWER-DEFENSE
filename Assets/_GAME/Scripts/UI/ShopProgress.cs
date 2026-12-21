@@ -15,9 +15,23 @@ public static class ShopProgress
         public List<Equipment> equipment = new List<Equipment>();
     }
     static Save data;
+    [Serializable] private sealed class WalletRow { public string currency_id; public long balance; }
+    [Serializable] private sealed class InventoryRow { public string item_id; public int quantity; }
+    [Serializable] private sealed class EquipmentRow { public string equipment_slot, item_id; }
+    [Serializable] private sealed class WalletRows { public WalletRow[] items; }
+    [Serializable] private sealed class InventoryRows { public InventoryRow[] items; }
+    [Serializable] private sealed class EquipmentRows { public EquipmentRow[] items; }
+    static int cloudCrystals, cloudGems;
+    static readonly Dictionary<string,int> cloudInventory = new Dictionary<string,int>();
+    static readonly Dictionary<string,string> cloudEquipment = new Dictionary<string,string>();
+    static bool cloudLoaded;
     public static Save Data { get { if (data == null) Reload(); return data; } }
+    public static bool CloudLoaded => cloudLoaded;
+    public static int Crystals => SupabaseAuthClient.HasSession ? (cloudLoaded ? cloudCrystals : 0) : Data.crystals;
+    public static int Gems => SupabaseAuthClient.HasSession ? (cloudLoaded ? cloudGems : 0) : Data.gems;
+    public static void ClearCloudCache(){cloudLoaded=false;cloudInventory.Clear();cloudEquipment.Clear();cloudCrystals=cloudGems=0;}
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void Reset() => data = null;
+    static void Reset() { data = null; cloudLoaded = false; cloudInventory.Clear(); cloudEquipment.Clear(); }
     public static void Reload()
     {
         try { data = JsonUtility.FromJson<Save>(PlayerPrefs.GetString(SaveKey, "")); } catch { data = null; }
@@ -28,7 +42,59 @@ public static class ShopProgress
     }
     static void Store() { PlayerPrefs.SetString(SaveKey, JsonUtility.ToJson(Data)); PlayerPrefs.Save(); }
     public static int Quantity(string id) => Mathf.Max(0, Data.inventory.Find(x => x.id == id)?.quantity ?? 0);
-    public static bool Equipped(ShopItem item) => Data.equipment.Exists(x => x.slot == item.equipmentSlot && x.item == item.id);
+    public static bool Owned(string id) => SupabaseAuthClient.HasSession
+        ? cloudLoaded && cloudInventory.TryGetValue(id, out int q) && q > 0
+        : Quantity(id) > 0;
+    public static int OwnedQuantity(string id) => SupabaseAuthClient.HasSession
+        ? cloudLoaded && cloudInventory.TryGetValue(id, out int q) ? Mathf.Max(0,q) : 0
+        : Quantity(id);
+    public static bool Equipped(ShopItem item) => SupabaseAuthClient.HasSession
+        ? cloudLoaded && cloudEquipment.TryGetValue(item.equipmentSlot, out string equipped) && equipped == item.id
+        : Data.equipment.Exists(x => x.slot == item.equipmentSlot && x.item == item.id);
+
+    public static void RefreshCloud(Action<bool,string> complete = null)
+    {
+        if (!SupabaseAuthClient.HasSession) { cloudLoaded = false; complete?.Invoke(false,"Đăng nhập để đồng bộ cửa hàng."); return; }
+        ClearCloudCache();
+        SupabaseGameDataClient.LoadWallet((walletOk,walletJson) =>
+        {
+            if (!walletOk) { complete?.Invoke(false,walletJson); return; }
+            SupabaseGameDataClient.LoadInventory((inventoryOk,inventoryJson) =>
+            {
+                if (!inventoryOk) { complete?.Invoke(false,inventoryJson); return; }
+                SupabaseGameDataClient.LoadEquipment((equipmentOk,equipmentJson) =>
+                {
+                    if (!equipmentOk) { complete?.Invoke(false,equipmentJson); return; }
+                    try
+                    {
+                        var wallets = JsonUtility.FromJson<WalletRows>(WrapArray(walletJson));
+                        var inventory = JsonUtility.FromJson<InventoryRows>(WrapArray(inventoryJson));
+                        var equipment = JsonUtility.FromJson<EquipmentRows>(WrapArray(equipmentJson));
+                        cloudCrystals=cloudGems=0;cloudInventory.Clear();cloudEquipment.Clear();
+                        if(wallets?.items!=null)foreach(var row in wallets.items){int balance=row.balance<=0?0:row.balance>=int.MaxValue?int.MaxValue:(int)row.balance;if(row.currency_id=="crystals")cloudCrystals=balance;if(row.currency_id=="gems")cloudGems=balance;}
+                        if(inventory?.items!=null)foreach(var row in inventory.items)cloudInventory[row.item_id]=row.quantity;
+                        if(equipment?.items!=null)foreach(var row in equipment.items)cloudEquipment[row.equipment_slot]=row.item_id;
+                        cloudLoaded=true; complete?.Invoke(true,"");
+                    }
+                    catch(Exception e){complete?.Invoke(false,"Không đọc được dữ liệu shop: "+e.Message);}
+                });
+            });
+        });
+    }
+    static string WrapArray(string json) => "{\"items\":"+(string.IsNullOrEmpty(json)?"[]":json)+"}";
+
+    public static void PurchaseOnline(ShopItem item, Action<bool,string> complete)
+    {
+        SupabaseGameDataClient.Purchase(item.id,(ok,message)=>{if(!ok){complete?.Invoke(false,message);return;}RefreshCloud((loaded,error)=>complete?.Invoke(loaded,loaded?"":error));});
+    }
+    public static void EquipOnline(ShopItem item, Action<bool,string> complete)
+    {
+        SupabaseGameDataClient.Equip(item.id,(ok,message)=>{if(!ok){complete?.Invoke(false,message);return;}RefreshCloud((loaded,error)=>complete?.Invoke(loaded,loaded?"":error));});
+    }
+    public static void UseOnline(ShopItem item, Action<bool,string> complete)
+    {
+        SupabaseGameDataClient.Consume(item.id,(ok,message)=>{if(!ok){complete?.Invoke(false,message);return;}RefreshCloud((loaded,error)=>complete?.Invoke(loaded,loaded?"":error));});
+    }
     public static bool Purchase(ShopItem item, out string error)
     {
         error = "";

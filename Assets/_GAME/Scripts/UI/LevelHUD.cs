@@ -505,8 +505,8 @@ public sealed class LevelHUD : MonoBehaviour
             Label(
                 pause,
                 snapshot.State == GameState.Paused
-                    ? "Resume"
-                    : "Pause"
+                    ? "Tiếp tục"
+                    : "Tạm dừng"
             );
 
             pause.interactable =

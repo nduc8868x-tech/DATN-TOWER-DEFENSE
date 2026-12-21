@@ -681,7 +681,9 @@ namespace TowerDefense.Ranked
         public void OnInputMissing(NetworkRunner source, PlayerRef player, NetworkInput input) { }
         public void OnConnectedToServer(NetworkRunner source) { if (source == runner) TrySendHello(); }
         public void OnConnectRequest(NetworkRunner source, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+#pragma warning disable CS0618 // Required by Fusion's callback interface; reliable payloads use OnReliableDataReceived.
         public void OnUserSimulationMessage(NetworkRunner source, SimulationMessagePtr message) { }
+#pragma warning restore CS0618
         public void OnReliableDataProgress(NetworkRunner source, PlayerRef player, ReliableKey key, float progress) { }
         public void OnCustomAuthenticationResponse(NetworkRunner source, Dictionary<string, object> data) { }
         public void OnHostMigration(NetworkRunner source, HostMigrationToken hostMigrationToken) { }

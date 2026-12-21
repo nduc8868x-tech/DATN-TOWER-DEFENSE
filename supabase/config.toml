@@ -1,0 +1,6 @@
+project_id = "datn-tower-defense"
+
+# VNPAY and the mobile browser reach the public routes without a Supabase session.
+# The function verifies user JWTs for create/status and HMAC for the VNPAY IPN.
+[functions.vnpay-topup]
+verify_jwt = false

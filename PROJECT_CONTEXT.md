@@ -1,5 +1,41 @@
 # DATN Tower Defense — ngữ cảnh dự án và hướng dẫn làm level tiếp theo
 
+## Một phiên đăng nhập online trên mỗi tài khoản — 14/12/2026
+
+Unity chỉ vào game sau khi PostgreSQL cấp phiên cho JWT Supabase. Đăng nhập cùng email ở máy khác báo đang sử dụng, không làm mất phiên đang chơi. Gia hạn mỗi 20 giây, hết hạn sau 90 giây nếu mất kết nối. Auth logout dùng phạm vi local. Migration `202612140006_single_game_session.sql` kiểm tra phiên trên Data API. Edge Function VNPAY dùng phiên đã được game cấp cho các yêu cầu từ người chơi. Luồng OTP khôi phục dùng token riêng. Đã kiểm tra biên dịch C# và migration với PostgreSQL cục bộ. Build Windows thành công tại `../Builds/Windows-Single-Session/TowerDefense.exe`. Đã chạy migration trên project Supabase `DATN Tower Defense` qua SQL Editor ngày 14/12/2026, xác nhận bảng phiên bật RLS, cả năm hàm SQL đã có và PostgREST đã cấu hình hook. Đã deploy lại `vnpay-topup` với kiểm tra phiên game qua Dashboard. Hậu kiểm API thật: catalog công khai trả 200, claim phiên và xem trạng thái VNPAY không đăng nhập đều trả 401. Chưa thử hai máy hoặc thực hiện giao dịch VNPAY.
+
+## HUD phó bản tiếng Việt — 14/12/2026
+
+Căn cùng hàng và cách đều năm nút Hướng dẫn, Cài đặt, Tạm dừng, Tốc độ và Chơi lại trong HUD Level01–09. Nút Tạm dừng đổi thành Tiếp tục khi trận dừng. Việt hóa bảng Tạm dừng, Hướng dẫn và Cài đặt trong trận, dùng chữ Unity trên bảng gỗ cho các tiêu đề trước đây nằm trong ảnh. Kiểm tra nhập prefab bằng Unity 6000.3.11f1 đã qua cả chín màn. Build Windows 64-bit thành công ở `../Builds/Windows-HUD-VI/TowerDefense.exe`.
+
+## Đăng xuất từ Cài đặt — 14/12/2026
+
+Nút Đăng xuất của `TdGuiScreen` xóa phiên đăng nhập và điều hướng thẳng tới `MainMenu`; nút đóng Cài đặt vẫn quay về màn gọi như trước. `MainMenuAuthUi` hiển thị bảng tên là “Đăng nhập” khi đã đăng xuất. Chưa chạy kiểm thử Play Mode hoặc build Windows cho thay đổi này.
+
+## Đăng nhập bản Windows — 14/12/2026
+
+`SupabaseAuthClient.LocalDemoEnabled` nay tôn trọng `enableLocalDemo` kể cả khi Supabase đã cấu hình, để tài khoản thử `admin / 123456` hoạt động trong bản build thử. Lỗi `invalid_credentials` và `email_not_confirmed` được diễn giải bằng tiếng Việt. Thay đổi này thực hiện sau bản `Builds/Windows/TowerDefense.exe` trước đó; cần build lại để có trong EXE. Chưa kiểm thử runtime bản build mới.
+
+## Bản Windows thử nghiệm — 14/12/2026
+
+Build Windows 64-bit thành công bằng Unity 6000.3.11f1 sau khi đóng Editor để giải phóng bộ nhớ. Bản chạy ở `E:/DATN-TOWER-DEFENSE-main/Builds/Windows/TowerDefense.exe`, thư mục đi kèm `TowerDefense_Data`; build log ghi `Build Finished, Result: Success`. Lượt build từ Editor trước đó thất bại vì bộ nhớ ảo quá thấp. Đã chạy thử player ở chế độ không đồ họa để xác nhận khởi động engine, chưa kiểm tra thao tác giao diện trong bản exe. Các tệp project bị Unity tự serialize khi build đã được khôi phục về trạng thái trước build.
+
+## MainMenu: nút Play khi chưa đăng nhập — 14/12/2026
+
+Nút tam giác Play và biển Đăng nhập cùng mở form đăng nhập khi chưa có phiên. Sau khi đăng nhập, Play tiếp tục vào CommandCamp như trước. Chặn điều hướng tại `MenuSceneLink`, gọi form dùng chung trong `MainMenuAuthUi`; không sửa scene hoặc prefab và không đổi bố cục.
+
+## Nạp VNPAY Sandbox — 14/12/2026
+
+Đơn Sandbox gói 20.000 đ đã được người dùng xác nhận cộng ví trong Unity. Đã thêm nút Lưu ảnh QR (PNG trong Pictures/DATN Tower Defense), đồng hồ theo hạn đơn do Supabase trả và migration đặt hạn mặc định 2 phút cho đơn mới. Migration thời hạn cần chạy trên Supabase đang dùng.
+
+Popup QR bỏ dòng hướng dẫn quét và thay nút Mở VNPAY bằng Hủy đơn có xác nhận. Hủy đơn cần migration `202612140005_vnpay_cancel_topup.sql` và deploy lại Edge Function. IPN hợp lệ của giao dịch đã thực hiện vẫn có thể được ghi nhận sau khi hủy trong Shop.
+
+Unity đã nối các gói 20.000/50.000/100.000/200.000/500.000 đ (100/250/500/1.000/2.500 kim cương) từ nút `+` vào Edge Function `vnpay-topup`. Đăng nhập Supabase, chọn và xác nhận gói để hiện QR mở checkout của đúng đơn. Client tự kiểm tra trạng thái và tải lại ví khi đơn được cộng. Backend kiểm tra chữ ký IPN hoặc `querydr`, đối chiếu đơn, giá và mã giao dịch, rồi cập nhật ví cùng ledger trong một transaction. Shop không cấu hình Supabase vẫn có bản mô phỏng. Đã kiểm tra C# và chạy Edge handler với PostgreSQL cục bộ cùng cổng giả lập qua các ca năm gói, quyền sở hữu, IPN lặp, giao dịch trùng, callback sai, rollback, đối soát và hủy. Chưa áp migration, deploy, đăng ký merchant IPN hoặc chạy giao dịch Sandbox trên Supabase thật. Xem [cấu hình VNPAY Sandbox](Docs/VNPAY_SANDBOX_SETUP.md).
+
+## Kế hoạch cơ sở dữ liệu toàn game — 11/12/2026
+
+Supabase DB rollout: migration `202612110001_profiles.sql` và `202612120002_game_data.sql` đã chạy thành công trong SQL Editor ngày 12/12/2026. Schema gồm profile, ví/ledger/shop, campaign, ranked, bạn bè/chat/presence/live content với RLS; Unity đã nối Auth/profile/avatar/name, cloud PvE history, shop RPC, chat world/direct và load friends. Ranked result vẫn bị khóa với service role đến khi có server authority xác thực Photon. Auth cần email OTP/SMTP runtime test; tokens chỉ giữ trong bộ nhớ. `admin / 123456` chỉ là local preview khi Supabase chưa cấu hình, không có seed production. Chưa chạy Unity Play Mode/build xác nhận luồng DB. Chi tiết: `Docs/SUPABASE_SETUP.md`, `Docs/DB_IMPLEMENTATION_PLAN.md`.
+
 ## Photon Fusion cho đấu hạng online — 11/12/2026
 
 `RankedSession` đã chuyển matchmaking và phòng riêng từ TCP Loopback sang Photon Fusion 2: tìm trận 1v1 dùng `AutoHostOrClient`, `PlayerCount=2` và session properties lọc theo nhóm Elo/phiên bản; phòng riêng dùng session ẩn có mã 5 số. JSON handshake/lệnh/state trận hiện được chuyển bằng Fusion Reliable Data. Giữ host mô phỏng `RankedRules` để hai bên dùng cùng trạng thái và không đổi scene/layout. Runner tồn tại qua Lobby → RankedBattle và shutdown khi hủy/rời trận. UI phòng đấu ghi rõ kết nối Photon. Biên dịch Assembly-CSharp bằng Roslyn với response file của Unity: 0 lỗi, 1 cảnh báo API `SimulationMessagePtr` obsolete do callback Fusion bắt buộc. Cần chạy Unity Play Mode với hai client/máy để xác nhận ghép trận, phòng mã, accept/decline, đồng bộ state, disconnect và back; chưa kiểm tra runtime trong lượt sửa này do Unity Editor chưa chạy. Xếp hạng và kết quả hiện vẫn lưu cục bộ, chưa có backend xác thực, chống gian lận hay lưu Elo server-side. App ID/Fusion Hub settings do người dùng import/tạo sẵn.
@@ -10,7 +46,7 @@
 
 ## MainMenu authentication UI — 11/12/2026
 
-MainMenu dùng bảng tên gỗ hiện có làm nút Đăng nhập khi chưa có phiên auth thử; sau đăng nhập hiện tên chỉ huy. `MainMenuAuthUi` tạo overlay trên Canvas lúc chạy, không chỉnh RectTransform/nền/các nút đã căn. Có Đăng nhập, Đăng ký email, xác minh mã, quên mật khẩu, mật khẩu mới, đăng nhập lại, tài khoản và đăng xuất. Ở giai đoạn giao diện, các nút xác nhận cho đi tiếp với dữ liệu thử; không gửi email, không xác minh mã, không lưu mật khẩu hay kết nối database. `PlayerProgress` lưu tên/email đã nhập và trạng thái đăng xuất để các scene khác hiển thị; cờ phiên thử nằm ở PlayerPrefs. Play vẫn vào CommandCamp như trước. Build C# qua csproj tạm với .NET Framework 4.8: 0 errors; Unity batchmode thoát mã 1 ở Licensing Client nên chưa kiểm tra Play trực tiếp. Không chỉnh MainMenu.unity.
+MainMenu dùng bảng tên gỗ hiện có làm nút Đăng nhập khi chưa đăng nhập; sau login hiện tên chỉ huy. `MainMenuAuthUi` tạo overlay lúc chạy, giữ nguyên bố cục scene đã căn. Auth dùng Supabase REST email, OTP, recover/reset, logout; local `admin / 123456` chỉ còn nếu chưa có project config. `SupabaseAuthClient` giữ JWT trong RAM; chưa có secure persistence. Không chỉnh MainMenu.unity.
 
 Cập nhật: 06/12/2026. Đọc file này trước khi tiếp tục dự án; đối chiếu scene/code vì người dùng có thể đã chỉnh thêm. Đây là tài liệu lưu trong repo, không phải cam kết bộ nhớ tự động giữa các cuộc trò chuyện.
 
@@ -68,7 +104,7 @@ Chạm avatar để chọn một trong 10 sprite từ game. Unity Editor và b�
 
 ## Tên trong game và Đăng xuất — 10/12/2026
 
-Biển gỗ dưới Play trong MainMenuScreen hiển thị tên đã lưu từ sảnh 1v1 hoặc hồ sơ cục bộ, dùng `admim123` khi chưa có tên đang hoạt động. Biển giữ hiệu ứng dây treo và chỉ hiển thị tên. Play mở thẳng ModeSelect. SettingsScreen và SettingsOverlay có nút Đăng xuất dưới Graphics. Nút kết thúc phiên tên cục bộ, giữ sao, thiết lập và dữ liệu Elo đã lưu, rồi đóng Settings. Chưa nối dịch vụ xác thực.
+Mốc 10/12 khi viết phần này dùng phiên tên cục bộ; kết nối Supabase Auth được bổ sung sau và ghi ở phần trạng thái hiện tại đầu tài liệu. Biển gỗ MainMenuScreen hiện tên chỉ huy, Play mở ModeSelect. SettingsScreen/Overlay có nút đăng xuất; Auth hiện kết thúc phiên Supabase và giữ save tiến trình cục bộ.
 
 Đã kiểm tra Play Mode 16:9. Biển hiện tên thử sau khi tạo phòng riêng, bấm Đăng xuất trong Settings đưa menu về `admim123`, Play mở thẳng ModeSelect, và bản đồ vẫn hiện 3/27 sao. Đã bấm Đăng xuất trong Settings ở Tiền Đồn để kiểm tra bảng đóng và quay lại trận.
 

@@ -328,10 +328,27 @@ namespace TowerDefense.Ranked
             WoodButton(panel, "Quay lại", -105, -151, () => ShowNameEditor(name));
             WoodButton(panel, "Xác nhận", 105, -151, () =>
             {
+                if (SupabaseAuthClient.HasSession)
+                {
+                    error.text = "Đang lưu tên lên tài khoản...";
+                    SupabaseGameDataClient.Rename(name, (ok, message) =>
+                    {
+                        if (!this) return;
+                        if (!ok) { if (error) error.text = message; return; }
+                        PlayerProgress.ApplyCloudRename(name);
+                        FinishRename();
+                    });
+                    return;
+                }
                 if (!PlayerProgress.TryRename(name, out string reason)) { error.text = reason; return; }
-                RefreshIdentity();
-                if (tab == 1) OpenTab(1);
-                CloseModal();
+                FinishRename();
+
+                void FinishRename()
+                {
+                    RefreshIdentity();
+                    if (tab == 1) OpenTab(1);
+                    CloseModal();
+                }
             });
         }
 
@@ -381,6 +398,21 @@ namespace TowerDefense.Ranked
             WoodButton(panel, "Lưu ảnh", 129, -216, () =>
             {
                 if (draftBytes != null && !PlayerAvatarFile.Save(draftBytes)) { feedback.text = "Chưa lưu được ảnh đại diện."; return; }
+                if (SupabaseAuthClient.HasSession && avatarChoice != PlayerAvatarFile.Custom)
+                {
+                    feedback.text = "Đang lưu ảnh đại diện...";
+                    SupabaseGameDataClient.SetAvatar(avatarChoice, (ok, message) =>
+                    {
+                        if (!this) return;
+                        if (!ok) { if (feedback) feedback.text = message; return; }
+                        CommitAvatar();
+                    });
+                    return;
+                }
+                CommitAvatar();
+
+                void CommitAvatar()
+                {
                 if (draftAvatar != null)
                 {
                     if (customAvatar != null) Destroy(customAvatar);
@@ -391,6 +423,7 @@ namespace TowerDefense.Ranked
                 PlayerProgress.Store();
                 RefreshIdentity();
                 CloseModal();
+                }
             });
             Select();
         }

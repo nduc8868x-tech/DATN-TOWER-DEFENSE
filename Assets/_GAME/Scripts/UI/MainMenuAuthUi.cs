@@ -4,26 +4,39 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-/// <summary>Clickable MainMenu authentication preview. No credentials or email codes are stored or sent.</summary>
+/// <summary>MainMenu authentication UI backed by Supabase when configured, with a local-only preview fallback.</summary>
 public sealed class MainMenuAuthUi : MonoBehaviour
 {
+    [Serializable] private sealed class CloudProfileRow { public string display_name,rename_available_at; public int avatar_id; }
+    [Serializable] private sealed class CloudProfileRows { public CloudProfileRow[] items; }
     private const string SessionKey = "DATN.AuthPreview.LoggedIn";
+    // Local UI prototype only. Replace with the backend auth provider before any online release.
+    private const string DemoUsername = "admin";
+    private const string DemoPassword = "123456";
     private enum Page { Login, Register, Forgot, Verify, Reset, Done, Account, Logout }
-    public static bool IsLoggedIn => PlayerPrefs.GetInt(SessionKey, 0) == 1 && !PlayerProgress.Data.signedOut;
-    public static void ClearSession() { PlayerPrefs.DeleteKey(SessionKey); PlayerPrefs.Save(); }
+    public static bool IsLoggedIn => !PlayerProgress.Data.signedOut && (SupabaseAuthClient.HasSession ||
+        (SupabaseAuthClient.LocalDemoEnabled && PlayerPrefs.GetInt(SessionKey, 0) == 1));
+    public static void ClearSession()
+    {
+        PlayerPrefs.DeleteKey(SessionKey);
+        PlayerPrefs.Save();
+        if (Application.isPlaying && SupabaseAuthClient.HasSession) SupabaseAuthClient.Ensure().SignOut(null);
+    }
 
     private TdGuiTheme theme;
+    private SupabaseAuthClient authClient;
     private RectTransform veil, board;
     private Button sign;
     private Text signLabel;
     private Text status;
     private InputField nameField, emailField, passwordField, confirmField, codeField;
-    private string pendingEmail = "", pendingName = "", pendingPassword = "";
+    private string pendingEmail = "", pendingName = "";
     private bool resetting;
     private Page page;
 
     private void Start()
     {
+        authClient = SupabaseAuthClient.Ensure();
         theme = Resources.Load<TdGuiTheme>("TdGuiTheme");
         Transform signTransform = null;
         foreach (var candidate in GetComponentsInChildren<RectTransform>(true))
@@ -48,7 +61,14 @@ public sealed class MainMenuAuthUi : MonoBehaviour
 
     private void Update()
     {
-        if (veil && veil.gameObject.activeSelf && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
+        if (!veil) return;
+        string notice = authClient.TakeSessionNotice();
+        if (!string.IsNullOrEmpty(notice))
+        {
+            Open(Page.Login);
+            ShowStatus(notice);
+        }
+        if (veil.gameObject.activeSelf && Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame) Close();
     }
 
     private void RefreshSign()
@@ -81,7 +101,18 @@ public sealed class MainMenuAuthUi : MonoBehaviour
         veil.gameObject.SetActive(false);
     }
 
-    private void OpenFromSign() { GuiAudio.Click(); Open(IsLoggedIn ? Page.Account : Page.Login); }
+    public void ShowLogin()
+    {
+        GuiAudio.Click();
+        Open(Page.Login);
+    }
+
+    private void OpenFromSign()
+    {
+        if (!IsLoggedIn) { ShowLogin(); return; }
+        GuiAudio.Click();
+        Open(Page.Account);
+    }
     private void Open(Page next)
     {
         page = next;
@@ -106,12 +137,15 @@ public sealed class MainMenuAuthUi : MonoBehaviour
         switch (next)
         {
             case Page.Login:
-                emailField = Field("Email", "Email", "Ví dụ: chihuy@email.com", 158, InputField.ContentType.EmailAddress, pendingEmail);
-                passwordField = Field("Password", "Mật khẩu", "Ít nhất 8 ký tự", 29, InputField.ContentType.Password);
+                emailField = Field("Email", "Email hoặc tài khoản", "admin hoặc chihuy@email.com", 158, InputField.ContentType.Standard, pendingEmail);
+                passwordField = Field("Password", "Mật khẩu", "Nhập mật khẩu", 29, InputField.ContentType.Password);
                 WoodButton("Login", "ĐĂNG NHẬP", new Vector2(250, 75), new Vector2(195, -110), Login);
                 TextButton("Forgot", "Quên mật khẩu?", new Vector2(-240, -211), () => Open(Page.Forgot));
-                Label("Demo Hint", "Bản thử giao diện · chưa kết nối tài khoản thật", new Vector2(680, 45), new Vector2(0, -275), 20);
-                WoodButton("Demo", "DÙNG TÀI KHOẢN THỬ", new Vector2(390, 73), new Vector2(130, -360), DemoLogin, 27);
+                Label("Demo Hint", SupabaseAuthClient.LocalDemoEnabled
+                    ? "Tài khoản thử: admin  ·  Mật khẩu: 123456"
+                    : "Tài khoản online: đăng nhập bằng email đã xác minh", new Vector2(680, 45), new Vector2(0, -275), 20);
+                WoodButton("Demo", "VÀO NHANH TÀI KHOẢN THỬ", new Vector2(420, 73), new Vector2(115, -360), DemoLogin, 27);
+                if (!SupabaseAuthClient.LocalDemoEnabled) board.Find("Demo")?.gameObject.SetActive(false);
                 break;
             case Page.Register:
                 nameField = Field("Name", "Tên chỉ huy", "Ví dụ: Ranger_07", 179);
@@ -123,20 +157,20 @@ public sealed class MainMenuAuthUi : MonoBehaviour
             case Page.Forgot:
                 Label("Intro", "Nhập email để nhận mã đặt lại mật khẩu.", new Vector2(650, 65), new Vector2(-5, 230), 27);
                 emailField = Field("Email", "Email tài khoản", "chihuy@email.com", 100, InputField.ContentType.EmailAddress, pendingEmail);
-                WoodButton("Send Code", "GỬI MÃ", new Vector2(250, 76), new Vector2(190, -55), () => { pendingEmail = EmailOrDemo(); resetting = true; Open(Page.Verify); });
+                WoodButton("Send Code", "GỬI MÃ", new Vector2(250, 76), new Vector2(190, -55), BeginPasswordReset);
                 TextButton("Back to Login", "Quay lại đăng nhập", new Vector2(-200, -175), () => Open(Page.Login));
                 break;
             case Page.Verify:
                 Label("Intro", "Mã xác minh đã gửi đến " + pendingEmail, new Vector2(660, 75), new Vector2(0, 220), 26);
                 codeField = Field("Code", "Mã xác minh", "6 chữ số", 78, InputField.ContentType.IntegerNumber);
-                Label("Preview Note", "Bản thử: nhập mã bất kỳ hoặc để trống rồi bấm xác nhận.", new Vector2(665, 70), new Vector2(0, -68), 21);
+                Label("Preview Note", SupabaseAuthClient.IsConfigured ? "Nhập mã 6 chữ số vừa nhận trong email." : "Bản thử local: nhập mã bất kỳ để xem tiếp.", new Vector2(665, 70), new Vector2(0, -68), 21);
                 WoodButton("Verify", "XÁC NHẬN", new Vector2(260, 76), new Vector2(180, -188), Verify);
-                TextButton("Resend", "Gửi lại mã", new Vector2(-245, -190), () => ShowStatus("Đã gửi lại mã thử."));
+                TextButton("Resend", "Gửi lại mã", new Vector2(-245, -190), ResendCode);
                 break;
             case Page.Reset:
                 passwordField = Field("New Password", "Mật khẩu mới", "Ít nhất 8 ký tự", 174, InputField.ContentType.Password);
                 confirmField = Field("Confirm", "Xác nhận mật khẩu mới", "Nhập lại mật khẩu mới", 42, InputField.ContentType.Password);
-                WoodButton("Save Password", "LƯU MẬT KHẨU", new Vector2(330, 76), new Vector2(155, -132), () => { pendingPassword = passwordField.text; Open(Page.Done); });
+                WoodButton("Save Password", "LƯU MẬT KHẨU", new Vector2(330, 76), new Vector2(155, -132), SaveNewPassword);
                 break;
             case Page.Done:
                 Label("Success", "Mật khẩu đã được đặt lại. Hãy đăng nhập lại.", new Vector2(650, 100), new Vector2(0, 165), 30);
@@ -145,7 +179,7 @@ public sealed class MainMenuAuthUi : MonoBehaviour
             case Page.Account:
                 Label("Player Name", PlayerProgress.DisplayName, new Vector2(640, 85), new Vector2(0, 155), 42, GameTypography.Role.Display);
                 Label("Player Email", PlayerProgress.Data.email, new Vector2(640, 70), new Vector2(0, 65), 27);
-                WoodButton("Change Password", "ĐỔI MẬT KHẨU", new Vector2(320, 75), new Vector2(0, -105), () => { pendingEmail = PlayerProgress.Data.email; resetting = true; Open(Page.Verify); });
+                WoodButton("Change Password", "ĐỔI MẬT KHẨU", new Vector2(320, 75), new Vector2(0, -105), () => StartPasswordReset(PlayerProgress.Data.email));
                 WoodButton("Logout", "ĐĂNG XUẤT", new Vector2(300, 75), new Vector2(0, -230), () => Open(Page.Logout));
                 break;
             case Page.Logout:
@@ -162,32 +196,173 @@ public sealed class MainMenuAuthUi : MonoBehaviour
     private string EmailOrDemo() => string.IsNullOrWhiteSpace(emailField?.text) ? "admin@example.test" : emailField.text.Trim();
     private void Login()
     {
-        pendingEmail = EmailOrDemo();
-        string name = pendingName.Length > 0 ? pendingName : pendingEmail.Split('@')[0];
-        if (name.Length == 0) name = "admin123";
-        FinishLogin(name);
+        string username = (emailField?.text ?? "").Trim();
+        string password = passwordField?.text ?? "";
+        if (SupabaseAuthClient.LocalDemoEnabled &&
+            string.Equals(username, DemoUsername, StringComparison.OrdinalIgnoreCase) && password == DemoPassword)
+        {
+            pendingEmail = "admin@example.test";
+            FinishLogin(DemoUsername, true);
+            return;
+        }
+        if (!SupabaseAuthClient.IsConfigured)
+        {
+            ShowStatus(SupabaseAuthClient.LocalDemoEnabled
+                ? "Thông tin chưa đúng. Bản thử hiện dùng admin / 123456."
+                : "Chưa cấu hình máy chủ đăng nhập.");
+            return;
+        }
+        if (!username.Contains("@")) { ShowStatus("Đăng nhập online cần dùng email đã đăng ký."); return; }
+        ShowStatus("Đang đăng nhập...");
+        authClient.SignIn(username, password, (ok, message) =>
+        {
+            if (!ok) { ShowStatus(message); return; }
+            pendingEmail = SupabaseAuthClient.CurrentEmail;
+            string displayName = string.IsNullOrWhiteSpace(SupabaseAuthClient.CurrentDisplayName)
+                ? pendingEmail.Split('@')[0] : SupabaseAuthClient.CurrentDisplayName;
+            FinishLogin(displayName, false);
+        });
     }
-    private void DemoLogin() { pendingEmail = "admin@example.test"; FinishLogin("admin123"); }
+    private void DemoLogin()
+    {
+        if (!SupabaseAuthClient.LocalDemoEnabled) { ShowStatus("Tài khoản thử chỉ dùng khi chưa cấu hình backend."); return; }
+        pendingEmail = "admin@example.test";
+        FinishLogin(DemoUsername, true);
+    }
     private void Register()
     {
         pendingEmail = EmailOrDemo();
         pendingName = string.IsNullOrWhiteSpace(nameField.text) ? "Chỉ huy" : nameField.text.Trim();
-        pendingPassword = passwordField.text;
+        if (confirmField.text != passwordField.text) { ShowStatus("Hai mật khẩu chưa khớp."); return; }
+        if (passwordField.text.Length < 8) { ShowStatus("Mật khẩu cần ít nhất 8 ký tự."); return; }
+        if (!pendingEmail.Contains("@")) { ShowStatus("Nhập địa chỉ email hợp lệ."); return; }
         resetting = false;
-        Open(Page.Verify);
+        if (!SupabaseAuthClient.IsConfigured)
+        {
+            Open(Page.Verify);
+            return;
+        }
+        ShowStatus("Đang tạo tài khoản...");
+        authClient.SignUp(pendingEmail, passwordField.text, pendingName, (ok, message) =>
+        {
+            if (!ok) { ShowStatus(message); return; }
+            if (SupabaseAuthClient.HasSession) FinishLogin(pendingName, false);
+            else Open(Page.Verify);
+        });
     }
-    private void Verify() { if (resetting) Open(Page.Reset); else FinishLogin(pendingName); }
-    private void FinishLogin(string name)
+    private void Verify()
+    {
+        if (!SupabaseAuthClient.IsConfigured)
+        {
+            if (resetting) Open(Page.Reset); else FinishLogin(pendingName, true);
+            return;
+        }
+        string code = (codeField?.text ?? "").Trim();
+        if (code.Length < 6) { ShowStatus("Nhập mã xác minh 6 chữ số trong email."); return; }
+        ShowStatus("Đang xác minh...");
+        authClient.VerifyEmail(pendingEmail, code, resetting ? "recovery" : "signup", (ok, message) =>
+        {
+            if (!ok) { ShowStatus(message); return; }
+            if (resetting) Open(Page.Reset);
+            else FinishLogin(string.IsNullOrWhiteSpace(SupabaseAuthClient.CurrentDisplayName) ? pendingName : SupabaseAuthClient.CurrentDisplayName, false);
+        });
+    }
+    private void FinishLogin(string name, bool localDemo)
     {
         PlayerProgress.Data.profileName = name;
         PlayerProgress.Data.email = pendingEmail;
         PlayerProgress.Data.signedOut = false;
-        PlayerPrefs.SetInt(SessionKey, 1);
+        if (localDemo)
+        {
+            authClient.SignOut(null);
+            PlayerPrefs.SetInt(SessionKey, 1);
+        }
+        else PlayerPrefs.DeleteKey(SessionKey);
         PlayerProgress.Store();
         RefreshSign();
+        if (!localDemo && SupabaseAuthClient.HasSession)
+        {
+            SupabaseGameDataClient.SetPresence("online", (ok, message) => { if (!ok) Debug.LogWarning("Could not update player presence: " + message, this); });
+            SupabaseGameDataClient.LoadCampaignProgress((progressOk, progressJson) =>
+            {
+                if (!progressOk) { Debug.LogWarning("Could not load cloud campaign progress: " + progressJson); return; }
+                SupabaseGameDataClient.LoadCampaignRuns((runsOk, runsJson) =>
+                {
+                    if (runsOk) PlayerProgress.MergeCloudCampaign(progressJson, runsJson);
+                    else Debug.LogWarning("Could not load cloud campaign history: " + runsJson);
+                });
+            });
+            SupabaseGameDataClient.LoadMyProfile((ok, json) =>
+            {
+                if (!ok) { Debug.LogWarning("Could not load cloud profile: " + json, this); return; }
+                try
+                {
+                    var rows = JsonUtility.FromJson<CloudProfileRows>("{\"items\":" + json + "}");
+                    if (rows?.items != null && rows.items.Length > 0)
+                    {
+                        var profile = rows.items[0];
+                        PlayerProgress.ApplyCloudProfile(profile.display_name, profile.avatar_id, profile.rename_available_at);
+                        if (this) RefreshSign();
+                    }
+                }
+                catch (Exception e) { Debug.LogWarning("Could not parse cloud profile: " + e.Message, this); }
+            });
+        }
         Close();
     }
-    private void Logout() { PlayerProgress.SignOut(); pendingName = pendingEmail = pendingPassword = ""; RefreshSign(); Close(); }
+    private void BeginPasswordReset()
+    {
+        StartPasswordReset(EmailOrDemo());
+    }
+    private void StartPasswordReset(string email)
+    {
+        pendingEmail = (email ?? "").Trim();
+        resetting = true;
+        if (!SupabaseAuthClient.IsConfigured) { Open(Page.Verify); return; }
+        if (!pendingEmail.Contains("@")) { ShowStatus("Nhập email tài khoản trước."); return; }
+        ShowStatus("Đang gửi mã khôi phục...");
+        authClient.RequestPasswordReset(pendingEmail, (ok, message) =>
+        {
+            if (!ok) { ShowStatus(message); return; }
+            Open(Page.Verify);
+        });
+    }
+    private void ResendCode()
+    {
+        if (!SupabaseAuthClient.IsConfigured) { ShowStatus("Đã gửi lại mã thử."); return; }
+        ShowStatus("Đang gửi lại mã...");
+        if (resetting)
+            authClient.RequestPasswordReset(pendingEmail, (ok, message) => ShowStatus(ok ? "Đã gửi lại mã khôi phục." : message));
+        else
+            authClient.ResendEmailCode(pendingEmail, "signup", (ok, message) => ShowStatus(ok ? "Đã gửi lại mã xác minh." : message));
+    }
+    private void SaveNewPassword()
+    {
+        if (passwordField.text.Length < 8) { ShowStatus("Mật khẩu cần ít nhất 8 ký tự."); return; }
+        if (confirmField.text != passwordField.text) { ShowStatus("Hai mật khẩu chưa khớp."); return; }
+        if (!SupabaseAuthClient.IsConfigured) { Open(Page.Done); return; }
+        ShowStatus("Đang cập nhật mật khẩu...");
+        authClient.UpdatePassword(passwordField.text, (ok, message) =>
+        {
+            if (!ok) { ShowStatus(message); return; }
+            PlayerPrefs.DeleteKey(SessionKey);
+            authClient.SignOut((_, __) =>
+            {
+                PlayerProgress.SignOut();
+                Open(Page.Done);
+            });
+        });
+    }
+    private void Logout()
+    {
+        if (SupabaseAuthClient.HasSession)
+        {
+            ShowStatus("Đang đăng xuất...");
+            authClient.SignOut((_, __) => FinishLogout());
+        }
+        else FinishLogout();
+    }
+    private void FinishLogout() { PlayerProgress.SignOut(); pendingName = pendingEmail = ""; RefreshSign(); Close(); }
     private void Close() { if (veil) veil.gameObject.SetActive(false); EventSystem.current?.SetSelectedGameObject(null); }
     private void ShowStatus(string message) { if (status) status.text = message; }
 

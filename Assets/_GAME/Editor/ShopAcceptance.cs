@@ -114,14 +114,42 @@ public static class ShopAcceptance
         Press(root,"Detail/Primary");Press(root,"Modal/Box/Actions/Action 1");
         Check(view.ModalOpen&&ShopProgress.Data.gems==0&&ShopProgress.Quantity("forest")==0,"insufficient balance");
         Press(root,"Modal/Box/Actions/Action 1");
-        foreach(int amount in new[]{100,500,1200})
+        int gemsBeforePreview = ShopProgress.Data.gems;
+        foreach (int price in new[] { 20000, 50000, 100000, 200000, 500000 })
+            Check(root.Find("Modal/Box/Packs/Pack " + price)?.GetComponent<Button>() != null, "topup pack " + price);
+        Check(!root.Find("Modal/Box/Actions/Action 1").GetComponent<Button>().interactable,"must select a pack before continuing");
+        Press(root,"Modal/Box/Actions/Action 0");
+        Press(root,"Gems/Topup");
+        Check(root.Find("Modal/Box/Title").GetComponent<Text>().text=="CHỌN GÓI NẠP","view packs and close without starting an order");
+        foreach (var testCase in new[]
         {
-            if(!view.ModalOpen)view.ShowTopup();
-            int before=ShopProgress.Data.gems;
-            Press(root,"Modal/Box/Packs/Pack "+amount);
-            Press(root,"Modal/Box/Actions/Action 0");Check(ShopProgress.Data.gems==before,"cancel topup "+amount);
-            Press(root,"Modal/Box/Packs/Pack "+amount);Press(root,"Modal/Box/Actions/Action 1");
-            Check(ShopProgress.Data.gems==before+amount,"topup "+amount);
+            (price: 20000, tile: 0, button: "Cancel", title: "ĐÃ HỦY THANH TOÁN"),
+            (price: 50000, tile: 1, button: "Fail", title: "THANH TOÁN THẤT BẠI"),
+            (price: 100000, tile: 2, button: "Expire", title: "ĐƠN ĐÃ HẾT HẠN"),
+            (price: 500000, tile: 4, button: "Success", title: "THANH TOÁN THÀNH CÔNG")
+        })
+        {
+            Press(root,"Modal/Box/Packs/Pack "+testCase.price);
+            Press(root,"Modal/Box/Actions/Action 1");
+            Check(root.Find("Modal/Box/Title").GetComponent<Text>().text=="XÁC NHẬN GÓI NẠP","pack confirmation before generating QR");
+            Check(root.Find("Modal/Box/Packs/Payment QR")==null,"no QR before confirmation");
+            Press(root,"Modal/Box/Actions/Action 0");
+            Check(root.Find("Modal/Box/Title").GetComponent<Text>().text=="CHỌN GÓI NẠP","can change pack before payment");
+            Press(root,"Modal/Box/Actions/Action 1");
+            Press(root,"Modal/Box/Actions/Action 1");
+            var qr = root.Find("Modal/Box/Packs/Payment QR").GetComponent<RawImage>();
+            Check(qr.texture != null && Mathf.Approximately(qr.uvRect.x,testCase.tile/5f),"QR matches selected pack");
+            Press(root,"Modal/Box/Actions/Action 0");
+            Press(root,"Gems/Topup");
+            Press(root,"Modal/Box/Actions/Action 1");
+            Check(root.Find("Modal/Box/Packs/Payment Status").GetComponent<Text>().text=="Chưa nhận xác nhận thanh toán","closing and checking keep the unpaid preview pending");
+            Press(root,"Modal/Box/Packs/"+testCase.button);
+            Check(root.Find("Modal/Box/Title").GetComponent<Text>().text=="QUÉT QR THANH TOÁN","simulated response still needs a status check");
+            Press(root,"Modal/Box/Actions/Action 1");
+            Check(root.Find("Modal/Box/Title").GetComponent<Text>().text==testCase.title,"topup preview "+testCase.button);
+            if (testCase.button=="Success") Check(root.Find("Modal/Box/Message").GetComponent<Text>().text.Contains("+2.500"),"success uses confirmed pack gem count");
+            Check(ShopProgress.Data.gems==gemsBeforePreview,"topup preview leaves the wallet unchanged");
+            Press(root,"Modal/Box/Actions/Action 1");
             yield return null;
         }
         view.ShowTopup();yield return null;Capture(view,"Docs/Validation/shop-unity-topup.png");view.HideModal();
@@ -141,7 +169,7 @@ public static class ShopAcceptance
         Press(view.transform.Find("Shop Layout"),"Close");
         while(GuiNavigation.Loading)yield return null;
         Check(SceneManager.GetActiveScene().name=="MainMenu","close to MainMenu");
-        report+="COMPLETE: 18 items, 3 tabs, buy/cancel/equip/use/reload, insufficient funds, all test packs, real back/open/close navigation. Shop save restored.\n";
+        report+="COMPLETE: 18 items, 3 tabs, buy/cancel/equip/use/reload, insufficient funds, Sandbox top-up preview, real back/open/close navigation. Shop save restored.\n";
     }
     static void Capture(ShopScreenUi view,string path)
     {

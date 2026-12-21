@@ -1,0 +1,14 @@
+
+PROGRESSION PASS: Level04 Next → Difficulty/Level05; profile backup active
+FIXTURE PASS Level5: 7 points ×4 types build/confirm/Lv2/sell; speedUI/Pause/Resume/Restart; bossHP/route/bounty40 once/corpse/escapeDefeat; warning visible
+RESULT PASS Level5: save3 stars / unlockNext / real Next button → Difficulty; only09 campaign complete
+FIXTURE PASS Level6: 9 points ×4 types build/confirm/Lv2/sell; speedUI/Pause/Resume/Restart; bossHP/route/bounty40 once/corpse/escapeDefeat; warning visible
+RESULT PASS Level6: save3 stars / unlockNext / real Next button → Difficulty; only09 campaign complete
+FIXTURE PASS Level7: 7 points ×4 types build/confirm/Lv2/sell; speedUI/Pause/Resume/Restart; bossHP/route/bounty40 once/corpse/escapeDefeat; warning visible
+RESULT PASS Level7: save3 stars / unlockNext / real Next button → Difficulty; only09 campaign complete
+FIXTURE PASS Level8: 8 points ×4 types build/confirm/Lv2/sell; speedUI/Pause/Resume/Restart; bossHP/route/bounty40 once/corpse/escapeDefeat; warning visible
+RESULT PASS Level8: save3 stars / unlockNext / real Next button → Difficulty; only09 campaign complete
+FIXTURE PASS Level9: 8 points ×4 types build/confirm/Lv2/sell; speedUI/Pause/Resume/Restart; bossHP/route/bounty40 once/corpse/escapeDefeat; warning visible
+RESULT PASS Level9: save3 stars / unlockNext / real Next button → Difficulty; only09 campaign complete
+MENU PASS:9 scene definitions, native next/previous buttons page9; progression PlayerProgress reused
+COMPLETE: runtimeErrors=0; profile/original scene restored after test

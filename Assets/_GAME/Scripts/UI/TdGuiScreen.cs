@@ -68,15 +68,15 @@ public sealed class TdGuiScreen : MonoBehaviour
         if(page!=Kind.Difficulty){Picture(panel,"Left Rope",Art("settings/rope_big"),new Vector2(37,310),new Vector2(-360,385));Picture(panel,"Right Rope",Art("settings/rope_big"),new Vector2(37,310),new Vector2(360,385));}
         string header=page==Kind.Settings?"settings/header_settings":page==Kind.Difficulty?"difficulty/header_diff":"";
         if(header.Length>0)Picture(panel,"Header",Art(header),new Vector2(400,130),new Vector2(0,315));
-        else Label(panel,"Header",page==Kind.Pause?"PAUSED":"HOW TO PLAY",new Vector2(700,90),new Vector2(0,270),48);
+        else Label(panel,"Header",page==Kind.Pause?"TẠM DỪNG":"HƯỚNG DẪN",new Vector2(700,90),new Vector2(0,270),48);
         Button(panel,"Close",Art("settings/button_close"),new Vector2(90,90),page==Kind.Difficulty?new Vector2(330,370):new Vector2(500,310));
         Label(panel,"Status","",new Vector2(850,60),new Vector2(0,-270),25);
         if(page==Kind.Settings)
         {
-            Volume("Music",145,"MUSIC");Volume("Sound",10,"SOUND EFFECTS");
-            Label(panel,"Quality Label","GRAPHICS",new Vector2(300,50),new Vector2(-260,-125),30);
+            Volume("Music",145,"Nhạc nền");Volume("Sound",10,"Hiệu ứng");
+            Label(panel,"Quality Label","Đồ họa",new Vector2(300,50),new Vector2(-260,-125),30);
             Button(panel,"Quality Minus",Art("settings/button_minus"),new Vector2(55,55),new Vector2(-50,-125));
-            Label(panel,"Quality",QualitySettings.names[QualitySettings.GetQualityLevel()],new Vector2(300,55),new Vector2(160,-125),26);
+            Label(panel,"Quality",QualityCaption(),new Vector2(300,55),new Vector2(160,-125),26);
             Button(panel,"Quality Plus",Art("settings/button_plus"),new Vector2(55,55),new Vector2(370,-125));
         }
         else if(page==Kind.Difficulty)
@@ -95,10 +95,10 @@ public sealed class TdGuiScreen : MonoBehaviour
         }
         else
         {
-            Button(panel,"Resume",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,140),"RESUME");
-            Button(panel,"Settings",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,20),"SETTINGS");
-            Button(panel,"Restart",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,-100),"RESTART");
-            Button(panel,"Levels",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,-220),"LEVEL SELECT");
+            Button(panel,"Resume",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,140),"TIẾP TỤC");
+            Button(panel,"Settings",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,20),"CÀI ĐẶT");
+            Button(panel,"Restart",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,-100),"CHƠI LẠI");
+            Button(panel,"Levels",Art("levels/btton_empty"),new Vector2(320,90),new Vector2(0,-220),"CHỌN MÀN");
         }
     }
     private void Volume(string name,float y,string caption)
@@ -155,10 +155,24 @@ public sealed class TdGuiScreen : MonoBehaviour
     {
         if(page==Kind.Settings)
         {
+            Find("Quality").GetComponent<Text>().text = QualityCaption();
             foreach(string name in new[]{"Music","Sound"}){float value=name=="Music"?PlayerProgress.Data.music:PlayerProgress.Data.sound;Find(name+" Slider").GetComponent<Slider>().SetValueWithoutNotify(value);Find(name+" Toggle").GetComponent<Image>().sprite=Art("settings/button_"+(value>0?"on":"off"));}
         }
     }
-    private void Quality(int delta){int value=Mathf.Clamp(QualitySettings.GetQualityLevel()+delta,0,QualitySettings.names.Length-1);QualitySettings.SetQualityLevel(value);PlayerProgress.Data.quality=value;PlayerProgress.Store();Find("Quality").GetComponent<Text>().text=QualitySettings.names[value];}
+    private void Quality(int delta){int value=Mathf.Clamp(QualitySettings.GetQualityLevel()+delta,0,QualitySettings.names.Length-1);QualitySettings.SetQualityLevel(value);PlayerProgress.Data.quality=value;PlayerProgress.Store();}
+    private static string QualityCaption()
+    {
+        return QualitySettings.names[QualitySettings.GetQualityLevel()] switch
+        {
+            "Very Low" => "Rất thấp",
+            "Low" => "Thấp",
+            "Medium" => "Trung bình",
+            "High" => "Cao",
+            "Very High" => "Rất cao",
+            "Ultra" => "Cực cao",
+            _ => "Tùy chỉnh"
+        };
+    }
     private void ConfirmDifficulty(int difficulty)
     {
         string destination = GuiNavigation.PendingLevel;
@@ -178,6 +192,8 @@ public sealed class TdGuiScreen : MonoBehaviour
     private void SignOut()
     {
         PlayerProgress.SignOut();
-        Close();
+        GuiNavigation.ReturnScene="MainMenu";
+        GuiNavigation.MenuHome="MainMenu";
+        GuiNavigation.Go("MainMenu",theme);
     }
 }
