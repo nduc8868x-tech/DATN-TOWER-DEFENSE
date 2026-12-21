@@ -110,3 +110,7 @@ InitTestScene*.unity*
 /craftpix-net-519305-tower-defense-2d-game-kit/
 # Microsoft Office temporary lock files
 ~$*
+
+# Documentation is kept on the hiep branch
+*.md
+*.docx
